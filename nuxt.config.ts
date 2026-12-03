@@ -77,6 +77,8 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     authRateLimit: 10,
+    // NUXT_TRUST_PROXY=true solo si un proxy de confianza sobrescribe X-Forwarded-For
+    trustProxy: false,
     oauth: {
       google: {
         clientId: '',

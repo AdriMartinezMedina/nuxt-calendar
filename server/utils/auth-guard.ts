@@ -12,7 +12,9 @@ export function enforceAuthRateLimit(event: H3Event, action: 'login' | 'register
     limit: useRuntimeConfig().authRateLimit as number,
     windowMs: WINDOW_MS,
   })
-  const ip = getRequestIP(event, { xForwardedFor: false }) ?? 'unknown'
+  // Detrás de un proxy de confianza (Vercel, nginx) la IP real llega en X-Forwarded-For
+  const trustProxy = Boolean(useRuntimeConfig().trustProxy)
+  const ip = getRequestIP(event, { xForwardedFor: trustProxy }) ?? 'unknown'
   if (!limiter.hit(`${action}:${ip}`)) {
     throw httpError(429, 'rate_limited', 'Too many attempts')
   }

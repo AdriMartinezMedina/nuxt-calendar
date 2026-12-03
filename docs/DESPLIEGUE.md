@@ -23,7 +23,8 @@ docker run -p 3000:3000 \
   nuxt-calendar
 ```
 
-Sin `DATABASE_URL` el contenedor usa PGlite en el volumen `/data`. Las migraciones se aplican solas al arrancar.
+Sin `DATABASE_URL` el contenedor usa PGlite en el volumen `/data`. Las migraciones (`server/db/migrations`, copiadas en la
+imagen) se aplican solas al arrancar; mientras tanto, la API retiene las peticiones (`server/middleware/db-ready.ts`).
 
 ### Variables de entorno
 
