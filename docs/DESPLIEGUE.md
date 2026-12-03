@@ -14,6 +14,10 @@ La demo usa el **Container runtime** de Vercel con [`Dockerfile.vercel`](../Dock
   idempotente: Ana y Luis, calendario "Casa", turnos, eventos, un evento privado y un plan con votación). Mientras
   tanto, `server/middleware/demo-seeding.ts` responde 503 (con recarga automática) a las visitas.
 - `NUXT_PUBLIC_DEMO=1` muestra en `/login` las credenciales de prueba.
+- **Reinicio diario** (04:00 UTC, `.github/workflows/demo-reset.yml`): `POST /api/demo/reset` con la cabecera
+  `x-demo-reset-token` vacía las tablas del esquema `public` (no el registro de migraciones) y vuelve a cargar los datos
+  de demostración. Solo existe si el proyecto de Vercel tiene `DEMO_RESET_TOKEN` (si no, 404); el mismo valor va en el
+  secreto `DEMO_RESET_TOKEN` del repositorio. También se lanza a mano desde la pestaña Actions.
 - Variables del proyecto en Vercel: `PORT=3000`, `NUXT_APP_SECRET` (secreto aleatorio de 32+ caracteres, el mismo en
   todas las instancias porque sella la sesión) y las que crea la integración de Neon (`DATABASE_URL`,
   `DATABASE_URL_UNPOOLED`...).
