@@ -9,7 +9,7 @@
 coincidís libres, quién trabaja cuándo y qué planes hay: calendarios con roles, 4 vistas, recurrencia con excepciones,
 turnos con patrones, eventos privados, disponibilidad, buscador de huecos comunes y planes con votación.
 
-🌐 **Demo:** [nuxt-calendar-amm.vercel.app](https://nuxt-calendar-amm.vercel.app) · `ana@demo.dev` / `luis@demo.dev`,
+🌐 **Demo:** [nuxt-calendar-indol.vercel.app](https://nuxt-calendar-indol.vercel.app) · `ana@demo.dev` / `luis@demo.dev`,
 contraseña `demo-calendar` (los datos se reinician periódicamente).
 
 ## Documentación
