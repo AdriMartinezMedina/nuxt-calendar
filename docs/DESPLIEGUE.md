@@ -21,7 +21,9 @@ La demo usa el **Container runtime** de Vercel con [`Dockerfile.vercel`](../Dock
 - Variables del proyecto en Vercel: `PORT=3000`, `NUXT_APP_SECRET` (secreto aleatorio de 32+ caracteres, el mismo en
   todas las instancias porque sella la sesión) y las que crea la integración de Neon (`DATABASE_URL`,
   `DATABASE_URL_UNPOOLED`...).
-- Cada push a `main` despliega en producción (integración Git de Vercel).
+- Cada push a `master` (al publicar una versión) despliega en producción; `develop` y las ramas `feature/*`
+  generan despliegues de vista previa, sin las variables de producción (integración Git de Vercel). Ver
+  [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## Producción
 
