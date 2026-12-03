@@ -1,0 +1,531 @@
+{
+  "app": {
+    "name": "Nuxt Calendar"
+  },
+  "pwa": {
+    "offline": "Sin conexión. Verás los últimos datos guardados y no podrás hacer cambios.",
+    "install": "Instalar aplicación"
+  },
+  "nav": {
+    "calendars": "Calendarios",
+    "login": "Iniciar sesión",
+    "register": "Crear cuenta",
+    "logout": "Cerrar sesión",
+    "language": "Idioma"
+  },
+  "common": {
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "create": "Crear",
+    "delete": "Eliminar",
+    "remove": "Quitar",
+    "leave": "Salir",
+    "copy": "Copiar enlace",
+    "copied": "Enlace copiado",
+    "loading": "Cargando…",
+    "retry": "Reintentar",
+    "or": "o",
+    "role": "Rol",
+    "you": "tú",
+    "today": "Hoy",
+    "edit": "Editar",
+    "close": "Cerrar"
+  },
+  "validation": {
+    "required": "Este campo es obligatorio",
+    "too_long": "Texto demasiado largo",
+    "email": "Introduce un email válido",
+    "password_min": "La contraseña debe tener al menos 8 caracteres",
+    "color": "Color no válido",
+    "timezone": "Zona horaria no válida",
+    "datetime": "Fecha u hora no válida",
+    "end_after_start": "El fin debe ser posterior al inicio",
+    "interval": "Introduce un número entre 1 y 99",
+    "count": "Introduce un número entre 1 y 500",
+    "recurrence_end": "Elige una fecha final o un número de repeticiones, no ambos",
+    "until_after_start": "La fecha final no puede ser anterior al inicio",
+    "shift_code": "Usa 1 a 3 caracteres, empezando por una letra",
+    "shift_times": "Indica la hora de inicio y de fin, o deja ambas vacías",
+    "availability_duration": "La franja no puede durar más de 31 días",
+    "poll_options": "Indica entre 2 y 10 fechas candidatas",
+    "poll_future": "La fecha debe ser futura",
+    "poll_duplicate": "Esta fecha está repetida"
+  },
+  "errors": {
+    "unknown": "Ha ocurrido un error inesperado. Inténtalo de nuevo.",
+    "validation_error": "Revisa los datos introducidos.",
+    "unauthorized": "Debes iniciar sesión.",
+    "forbidden": "No tienes permisos para hacer esto.",
+    "forbidden_origin": "Petición bloqueada por seguridad.",
+    "rate_limited": "Demasiados intentos. Espera unos minutos.",
+    "invalid_credentials": "Email o contraseña incorrectos.",
+    "email_taken": "Ya existe una cuenta con ese email.",
+    "email_not_verified": "Tu email de Google no está verificado.",
+    "calendar_not_found": "El calendario no existe o no tienes acceso.",
+    "member_not_found": "El miembro no existe.",
+    "invitation_not_found": "La invitación no existe o ha caducado.",
+    "invitation_email_mismatch": "Esta invitación es para otra dirección de email.",
+    "last_owner": "El calendario necesita al menos un propietario.",
+    "color_taken": "Ese color ya lo usa otro miembro.",
+    "event_not_found": "El evento no existe.",
+    "event_private": "Es un evento privado de otro miembro.",
+    "invalid_range": "El rango de fechas no es válido.",
+    "invalid_occurrence": "Esa repetición no existe en la serie.",
+    "shift_not_found": "La plantilla de turno no existe.",
+    "shift_code_taken": "Ya hay una plantilla con ese código.",
+    "shift_limit": "Has alcanzado el máximo de plantillas de turno.",
+    "invalid_cursor": "No se puede continuar la lista. Recarga la página.",
+    "oauth_failed": "No se pudo iniciar sesión con Google.",
+    "poll_not_found": "El plan no existe.",
+    "poll_not_open": "Este plan ya no está abierto.",
+    "poll_closed": "La votación de este plan ha terminado.",
+    "poll_invalid_option": "Esa fecha no pertenece al plan.",
+    "availability_not_found": "La franja de disponibilidad no existe.",
+    "availability_limit": "Has alcanzado el máximo de franjas activas (200).",
+    "invalid_free_slots": "Los parámetros de búsqueda no son válidos (máx. 31 días, duración de 30 min a 12 h)."
+  },
+  "roles": {
+    "owner": "Propietario",
+    "editor": "Editor",
+    "viewer": "Solo lectura"
+  },
+  "home": {
+    "title": "Tu calendario, compartido",
+    "subtitle": "Turnos, planes y eventos de todos en un solo sitio. Pensado para parejas, familias y amigos."
+  },
+  "auth": {
+    "name": "Nombre",
+    "email": "Email",
+    "password": "Contraseña",
+    "google": "Continuar con Google",
+    "login": {
+      "title": "Iniciar sesión",
+      "subtitle": "Accede a tus calendarios",
+      "submit": "Entrar",
+      "noAccount": "¿No tienes cuenta?"
+    },
+    "register": {
+      "title": "Crear cuenta",
+      "subtitle": "Empieza a compartir tu calendario",
+      "submit": "Crear cuenta",
+      "hasAccount": "¿Ya tienes cuenta?"
+    },
+    "demo": {
+      "title": "Demo pública",
+      "description": "Entra como Ana (ana{'@'}demo.dev) o Luis (luis{'@'}demo.dev), contraseña demo-calendar. Los datos se reinician periódicamente.",
+      "fill": "Usar cuenta de Ana"
+    }
+  },
+  "calendars": {
+    "title": "Mis calendarios",
+    "subtitle": "Calendarios propios y compartidos contigo",
+    "new": "Nuevo calendario",
+    "members": "{count} miembro | {count} miembros",
+    "empty": {
+      "title": "Aún no tienes calendarios",
+      "description": "Crea el primero para empezar a organizar planes y turnos."
+    },
+    "form": {
+      "name": "Nombre",
+      "namePlaceholder": "Pareja, Familia, Amigos…",
+      "description": "Descripción (opcional)"
+    },
+    "created": "Calendario creado"
+  },
+  "calendar": {
+    "back": "Volver a calendarios",
+    "settings": "Ajustes",
+    "shifts": "Turnos",
+    "activity": "Actividad",
+    "backToCalendar": "Volver al calendario",
+    "settingsLink": "Ajustes del calendario",
+    "saved": "Cambios guardados",
+    "deleteTitle": "Eliminar calendario",
+    "deleteConfirm": "Se eliminará el calendario y todos sus datos. Esta acción no se puede deshacer.",
+    "members": {
+      "title": "Miembros",
+      "color": "Cambiar color",
+      "leaveConfirm": "¿Salir de este calendario?",
+      "removeConfirm": "¿Quitar a este miembro?",
+      "updated": "Miembro actualizado"
+    },
+    "invitations": {
+      "title": "Invitaciones",
+      "description": "Comparte un enlace para que otras personas se unan. Caduca a los 7 días.",
+      "create": "Crear invitación",
+      "emailOptional": "Email (opcional, restringe la invitación a esa persona)",
+      "empty": "No hay invitaciones activas.",
+      "expires": "Caduca el {date}",
+      "forEmail": "Solo para {email}",
+      "revoke": "Revocar",
+      "created": "Invitación creada"
+    },
+    "availability": "Disponibilidad",
+    "overlap": "¿Cuándo coincidimos?",
+    "polls": "Planes",
+    "more": "Más secciones"
+  },
+  "activity": {
+    "title": "Actividad",
+    "description": "Cambios recientes de {name}",
+    "empty": {
+      "title": "Aún no hay actividad",
+      "description": "Aquí aparecerán los cambios del calendario: eventos, turnos y miembros."
+    },
+    "loadMore": "Cargar más",
+    "loadError": "No se ha podido cargar la actividad.",
+    "someone": "Alguien",
+    "status": {
+      "going": "Voy",
+      "not_going": "No voy",
+      "maybe": "Quizá",
+      "busy": "Ocupado/a",
+      "available": "Disponible",
+      "dnd": "No molestar"
+    },
+    "phrase": {
+      "event": {
+        "created": "{actor} creó el evento «{title}»",
+        "updated": "{actor} editó el evento «{title}»",
+        "moved": "{actor} movió «{title}» del {from} al {to}",
+        "deleted": "{actor} eliminó el evento «{title}»",
+        "responded": "{actor} respondió «{status}» a «{title}»"
+      },
+      "eventMasked": {
+        "created": "Se creó un evento privado",
+        "updated": "Se editó un evento privado",
+        "moved": "Se movió un evento privado del {from} al {to}",
+        "deleted": "Se eliminó un evento privado",
+        "responded": "Se respondió a un evento privado"
+      },
+      "shift_template": {
+        "created": "{actor} creó la plantilla de turno «{name}» ({code})",
+        "updated": "{actor} editó la plantilla de turno «{name}» ({code})",
+        "deleted": "{actor} eliminó la plantilla de turno «{name}» ({code})"
+      },
+      "availability": {
+        "created": "{actor} marcó «{status}» del {from} al {to}",
+        "deleted": "{actor} quitó su franja «{status}» del {from} al {to}"
+      },
+      "shift_assignment": {
+        "assigned": "{actor} modificó {count} turno de {member} | {actor} modificó {count} turnos de {member}"
+      },
+      "member": {
+        "joined": "{actor} se unió al calendario",
+        "role_changed": "{actor} cambió el rol de {member} de {fromRole} a {role}",
+        "removed": "{actor} expulsó a {member}",
+        "left": "{actor} salió del calendario"
+      },
+      "calendar": {
+        "updated": "{actor} editó el calendario «{name}»"
+      },
+      "poll": {
+        "created": "{actor} propuso el plan «{title}»",
+        "updated": "{actor} editó el plan «{title}»",
+        "responded": "{actor} votó en el plan «{title}»",
+        "confirmed": "{actor} confirmó el plan «{title}» para el {from}",
+        "cancelled": "{actor} canceló el plan «{title}»",
+        "deleted": "{actor} eliminó el plan «{title}»"
+      }
+    }
+  },
+  "availability": {
+    "title": "Disponibilidad",
+    "description": "Quién está ocupado o disponible en {name}. Solo se comparte el estado y el horario, nunca los detalles.",
+    "now": "Ahora",
+    "members": "Estado actual",
+    "quick": {
+      "title": "Acción rápida",
+      "busy1h": "Ocupado 1 h",
+      "busy3h": "Ocupado 3 h",
+      "busyTomorrow": "Ocupado hasta mañana",
+      "dndToday": "No molestar hoy",
+      "available": "Disponible"
+    },
+    "form": {
+      "title": "Franja personalizada",
+      "status": "Estado",
+      "start": "Inicio",
+      "end": "Fin",
+      "note": "Nota (solo la ves tú)",
+      "notePlaceholder": "Dentista, reunión…",
+      "submit": "Guardar franja",
+      "invalid": "Indica un inicio y un fin válidos."
+    },
+    "saved": "Disponibilidad actualizada",
+    "mine": "Mis franjas",
+    "mineEmpty": "No tienes franjas activas.",
+    "others": "Franjas de los demás",
+    "othersEmpty": "Nadie más ha marcado franjas.",
+    "loadError": "No se ha podido cargar la disponibilidad.",
+    "deleteTitle": "Eliminar franja",
+    "deleteConfirm": "Se quitará esta franja de disponibilidad.",
+    "deleted": "Franja eliminada",
+    "deleteAria": "Eliminar franja de {from} a {to}",
+    "range": "{from} – {to}",
+    "status": {
+      "busy": "Ocupado/a",
+      "available": "Disponible",
+      "dnd": "No molestar"
+    }
+  },
+  "shifts": {
+    "title": "Turnos",
+    "templates": "Plantillas",
+    "pattern": "Aplicar patrón",
+    "member": "Persona",
+    "brush": "Brocha",
+    "erase": "Borrar turno",
+    "hint": "Elige una plantilla y toca los días para pintarlos.",
+    "viewerHint": "Solo puedes consultar los turnos de este calendario.",
+    "fullDay": "Todo el día",
+    "continues": "Continúa del turno de ayer",
+    "loadError": "No se han podido cargar los turnos.",
+    "empty": "Aún no hay plantillas de turno. Crea las tuyas o empieza con las habituales.",
+    "emptyViewer": "Todavía no se han definido plantillas de turno.",
+    "grid": "Turnos del mes",
+    "template": {
+      "new": "Nueva plantilla",
+      "edit": "Editar plantilla",
+      "name": "Nombre",
+      "code": "Código (1-3 caracteres)",
+      "color": "Color",
+      "start": "Inicio",
+      "end": "Fin",
+      "fullDay": "Turno de día completo (sin horario)",
+      "createDefaults": "Crear plantillas habituales",
+      "created": "Plantilla creada",
+      "updated": "Plantilla actualizada",
+      "deleted": "Plantilla eliminada",
+      "deleteConfirm": "Se eliminará la plantilla y todos los turnos que la usan.",
+      "list": "Plantillas de turno",
+      "crossesMidnight": "Cruza la medianoche",
+      "blocksTime": "Bloquea el tiempo",
+      "blocksTimeHint": "Desactívalo para turnos libres: no cuentan como ocupado al buscar huecos."
+    },
+    "defaults": {
+      "morning": "Mañana",
+      "afternoon": "Tarde",
+      "night": "Noche",
+      "off": "Libre",
+      "vacation": "Vacaciones"
+    },
+    "patternForm": {
+      "title": "Aplicar un patrón",
+      "label": "Patrón",
+      "hint": "Número de días y código de plantilla, p. ej. 2M-2T-2N-4L. Se repite cíclicamente.",
+      "from": "Desde",
+      "to": "Hasta",
+      "unknown": "Códigos no válidos: {codes}",
+      "preview": "Se asignarán {count} días",
+      "tooLong": "El rango no puede superar {max} días.",
+      "apply": "Aplicar",
+      "applied": "Patrón aplicado"
+    },
+    "fullDayFree": "Todo el día (libre)"
+  },
+  "views": {
+    "label": "Vista",
+    "month": "Mes",
+    "week": "Semana",
+    "day": "Día",
+    "agenda": "Agenda",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "member": "Miembro",
+    "filterAll": "Todos",
+    "filterMine": "Mis eventos",
+    "shifts": "Mostrar turnos",
+    "more": "+{count} más",
+    "emptyAgenda": "No hay eventos en los próximos 30 días.",
+    "emptyDay": "Sin eventos este día.",
+    "loadError": "No se pudieron cargar los eventos."
+  },
+  "events": {
+    "new": "Nuevo evento",
+    "edit": "Editar evento",
+    "title": "Título",
+    "description": "Descripción (opcional)",
+    "location": "Lugar (opcional)",
+    "allDay": "Todo el día",
+    "start": "Inicio",
+    "end": "Fin",
+    "category": "Categoría",
+    "color": "Color",
+    "colorDefault": "Color por defecto (el tuyo)",
+    "created": "Evento creado",
+    "updated": "Evento actualizado",
+    "deleted": "Evento eliminado",
+    "deleteTitle": "Eliminar evento",
+    "deleteConfirm": "Se eliminará el evento para todos los miembros.",
+    "createdBy": "Creado por {name}",
+    "busy": "Ocupado/a",
+    "private": "Privado",
+    "privateHint": "Los demás miembros solo verán que estás ocupado/a, sin título ni detalles.",
+    "privateIcon": "Evento privado",
+    "allDayLabel": "Todo el día",
+    "recurrence": {
+      "label": "Repetición",
+      "none": "No se repite",
+      "daily": "Todos los días",
+      "weekly": "Todas las semanas",
+      "monthly": "Todos los meses",
+      "yearly": "Todos los años",
+      "every": "Cada",
+      "unit": {
+        "daily": "día | días",
+        "weekly": "semana | semanas",
+        "monthly": "mes | meses",
+        "yearly": "año | años"
+      },
+      "weekdays": "Días de la semana",
+      "ends": "Termina",
+      "endNever": "Nunca",
+      "endUntil": "El día",
+      "endCount": "Tras un número de veces",
+      "until": "Fecha final",
+      "count": "Repeticiones",
+      "summary": "Se repite cada {n} {unit}",
+      "summaryUntil": "hasta el {date}",
+      "summaryCount": "{count} veces"
+    },
+    "scope": {
+      "label": "Aplicar a",
+      "single": "Solo este evento",
+      "following": "Este y los siguientes",
+      "all": "Todos los eventos de la serie",
+      "deleteTitle": "Eliminar evento repetido",
+      "deleteHint": "¿Qué eventos de la serie quieres eliminar?"
+    },
+    "attendance": {
+      "label": "¿Vas a ir?",
+      "going": "Voy",
+      "not_going": "No voy",
+      "maybe": "Quizá",
+      "none": "Nadie ha respondido todavía."
+    },
+    "categories": {
+      "personal": "Personal",
+      "work": "Trabajo",
+      "family": "Familia",
+      "social": "Social",
+      "health": "Salud",
+      "travel": "Viaje",
+      "other": "Otro"
+    }
+  },
+  "join": {
+    "title": "Invitación a un calendario",
+    "description": "Te han invitado a unirte a «{name}» como {role}.",
+    "accept": "Unirme al calendario",
+    "invalid": "Esta invitación no es válida o ha caducado."
+  },
+  "overlap": {
+    "title": "¿Cuándo coincidimos?",
+    "description": "Huecos libres comunes en {name}, teniendo en cuenta turnos, eventos y disponibilidad. Solo se usan horarios, nunca el contenido.",
+    "members": "Miembros",
+    "from": "Desde",
+    "to": "Hasta",
+    "duration": "Duración",
+    "windowStart": "Desde las",
+    "windowEnd": "Hasta las",
+    "search": "Buscar huecos",
+    "noMembers": "Selecciona al menos un miembro.",
+    "invalid": "Revisa el rango (máx. 31 días), la duración y la ventana horaria.",
+    "loading": "Buscando huecos…",
+    "loadError": "No se han podido calcular los huecos.",
+    "emptyTitle": "No hay huecos comunes",
+    "emptyDescription": "Prueba con otro rango, una duración menor o una ventana horaria más amplia.",
+    "results": "Mejores huecos",
+    "slotAria": "Hueco el {date}, de {start} a {end}",
+    "free": "Libres de {start} a {end}",
+    "score": "Puntuación {score}",
+    "create": "Crear evento",
+    "createAria": "Crear evento el {date} de {start} a {end}",
+    "minutes": "{count} min",
+    "hours": "{count} h",
+    "hoursMinutes": "{h} h {m} min"
+  },
+  "polls": {
+    "title": "Planes",
+    "description": "Propón varias fechas en {name} y votad hasta confirmar una.",
+    "new": "Nuevo plan",
+    "loadError": "No se han podido cargar los planes.",
+    "empty": {
+      "title": "Aún no hay planes",
+      "description": "Propón un plan con varias fechas candidatas para que todos voten."
+    },
+    "emptyViewer": "Aún no hay planes. Los editores pueden proponerlos.",
+    "status": {
+      "open": "Abierto",
+      "confirmed": "Confirmado",
+      "cancelled": "Cancelado"
+    },
+    "createdBy": "Propuesto por {name}",
+    "optionCount": "{count} fecha | {count} fechas",
+    "pending": "Faltan {count} por votar | Faltan {count} por votar",
+    "voted": "Has votado",
+    "notVoted": "Aún no has votado",
+    "range": "{from} – {to}",
+    "form": {
+      "title": "Nuevo plan",
+      "name": "Título",
+      "namePlaceholder": "Cena, escapada, cumpleaños…",
+      "description": "Descripción (opcional)",
+      "location": "Lugar (opcional)",
+      "closesAt": "Cierra la votación (opcional)",
+      "options": "Fechas candidatas",
+      "optionHint": "Entre 2 y 10 fechas futuras, sin repetir.",
+      "start": "Inicio de la opción {n}",
+      "end": "Fin de la opción {n}",
+      "optionLabel": "Opción {n}",
+      "add": "Añadir fecha",
+      "remove": "Quitar la opción {n}",
+      "submit": "Proponer plan",
+      "invalidOptions": "Revisa las fechas: deben ser futuras, con fin posterior al inicio y sin repetir.",
+      "invalidClose": "El cierre debe ser una fecha futura."
+    },
+    "created": "Plan propuesto",
+    "detail": {
+      "options": "Fechas y votos",
+      "matrix": "Votos por miembro",
+      "member": "Miembro",
+      "best": "Mejor opción",
+      "yesCount": "{count} sí",
+      "maybeCount": "{count} quizá",
+      "noCount": "{count} no",
+      "missing": "Faltan por votar: {names}",
+      "allVoted": "Todos han votado",
+      "closesAt": "La votación cierra el {date}",
+      "noVote": "Sin voto",
+      "confirmedOn": "Confirmado para el {date}",
+      "viewEvent": "Ver en el calendario"
+    },
+    "vote": {
+      "yes": "Sí",
+      "maybe": "Quizá",
+      "no": "No",
+      "group": "Tu voto para {date}",
+      "saved": "Voto guardado"
+    },
+    "confirm": {
+      "action": "Confirmar esta fecha",
+      "title": "Confirmar plan",
+      "description": "Se creará el evento para el {date} y quienes votaron sí o quizá quedarán como asistentes. No se puede deshacer.",
+      "done": "Plan confirmado: evento creado"
+    },
+    "cancel": {
+      "action": "Cancelar plan",
+      "title": "Cancelar plan",
+      "description": "El plan dejará de aceptar votos. No se creará ningún evento.",
+      "done": "Plan cancelado"
+    },
+    "delete": {
+      "action": "Eliminar plan",
+      "title": "Eliminar plan",
+      "description": "Se eliminarán el plan y todos sus votos. Si ya estaba confirmado, el evento se mantiene.",
+      "done": "Plan eliminado"
+    },
+    "back": "Volver a planes"
+  }
+}

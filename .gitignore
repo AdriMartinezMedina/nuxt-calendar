@@ -1,0 +1,30 @@
+# Dependencias y builds
+node_modules
+.nuxt
+.output
+dist
+coverage
+
+# Base de datos local (PGlite)
+.data
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Registros y resultados de pruebas
+*.log
+playwright-report
+test-results
+
+# Notas de trabajo locales (no forman parte del proyecto)
+PROMPT.md
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.idea
+.vscode/*
+!.vscode/extensions.json
+.vercel

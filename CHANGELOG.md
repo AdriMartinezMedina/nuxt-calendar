@@ -1,0 +1,191 @@
+# Changelog
+
+Registro de cambios por hito. Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Se actualiza al cerrar cada hito.
+
+## [Sin publicar]
+
+### Repositorio y despliegue
+
+#### Añadido
+
+- Repositorio en GitHub con CI (lint, typecheck, tests unitarios y build) y demo pública en Vercel (`Dockerfile.vercel`, PGlite efímero y datos de demostración con `npm run seed:demo`).
+- Aviso de demo en `/login` (`NUXT_PUBLIC_DEMO=1`) con las credenciales de prueba (i18n es/en).
+- Documentación en `docs/`: funcionalidades, tecnologías, arquitectura, despliegue, especificación, estándares y roadmap.
+
+#### Corregido
+
+- e2e de votaciones: buscaba el evento confirmado en junio de 2030, pero las opciones del formulario parten de hoy; ahora compara con la opción confirmada.
+
+### H11 – Planes con votación (Fase 2)
+
+#### Añadido
+
+- Tablas `polls`, `poll_options` y `poll_votes` (migración `0009`) y servicio `server/services/polls.ts`.
+- Un editor propone un plan con 2–10 fechas candidatas (y cierre opcional); cualquier miembro vota sí / quizá / no.
+- Se marca la mejor opción y quién falta por votar. El autor o el propietario confirma una fecha: se crea el evento con los asistentes según su voto (reserva atómica contra confirmaciones dobles), y el plan queda cerrado a votos. También se puede cancelar o borrar.
+- API `/api/calendars/:id/polls` (listar, crear, detalle, editar, borrar, votar y confirmar) y páginas `/calendars/[id]/polls` y `/polls/[pollId]`.
+- Tests: `polls.test.ts` y `polls-service.test.ts` (unitarios) y `polls.spec.ts` (5 e2e × 2 proyectos). 278 unitarios y 128 e2e.
+
+### H10 – ¿Cuándo coincidimos? (Fase 2)
+
+#### Añadido
+
+- Util puro `shared/utils/free-slots.ts` (`findFreeSlots`): huecos comunes ≥ duración dentro de una ventana horaria diaria (08:00–22:00 por defecto), máx. 31 días y 30 min–12 h. Ocupado = eventos con asistencia ≠ `not_going` (también privados ajenos, solo su horario), turnos con horario (con continuación nocturna), turnos de día completo y bloques `busy`/`dnd`; `available` no anula nada. Zona horaria de consulta con DST (tests 29/3 y 25/10).
+- Puntuación 0–100 (documentada en el util): base 40, fin de semana +20, tarde (17–22 h) +15 / mediodía +10 / mañana +5, cercanía hasta +15 en 14 días, holgura hasta +10. Orden por puntuación y luego fecha; por defecto 10 mejores.
+- `shift_templates.blocks_time` (migración `0008`, por defecto `true`): `false` en "Libre" de `DEFAULT_SHIFT_TEMPLATES`; interruptor en `ShiftTemplatesModal` (solo plantillas de día completo). Vacaciones bloquea.
+- Servicio `server/services/free-slots.ts` + `GET /api/calendars/:id/free-slots?from=&to=&duration=&members=&windowStart=&windowEnd=&limit=&tz=` (viewer+; 401/404/422 `invalid_free_slots`; miembro desconocido 404). Solo devuelve huecos, nunca títulos ni contenido. `listBusyEvents` en `events.ts`.
+- UI `/calendars/[id]/overlap` ("¿Cuándo coincidimos?"): selección de miembros, rango, duración y ventana; lista con fecha, hora, duración y barra de puntuación; "Crear evento" (editor+) abre `EventFormModal` con inicio y fin precargados (`initialEnd` nuevo). Estados de carga, vacío y error. Botón `calendar-overlap`.
+- Tests: `free-slots.test.ts` (44), `free-slots-service.test.ts` (24) y `blocksTime` en `shifts.test.ts`; `overlap.spec.ts` (4 e2e × 2 proyectos) y la página en `responsive.spec.ts`. 253 unitarios y 118 e2e. `AppPageHeader` apila las acciones hasta `lg` (a 768 px la cabecera con 6 botones aplastaba el título).
+
+#### Decisiones
+
+- Los horarios de turno se interpretan en la zona de la consulta. Una plantilla con horario siempre bloquea; una de día completo bloquea salvo `blocksTime=false`.
+- No se puede detectar por nombre una plantilla "Libre" ya existente: queda bloqueando (default `true`) hasta desmarcarla en el modal.
+
+### H9 – Disponibilidad rápida (Fase 2)
+
+#### Añadido
+
+- Tabla `availability_blocks` (migración `0007`, índice calendario + usuario + inicio) y servicio `server/services/availability.ts`: `listAvailability` (todos los miembros; la nota ajena nunca sale del servidor), `setAvailability`, `deleteAvailability` (solo el autor) y `currentStatuses` (estado "ahora" por miembro para otras features).
+- API: `GET /api/calendars/:id/availability?from=&to=` (ISO, máx. 100 días), `POST` (201) y `DELETE /:blockId`; 401/403 (borrar franja ajena)/404/422 (`invalid_range`, `availability_limit`, validación). Cualquier miembro, también un lector, gestiona solo lo suyo.
+- Util puro `shared/utils/availability.ts`: `resolveStatus` (prioridad dnd > busy > available; inicio incluido, fin excluido; sin bloques = disponible), `planOverlap` y `quickBlock`. Schema zod `shared/schemas/availability.ts` (fin > inicio, ≤ 31 días, nota ≤ 80).
+- UI: página `/calendars/[id]/availability` ("Disponibilidad"): chips de estado por miembro sin detalles, acciones rápidas (Ocupado 1 h / 3 h / hasta mañana, No molestar hoy, Disponible), franja personalizada con nota propia, mis franjas con borrado (ConfirmDialog) y franjas de los demás solo como estado + horario. Botón `calendar-availability` en la cabecera. Componente `AvailabilityChip`.
+- Registro de actividad (H8): `availability.created/deleted` con estado y horario, nunca la nota.
+- Tests: `availability.test.ts` (12) y `availability-service.test.ts` (10) unitarios, `availability.spec.ts` (3 e2e × 2 proyectos) y la página en `responsive.spec.ts` (320/768/1440). 183 unitarios y 110 e2e.
+
+#### Decisiones
+
+- Solapes: el bloque nuevo siempre prevalece sobre los del mismo usuario; los cubiertos se eliminan, los parciales se recortan y el que lo contiene se parte en dos (el trozo derecho conserva estado y nota). Todo en una transacción.
+- Máx. 200 bloques activos (`endsAt` > ahora) por usuario y calendario, contando el resultado tras el reemplazo.
+- "Ocupado hasta mañana" termina a las 08:00 del día siguiente y "hoy" a medianoche, en hora local del navegador.
+- No se añade el indicador junto a `CalendarMembers` (opcional) para no ampliar su contrato; el estado actual está en la página de disponibilidad.
+
+### H8 – Registro de cambios del calendario (Fase 2)
+
+#### Añadido
+
+- Tabla `activity_log` (migración `0006`, índice calendario + fecha) y servicio `server/services/activity.ts` con `logActivity` (acepta db o transacción; metadata filtrada por lista blanca, sin emails ni tokens) y `listActivity` (cursor opaco, límite 1–50, cualquier miembro puede leer).
+- Instrumentación: evento creado/editado/movido (con `from`/`to`)/eliminado, asistencia respondida, plantillas de turno creadas/editadas/borradas, asignaciones en lote (una sola entrada con recuento y miembro, dentro de su transacción), miembro que se une, cambio de rol, expulsado o que sale, y calendario editado.
+- `GET /api/calendars/:id/activity?limit=&before=` → `{data: ActivityDTO[], nextCursor}`; 401/404/422 (`invalid_cursor`).
+- Privacidad: las entradas de eventos privados ajenos salen sin título ni autor (`masked: true`, `actor: null`); el creador ve su título. Reutiliza `isHiddenFrom` de H7.
+- UI: página `/calendars/[id]/activity` ("Actividad") agrupada por día, frases i18n es/en con parámetros y plural, "Cargar más", estados vacío, carga y error; botón `calendar-activity` en la cabecera del calendario.
+- Tests: `activity.service.test.ts` (9 unitarios) y `activity.spec.ts` (4 e2e × 2 proyectos) más la página en `responsive.spec.ts` (320/768/1440). 161 unitarios y 104 e2e.
+
+#### Decisiones
+
+- El registro se escribe tras la operación principal (misma petición); solo las asignaciones en lote van en la misma transacción, porque el resto de servicios no usan transacciones.
+- Se registra el título del evento al crear/editar/borrar; el enmascarado se aplica al listar (el creador sigue viendo el suyo). El color de miembro, la creación del calendario y las invitaciones no se registran.
+- Las fechas de las frases "movió" se formatean en el navegador (zona horaria local).
+
+### H7 – Eventos privados (Fase 2)
+
+#### Añadido
+
+- Campo `private` en eventos (migración `0005`, zod, `EventDTO.private` y `EventDTO.masked`). Solo el creador ve el detalle; el resto, incluidos propietarios, recibe un DTO redactado con el horario y `masked: true` (`title` vacío, sin descripción, lugar, categoría, creador, asistentes ni recurrencia, color neutro). La UI muestra "Ocupado/a" (`events.busy`).
+- Redacción en un único punto del servidor: `redactEvent`/`isHiddenFrom` en `shared/utils/event-privacy.ts`, aplicada a listado, detalle, ocurrencias y excepciones; reutilizable por futuras features.
+- Editar, borrar o responder asistencia a un privado ajeno devuelve 403 `event_private`.
+- Series: la privacidad se aplica a todas sus ocurrencias y excepciones; `single` y las excepciones heredan el flag, `following`/`all` lo conservan o lo cambian (solo el creador).
+- UI: interruptor "Privado" en el formulario, candado en chips/agenda/detalle y detalle reducido a "Ocupado/a" y horario sin botones.
+- Tests: `events-privacy.test.ts` (11 unitarios) y `private-events.spec.ts` (2 e2e × 2 proyectos). 152 unitarios y 96 e2e.
+
+#### Decisiones
+
+- Al filtrar por otro miembro se omiten sus eventos privados, para no revelar quién creó cada bloque "Ocupado/a".
+- Un editor que modifica un evento ajeno no puede cambiar su privacidad (se conserva).
+
+### H6 – Capa de turnos superpuesta (Fase 2)
+
+#### Añadido
+
+- Las vistas mes, semana y día muestran los turnos de los miembros sin mezclarlos con los eventos: franjas con el color del turno y el color de la persona (mes), franjas horarias laterales por persona (semana/día) y etiquetas para turnos de día completo (Libre, Vacaciones).
+- Los turnos nocturnos se continúan al día siguiente hasta su hora de fin.
+- Interruptor "Mostrar turnos" en la barra de herramientas; respeta el filtro por miembro. Sin cambios de API: usa los endpoints de H4 (lectura permitida a todos los roles).
+- `shared/utils/shift-overlay.ts` con tests unitarios y e2e (mes, semana, continuación, ocultar). 141 unitarios y 92 e2e.
+
+### H5 – PWA
+
+#### Añadido
+
+- App instalable con `@vite-pwa/nuxt`: manifiesto (standalone, inicio en `/calendars`), iconos 192/512/maskable y apple-touch-icon (`scripts/generate-icons.mjs`), favicon SVG y `theme-color`.
+- Service worker con precaché de assets y lectura sin conexión (`NetworkFirst` para `GET /api/*` y páginas; excluye `/api/auth`).
+- Aviso "sin conexión" en el layout y opción "Instalar aplicación" en el menú de usuario cuando el navegador lo permite.
+- Al cerrar sesión se vacían las cachés del service worker (datos privados).
+- Tests: `pwa.spec.ts` (manifiesto, service worker, aviso offline). 88 e2e y 136 unitarios.
+
+#### Corregido
+
+- Tests estabilizados: 6 workers en Playwright, timeouts de Vitest a 30 s y espera de hidratación en el test de invitación.
+
+### H4 – Turnos laborales
+
+#### Añadido
+
+- Plantillas de turno por calendario (nombre, código, color, horario opcional) con atajo "Crear plantillas habituales" (Mañana, Tarde, Noche, Libre, Vacaciones); migración `0004`.
+- Asignación de un turno por persona y día, con pincel (clic para pintar, goma para borrar) y rejilla mensual en `/calendars/[id]/shifts`.
+- Patrones cíclicos (p. ej. `2M-2T-2N-4L`) aplicables a un rango de fechas (máx. 400 días).
+- Los turnos nocturnos que cruzan la medianoche se muestran también como continuación al día siguiente.
+- API: `shift-templates` (CRUD) y `shifts` (GET por rango, PUT en lote); editores gestionan, lectores solo consultan.
+- Tests: 136 unitarios y 79+ e2e (incluye responsive a 320/768/1440px).
+
+### H3 – Recurrencia
+
+#### Añadido
+
+- Eventos repetidos (diaria, semanal con días elegidos, mensual, anual) con intervalo y fin por fecha o número de repeticiones.
+- Excepciones: editar o eliminar "solo este", "este y los siguientes" o "todos" (`?scope=single|following|all`).
+- Ocurrencias virtuales con id `<serieId>@<inicio ISO>`; las excepciones se guardan como filas con `seriesId`/`originalStart`/`cancelled`.
+- Expansión con `rrule` respetando el horario de verano (`shared/utils/recurrence.ts`); migración `0003`.
+- UI: sección de repetición en el formulario, selector de alcance al editar, diálogo de alcance al eliminar y resumen en el detalle.
+- Tests: 115 unitarios y 74 e2e (desktop y móvil), incl. validaciones de la API.
+
+#### Limitaciones conocidas
+
+- La asistencia (RSVP) es por serie, no por ocurrencia.
+- Editar "todos" cambiando hora o regla descarta las excepciones previas.
+- La repetición mensual es por día del mes (los meses sin ese día se omiten).
+
+### H2 – Eventos y vistas
+
+#### Añadido
+
+- Eventos con título, descripción, lugar, categoría, color, zona horaria y modo "todo el día".
+- Vistas de calendario: mes, semana, día y agenda (30 días), navegación por periodos y estado en la URL (`view`, `date`, `member`).
+- Filtro por miembro y confirmación de asistencia (voy / no voy / quizá), también para lectores.
+- Permisos: editor o superior crea, edita y elimina; lectores solo ven y responden.
+- API `/api/calendars/:id/events` (listado por rango, CRUD y asistencia) con migración `0002`.
+- Lógica compartida de tiempos y vistas (`shared/utils/event-time.ts`, `calendar-view.ts`).
+- Tests: 87 unitarios y 70 e2e (desktop y móvil), incl. API de eventos y desbordamiento horizontal de las 4 vistas a 320/768/1440px.
+
+#### Cambiado
+
+- `/calendars/:id` pasa a ser la vista del calendario; miembros, invitaciones y ajustes se mueven a `/calendars/:id/settings`.
+- Los e2e usan un timeout de `expect` de 10 s (el hash de contraseñas en paralelo es lento).
+
+### H1 – Autenticación y calendarios compartidos
+
+#### Añadido
+
+- Registro e inicio de sesión con email y contraseña (scrypt, limitación de intentos, igualación de tiempos).
+- Inicio de sesión con Google (opcional, solo si hay credenciales).
+- Calendarios con roles (propietario, editor, lector), miembros y color propio por miembro.
+- Invitaciones por enlace (caducan a los 7 días), con restricción opcional por email.
+- Protección CSRF por comprobación de origen en `/api/`.
+- Migración automática de la BD al arrancar (PGlite embebido o Postgres vía `DATABASE_URL`).
+- i18n es/en con cambio de idioma desde el menú de usuario.
+- Tests: 52 unitarios (Vitest) y 52 e2e (Playwright, desktop y móvil, incluye comprobación de desbordamiento horizontal).
+
+#### Cambiado
+
+- Los e2e prueban la build de producción en el puerto 3100.
+- Variable de sesión: `NUXT_SESSION_PASSWORD` → `NUXT_APP_SECRET`.
+
+#### Corregido
+
+- `app.vue` ahora usa `<NuxtLayout>`.
+- Email opcional vacío en invitaciones ya no se valida como email inválido.
+- Rutas relativas y tipos `h3` en handlers del servidor.
+
+### H0 – Scaffolding
+
+- Nuxt 4, Nuxt UI, Drizzle + PGlite, i18n, Vitest, Playwright, ESLint, Prettier.
+- Especificación (`docs/ESPECIFICACION.md`) y reglas obligatorias (`docs/ESTANDARES.md`).

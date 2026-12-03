@@ -1,0 +1,10 @@
+node_modules
+.nuxt
+.output
+.data
+.git
+.vercel
+.env
+test-results
+playwright-report
+tests

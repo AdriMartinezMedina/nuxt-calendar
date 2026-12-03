@@ -1,0 +1,1 @@
+ALTER TABLE "shift_templates" ADD COLUMN "blocks_time" boolean DEFAULT true NOT NULL;

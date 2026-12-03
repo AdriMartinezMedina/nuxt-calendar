@@ -1,0 +1,44 @@
+# Despliegue de Nuxt Calendar
+
+## Demo pública en Vercel
+
+La demo usa el **Container runtime** de Vercel con [`Dockerfile.vercel`](../Dockerfile.vercel):
+
+- Misma build que producción, con **PGlite en `/tmp`** (efímero). Al arrancar, `scripts/demo-start.mjs` levanta el
+  servidor y carga los datos de demostración con `scripts/seed-demo.mjs` (Ana y Luis, calendario "Casa", turnos,
+  eventos, un evento privado y un plan con votación). Cuando Vercel duerme el contenedor, los datos se reinician.
+- `NUXT_PUBLIC_DEMO=1` muestra en `/login` las credenciales de prueba.
+- Variables del proyecto en Vercel: `PORT=3000` y `NUXT_APP_SECRET` (secreto aleatorio de 32+ caracteres).
+- Cada push a `main` despliega en producción (integración Git de Vercel).
+
+## Producción
+
+Con datos reales hace falta un Postgres persistente (Neon, Supabase, RDS...):
+
+```bash
+docker build -t nuxt-calendar .
+docker run -p 3000:3000 \
+  -e DATABASE_URL=postgres://usuario:clave@host/db \
+  -e NUXT_APP_SECRET=<secreto-de-32+-caracteres> \
+  nuxt-calendar
+```
+
+Sin `DATABASE_URL` el contenedor usa PGlite en el volumen `/data`. Las migraciones se aplican solas al arrancar.
+
+### Variables de entorno
+
+| Variable                                  | Descripción                                             |
+| ----------------------------------------- | ------------------------------------------------------- |
+| `DATABASE_URL`                            | Postgres real. Vacío = PGlite embebido                  |
+| `PGLITE_DIR`                              | Carpeta de PGlite (por defecto `.data/pglite`)          |
+| `NUXT_APP_SECRET`                         | Secreto de la sesión (obligatorio, 32+ caracteres)      |
+| `NUXT_OAUTH_GOOGLE_CLIENT_ID` / `_SECRET` | Activan el inicio de sesión con Google                  |
+| `NUXT_AUTH_RATE_LIMIT`                    | Intentos de login/registro por ventana (por defecto 10) |
+| `NUXT_PUBLIC_DEMO`                        | `1` muestra las credenciales de demo en `/login`        |
+
+### Lista previa
+
+- [ ] HTTPS y `NUXT_APP_SECRET` único por entorno.
+- [ ] Postgres con copias de seguridad.
+- [ ] Una instancia o rate limit compartido (hoy vive en memoria).
+- [ ] Sin `NUXT_PUBLIC_DEMO` ni datos de demo.

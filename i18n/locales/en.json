@@ -1,0 +1,531 @@
+{
+  "app": {
+    "name": "Nuxt Calendar"
+  },
+  "pwa": {
+    "offline": "You are offline. You will see the last saved data and cannot make changes.",
+    "install": "Install app"
+  },
+  "nav": {
+    "calendars": "Calendars",
+    "login": "Sign in",
+    "register": "Create account",
+    "logout": "Sign out",
+    "language": "Language"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "create": "Create",
+    "delete": "Delete",
+    "remove": "Remove",
+    "leave": "Leave",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "loading": "Loading…",
+    "retry": "Retry",
+    "or": "or",
+    "role": "Role",
+    "you": "you",
+    "today": "Today",
+    "edit": "Edit",
+    "close": "Close"
+  },
+  "validation": {
+    "required": "This field is required",
+    "too_long": "Text is too long",
+    "email": "Enter a valid email",
+    "password_min": "Password must be at least 8 characters",
+    "color": "Invalid color",
+    "timezone": "Invalid time zone",
+    "datetime": "Invalid date or time",
+    "end_after_start": "The end must be after the start",
+    "interval": "Enter a number between 1 and 99",
+    "count": "Enter a number between 1 and 500",
+    "recurrence_end": "Choose an end date or a number of repeats, not both",
+    "until_after_start": "The end date cannot be before the start",
+    "shift_code": "Use 1 to 3 characters, starting with a letter",
+    "shift_times": "Enter both start and end times, or leave both empty",
+    "availability_duration": "A block can't last more than 31 days",
+    "poll_options": "Provide 2 to 10 candidate dates",
+    "poll_future": "The date must be in the future",
+    "poll_duplicate": "This date is repeated"
+  },
+  "errors": {
+    "unknown": "An unexpected error occurred. Please try again.",
+    "validation_error": "Please check the data you entered.",
+    "unauthorized": "You must sign in.",
+    "forbidden": "You don't have permission to do this.",
+    "forbidden_origin": "Request blocked for security reasons.",
+    "rate_limited": "Too many attempts. Please wait a few minutes.",
+    "invalid_credentials": "Wrong email or password.",
+    "email_taken": "An account with that email already exists.",
+    "email_not_verified": "Your Google email is not verified.",
+    "calendar_not_found": "The calendar doesn't exist or you don't have access.",
+    "member_not_found": "The member doesn't exist.",
+    "invitation_not_found": "The invitation doesn't exist or has expired.",
+    "invitation_email_mismatch": "This invitation is for a different email address.",
+    "last_owner": "The calendar needs at least one owner.",
+    "color_taken": "That color is already used by another member.",
+    "event_not_found": "The event does not exist.",
+    "event_private": "This is another member's private event.",
+    "invalid_range": "The date range is not valid.",
+    "invalid_occurrence": "That occurrence does not exist in the series.",
+    "shift_not_found": "The shift template does not exist.",
+    "shift_code_taken": "A template with that code already exists.",
+    "shift_limit": "You have reached the maximum number of shift templates.",
+    "invalid_cursor": "The list can't be continued. Reload the page.",
+    "oauth_failed": "Could not sign in with Google.",
+    "poll_not_found": "The plan doesn't exist.",
+    "poll_not_open": "This plan is no longer open.",
+    "poll_closed": "Voting on this plan has ended.",
+    "poll_invalid_option": "That date doesn't belong to the plan.",
+    "availability_not_found": "The availability block doesn't exist.",
+    "availability_limit": "You've reached the maximum of active blocks (200).",
+    "invalid_free_slots": "The search parameters are not valid (max 31 days, duration 30 min to 12 h)."
+  },
+  "roles": {
+    "owner": "Owner",
+    "editor": "Editor",
+    "viewer": "Read only"
+  },
+  "home": {
+    "title": "Your calendar, shared",
+    "subtitle": "Shifts, plans and events for everyone in one place. Built for couples, families and friends."
+  },
+  "auth": {
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "google": "Continue with Google",
+    "login": {
+      "title": "Sign in",
+      "subtitle": "Access your calendars",
+      "submit": "Sign in",
+      "noAccount": "Don't have an account?"
+    },
+    "register": {
+      "title": "Create account",
+      "subtitle": "Start sharing your calendar",
+      "submit": "Create account",
+      "hasAccount": "Already have an account?"
+    },
+    "demo": {
+      "title": "Public demo",
+      "description": "Sign in as Ana (ana{'@'}demo.dev) or Luis (luis{'@'}demo.dev), password demo-calendar. Data is reset periodically.",
+      "fill": "Use Ana's account"
+    }
+  },
+  "calendars": {
+    "title": "My calendars",
+    "subtitle": "Your own calendars and those shared with you",
+    "new": "New calendar",
+    "members": "{count} member | {count} members",
+    "empty": {
+      "title": "You have no calendars yet",
+      "description": "Create the first one to start organizing plans and shifts."
+    },
+    "form": {
+      "name": "Name",
+      "namePlaceholder": "Couple, Family, Friends…",
+      "description": "Description (optional)"
+    },
+    "created": "Calendar created"
+  },
+  "calendar": {
+    "back": "Back to calendars",
+    "settings": "Settings",
+    "shifts": "Shifts",
+    "backToCalendar": "Back to calendar",
+    "activity": "Activity",
+    "settingsLink": "Calendar settings",
+    "saved": "Changes saved",
+    "deleteTitle": "Delete calendar",
+    "deleteConfirm": "The calendar and all its data will be deleted. This cannot be undone.",
+    "members": {
+      "title": "Members",
+      "color": "Change color",
+      "leaveConfirm": "Leave this calendar?",
+      "removeConfirm": "Remove this member?",
+      "updated": "Member updated"
+    },
+    "invitations": {
+      "title": "Invitations",
+      "description": "Share a link so others can join. It expires after 7 days.",
+      "create": "Create invitation",
+      "emailOptional": "Email (optional, restricts the invitation to that person)",
+      "empty": "No active invitations.",
+      "expires": "Expires on {date}",
+      "forEmail": "Only for {email}",
+      "revoke": "Revoke",
+      "created": "Invitation created"
+    },
+    "availability": "Availability",
+    "overlap": "When are we free?",
+    "polls": "Plans",
+    "more": "More sections"
+  },
+  "activity": {
+    "title": "Activity",
+    "description": "Recent changes in {name}",
+    "empty": {
+      "title": "No activity yet",
+      "description": "Calendar changes will show up here: events, shifts and members."
+    },
+    "loadMore": "Load more",
+    "loadError": "Couldn't load the activity.",
+    "someone": "Someone",
+    "status": {
+      "going": "Going",
+      "not_going": "Not going",
+      "maybe": "Maybe",
+      "busy": "Busy",
+      "available": "Available",
+      "dnd": "Do not disturb"
+    },
+    "phrase": {
+      "event": {
+        "created": "{actor} created the event “{title}”",
+        "updated": "{actor} edited the event “{title}”",
+        "moved": "{actor} moved “{title}” from {from} to {to}",
+        "deleted": "{actor} deleted the event “{title}”",
+        "responded": "{actor} replied “{status}” to “{title}”"
+      },
+      "eventMasked": {
+        "created": "A private event was created",
+        "updated": "A private event was edited",
+        "moved": "A private event was moved from {from} to {to}",
+        "deleted": "A private event was deleted",
+        "responded": "A private event received a reply"
+      },
+      "shift_template": {
+        "created": "{actor} created the shift template “{name}” ({code})",
+        "updated": "{actor} edited the shift template “{name}” ({code})",
+        "deleted": "{actor} deleted the shift template “{name}” ({code})"
+      },
+      "availability": {
+        "created": "{actor} set «{status}» from {from} to {to}",
+        "deleted": "{actor} removed their «{status}» block from {from} to {to}"
+      },
+      "shift_assignment": {
+        "assigned": "{actor} changed {count} shift for {member} | {actor} changed {count} shifts for {member}"
+      },
+      "member": {
+        "joined": "{actor} joined the calendar",
+        "role_changed": "{actor} changed {member}'s role from {fromRole} to {role}",
+        "removed": "{actor} removed {member}",
+        "left": "{actor} left the calendar"
+      },
+      "calendar": {
+        "updated": "{actor} edited the calendar “{name}”"
+      },
+      "poll": {
+        "created": "{actor} proposed the plan “{title}”",
+        "updated": "{actor} edited the plan “{title}”",
+        "responded": "{actor} voted on the plan “{title}”",
+        "confirmed": "{actor} confirmed the plan “{title}” for {from}",
+        "cancelled": "{actor} cancelled the plan “{title}”",
+        "deleted": "{actor} deleted the plan “{title}”"
+      }
+    }
+  },
+  "availability": {
+    "title": "Availability",
+    "description": "Who is busy or available in {name}. Only status and time are shared, never details.",
+    "now": "Now",
+    "members": "Current status",
+    "quick": {
+      "title": "Quick action",
+      "busy1h": "Busy 1 h",
+      "busy3h": "Busy 3 h",
+      "busyTomorrow": "Busy until tomorrow",
+      "dndToday": "Do not disturb today",
+      "available": "Available"
+    },
+    "form": {
+      "title": "Custom block",
+      "status": "Status",
+      "start": "Start",
+      "end": "End",
+      "note": "Note (only you can see it)",
+      "notePlaceholder": "Dentist, meeting…",
+      "submit": "Save block",
+      "invalid": "Enter a valid start and end."
+    },
+    "saved": "Availability updated",
+    "mine": "My blocks",
+    "mineEmpty": "You have no active blocks.",
+    "others": "Other members' blocks",
+    "othersEmpty": "Nobody else has set any blocks.",
+    "loadError": "Availability could not be loaded.",
+    "deleteTitle": "Delete block",
+    "deleteConfirm": "This availability block will be removed.",
+    "deleted": "Block deleted",
+    "deleteAria": "Delete block from {from} to {to}",
+    "range": "{from} – {to}",
+    "status": {
+      "busy": "Busy",
+      "available": "Available",
+      "dnd": "Do not disturb"
+    }
+  },
+  "shifts": {
+    "title": "Shifts",
+    "templates": "Templates",
+    "pattern": "Apply pattern",
+    "member": "Person",
+    "brush": "Brush",
+    "erase": "Clear shift",
+    "hint": "Pick a template and tap days to paint them.",
+    "viewerHint": "You can only view the shifts of this calendar.",
+    "fullDay": "All day",
+    "continues": "Continues from yesterday's shift",
+    "loadError": "Shifts could not be loaded.",
+    "empty": "There are no shift templates yet. Create your own or start with the usual ones.",
+    "emptyViewer": "No shift templates have been defined yet.",
+    "grid": "Shifts of the month",
+    "template": {
+      "new": "New template",
+      "edit": "Edit template",
+      "name": "Name",
+      "code": "Code (1-3 characters)",
+      "color": "Color",
+      "start": "Start",
+      "end": "End",
+      "fullDay": "All-day shift (no hours)",
+      "createDefaults": "Create the usual templates",
+      "created": "Template created",
+      "updated": "Template updated",
+      "deleted": "Template deleted",
+      "deleteConfirm": "The template and every shift using it will be deleted.",
+      "list": "Shift templates",
+      "crossesMidnight": "Crosses midnight",
+      "blocksTime": "Blocks time",
+      "blocksTimeHint": "Turn off for days off: they don't count as busy when finding slots."
+    },
+    "defaults": {
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "night": "Night",
+      "off": "Off",
+      "vacation": "Vacation"
+    },
+    "patternForm": {
+      "title": "Apply a pattern",
+      "label": "Pattern",
+      "hint": "Number of days and template code, e.g. 2M-2T-2N-4L. It repeats cyclically.",
+      "from": "From",
+      "to": "To",
+      "unknown": "Invalid codes: {codes}",
+      "preview": "{count} days will be assigned",
+      "tooLong": "The range cannot exceed {max} days.",
+      "apply": "Apply",
+      "applied": "Pattern applied"
+    },
+    "fullDayFree": "All day (free)"
+  },
+  "views": {
+    "label": "View",
+    "month": "Month",
+    "week": "Week",
+    "day": "Day",
+    "agenda": "Agenda",
+    "previous": "Previous",
+    "next": "Next",
+    "member": "Member",
+    "filterAll": "Everyone",
+    "filterMine": "My events",
+    "shifts": "Show shifts",
+    "more": "+{count} more",
+    "emptyAgenda": "No events in the next 30 days.",
+    "emptyDay": "No events this day.",
+    "loadError": "Could not load events."
+  },
+  "events": {
+    "new": "New event",
+    "edit": "Edit event",
+    "title": "Title",
+    "description": "Description (optional)",
+    "location": "Location (optional)",
+    "allDay": "All day",
+    "start": "Start",
+    "end": "End",
+    "category": "Category",
+    "color": "Color",
+    "colorDefault": "Default color (yours)",
+    "created": "Event created",
+    "updated": "Event updated",
+    "deleted": "Event deleted",
+    "deleteTitle": "Delete event",
+    "deleteConfirm": "The event will be deleted for every member.",
+    "createdBy": "Created by {name}",
+    "busy": "Busy",
+    "private": "Private",
+    "privateHint": "Other members will only see that you are busy, without title or details.",
+    "privateIcon": "Private event",
+    "allDayLabel": "All day",
+    "recurrence": {
+      "label": "Repeat",
+      "none": "Does not repeat",
+      "daily": "Every day",
+      "weekly": "Every week",
+      "monthly": "Every month",
+      "yearly": "Every year",
+      "every": "Every",
+      "unit": {
+        "daily": "day | days",
+        "weekly": "week | weeks",
+        "monthly": "month | months",
+        "yearly": "year | years"
+      },
+      "weekdays": "Days of the week",
+      "ends": "Ends",
+      "endNever": "Never",
+      "endUntil": "On date",
+      "endCount": "After a number of times",
+      "until": "End date",
+      "count": "Repeats",
+      "summary": "Repeats every {n} {unit}",
+      "summaryUntil": "until {date}",
+      "summaryCount": "{count} times"
+    },
+    "scope": {
+      "label": "Apply to",
+      "single": "This event only",
+      "following": "This and following events",
+      "all": "All events in the series",
+      "deleteTitle": "Delete recurring event",
+      "deleteHint": "Which events of the series do you want to delete?"
+    },
+    "attendance": {
+      "label": "Are you going?",
+      "going": "Going",
+      "not_going": "Not going",
+      "maybe": "Maybe",
+      "none": "Nobody has replied yet."
+    },
+    "categories": {
+      "personal": "Personal",
+      "work": "Work",
+      "family": "Family",
+      "social": "Social",
+      "health": "Health",
+      "travel": "Travel",
+      "other": "Other"
+    }
+  },
+  "join": {
+    "title": "Calendar invitation",
+    "description": "You have been invited to join \"{name}\" as {role}.",
+    "accept": "Join calendar",
+    "invalid": "This invitation is invalid or has expired."
+  },
+  "overlap": {
+    "title": "When are we free?",
+    "description": "Common free slots in {name}, taking shifts, events and availability into account. Only schedules are used, never contents.",
+    "members": "Members",
+    "from": "From",
+    "to": "To",
+    "duration": "Duration",
+    "windowStart": "From time",
+    "windowEnd": "Until time",
+    "search": "Find slots",
+    "noMembers": "Select at least one member.",
+    "invalid": "Check the range (max 31 days), the duration and the daily window.",
+    "loading": "Finding slots…",
+    "loadError": "Couldn't calculate the slots.",
+    "emptyTitle": "No common slots",
+    "emptyDescription": "Try another range, a shorter duration or a wider daily window.",
+    "results": "Best slots",
+    "slotAria": "Slot on {date}, from {start} to {end}",
+    "free": "Free from {start} to {end}",
+    "score": "Score {score}",
+    "create": "Create event",
+    "createAria": "Create event on {date} from {start} to {end}",
+    "minutes": "{count} min",
+    "hours": "{count} h",
+    "hoursMinutes": "{h} h {m} min"
+  },
+  "polls": {
+    "title": "Plans",
+    "description": "Propose several dates in {name} and vote until one is confirmed.",
+    "new": "New plan",
+    "loadError": "Could not load the plans.",
+    "empty": {
+      "title": "No plans yet",
+      "description": "Propose a plan with several candidate dates so everyone can vote."
+    },
+    "emptyViewer": "No plans yet. Editors can propose them.",
+    "status": {
+      "open": "Open",
+      "confirmed": "Confirmed",
+      "cancelled": "Cancelled"
+    },
+    "createdBy": "Proposed by {name}",
+    "optionCount": "{count} date | {count} dates",
+    "pending": "{count} still to vote | {count} still to vote",
+    "voted": "You voted",
+    "notVoted": "You haven't voted yet",
+    "range": "{from} – {to}",
+    "form": {
+      "title": "New plan",
+      "name": "Title",
+      "namePlaceholder": "Dinner, getaway, birthday…",
+      "description": "Description (optional)",
+      "location": "Location (optional)",
+      "closesAt": "Voting closes (optional)",
+      "options": "Candidate dates",
+      "optionHint": "2 to 10 future dates, no repeats.",
+      "start": "Start of option {n}",
+      "end": "End of option {n}",
+      "optionLabel": "Option {n}",
+      "add": "Add date",
+      "remove": "Remove option {n}",
+      "submit": "Propose plan",
+      "invalidOptions": "Check the dates: they must be in the future, end after start and not repeat.",
+      "invalidClose": "The closing time must be in the future."
+    },
+    "created": "Plan proposed",
+    "detail": {
+      "options": "Dates and votes",
+      "matrix": "Votes by member",
+      "member": "Member",
+      "best": "Best option",
+      "yesCount": "{count} yes",
+      "maybeCount": "{count} maybe",
+      "noCount": "{count} no",
+      "missing": "Still to vote: {names}",
+      "allVoted": "Everyone has voted",
+      "closesAt": "Voting closes on {date}",
+      "noVote": "No vote",
+      "confirmedOn": "Confirmed for {date}",
+      "viewEvent": "View in calendar"
+    },
+    "vote": {
+      "yes": "Yes",
+      "maybe": "Maybe",
+      "no": "No",
+      "group": "Your vote for {date}",
+      "saved": "Vote saved"
+    },
+    "confirm": {
+      "action": "Confirm this date",
+      "title": "Confirm plan",
+      "description": "The event will be created for {date} and those who voted yes or maybe will be added as attendees. This can't be undone.",
+      "done": "Plan confirmed: event created"
+    },
+    "cancel": {
+      "action": "Cancel plan",
+      "title": "Cancel plan",
+      "description": "The plan will stop accepting votes. No event will be created.",
+      "done": "Plan cancelled"
+    },
+    "delete": {
+      "action": "Delete plan",
+      "title": "Delete plan",
+      "description": "The plan and all its votes will be deleted. If it was confirmed, the event stays.",
+      "done": "Plan deleted"
+    },
+    "back": "Back to plans"
+  }
+}

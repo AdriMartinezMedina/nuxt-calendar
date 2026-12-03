@@ -1,0 +1,23 @@
+import { mkdirSync } from 'node:fs'
+import { drizzle as drizzlePglite } from 'drizzle-orm/pglite'
+import { drizzle as drizzlePostgres } from 'drizzle-orm/postgres-js'
+import { PGlite } from '@electric-sql/pglite'
+import postgres from 'postgres'
+import * as schema from './schema'
+
+export type Db = ReturnType<typeof drizzlePglite<typeof schema>>
+
+// Sin DATABASE_URL se usa PGlite embebido; con URL, Postgres real (mismo esquema y API).
+export function createDb(
+  url = process.env.DATABASE_URL,
+  dataDir = process.env.PGLITE_DIR ?? '.data/pglite',
+): Db {
+  if (url) return drizzlePostgres(postgres(url), { schema }) as unknown as Db
+  mkdirSync(dataDir, { recursive: true })
+  return drizzlePglite(new PGlite(dataDir), { schema })
+}
+
+let instance: Db | undefined
+export function useDb(): Db {
+  return (instance ??= createDb())
+}

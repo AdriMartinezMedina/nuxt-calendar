@@ -1,0 +1,92 @@
+export default defineNuxtConfig({
+  compatibilityDate: '2025-07-15',
+  devtools: { enabled: true },
+  modules: ['@nuxt/ui', '@nuxt/eslint', '@nuxtjs/i18n', 'nuxt-auth-utils', '@vite-pwa/nuxt'],
+  pwa: {
+    registerType: 'autoUpdate',
+    manifest: {
+      name: 'Nuxt Calendar',
+      short_name: 'Calendar',
+      description: 'Calendario compartido para parejas, familias y amigos',
+      lang: 'es',
+      theme_color: '#3b82f6',
+      background_color: '#ffffff',
+      display: 'standalone',
+      start_url: '/calendars',
+      scope: '/',
+      icons: [
+        { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
+        { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
+        {
+          src: 'maskable-icon-512x512.png',
+          sizes: '512x512',
+          type: 'image/png',
+          purpose: 'maskable',
+        },
+      ],
+    },
+    workbox: {
+      navigateFallback: null,
+      globPatterns: ['**/*.{js,css,ico,png,svg,woff2}'],
+      runtimeCaching: [
+        {
+          urlPattern: ({ url, request }: { url: URL; request: Request }) =>
+            request.method === 'GET' &&
+            url.pathname.startsWith('/api/') &&
+            !url.pathname.startsWith('/api/auth/'),
+          handler: 'NetworkFirst',
+          options: {
+            cacheName: 'api-read',
+            networkTimeoutSeconds: 4,
+            expiration: { maxEntries: 100, maxAgeSeconds: 604800 },
+          },
+        },
+        {
+          urlPattern: ({ request }: { request: Request }) => request.mode === 'navigate',
+          handler: 'NetworkFirst',
+          options: { cacheName: 'pages', networkTimeoutSeconds: 4, expiration: { maxEntries: 30 } },
+        },
+      ],
+    },
+    client: { installPrompt: true },
+    devOptions: { enabled: false },
+  },
+  css: ['~/assets/css/main.css'],
+  build: { transpile: ['vue-router'] },
+  typescript: { strict: true },
+  i18n: {
+    defaultLocale: 'es',
+    strategy: 'no_prefix',
+    locales: [
+      { code: 'es', language: 'es-ES', name: 'Español', file: 'es.json' },
+      { code: 'en', language: 'en-US', name: 'English', file: 'en.json' },
+    ],
+  },
+  app: {
+    head: {
+      htmlAttrs: { lang: 'es' },
+      meta: [
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { name: 'theme-color', content: '#3b82f6' },
+      ],
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+      ],
+    },
+  },
+  runtimeConfig: {
+    authRateLimit: 10,
+    oauth: {
+      google: {
+        clientId: '',
+        clientSecret: '',
+      },
+    },
+    public: {
+      // NUXT_PUBLIC_DEMO=1 muestra en /login las credenciales de la demo pública
+      demo: false,
+      googleEnabled: Boolean(process.env.NUXT_OAUTH_GOOGLE_CLIENT_ID),
+    },
+  },
+})
