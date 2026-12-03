@@ -4,13 +4,19 @@
 
 La demo usa el **Container runtime** de Vercel con [`Dockerfile.vercel`](../Dockerfile.vercel):
 
-- Misma build que producción, con **PGlite en `/tmp`** (efímero). Al arrancar, `scripts/demo-start.mjs` levanta el
-  servidor y carga los datos de demostración con `scripts/seed-demo.mjs` (Ana y Luis, calendario "Casa", turnos,
-  eventos, un evento privado y un plan con votación). Mientras se cargan, `server/middleware/demo-seeding.ts`
-  responde 503 (con recarga automática) a las visitas, para que nadie vea la demo vacía. Cuando Vercel duerme el
-  contenedor, los datos se reinician.
+- Misma build que producción. Vercel reparte las peticiones entre **varias instancias** del contenedor, así que la
+  BD es **Neon** (Postgres, integración del Marketplace de Vercel), compartida por todas. Sin `DATABASE_URL` cae a
+  PGlite efímero en `/tmp` por instancia y los datos no se comparten entre ellas.
+- Las migraciones se aplican al arrancar con un cerrojo (`pg_advisory_lock`) por la conexión directa
+  (`DATABASE_URL_UNPOOLED`), para que dos instancias que arrancan a la vez no choquen. Las consultas van por el pooler
+  (`DATABASE_URL`, host `-pooler`, sin sentencias preparadas con nombre).
+- Al arrancar, `scripts/demo-start.mjs` carga los datos de demostración si no existen (`scripts/seed-demo.mjs`,
+  idempotente: Ana y Luis, calendario "Casa", turnos, eventos, un evento privado y un plan con votación). Mientras
+  tanto, `server/middleware/demo-seeding.ts` responde 503 (con recarga automática) a las visitas.
 - `NUXT_PUBLIC_DEMO=1` muestra en `/login` las credenciales de prueba.
-- Variables del proyecto en Vercel: `PORT=3000` y `NUXT_APP_SECRET` (secreto aleatorio de 32+ caracteres).
+- Variables del proyecto en Vercel: `PORT=3000`, `NUXT_APP_SECRET` (secreto aleatorio de 32+ caracteres, el mismo en
+  todas las instancias porque sella la sesión) y las que crea la integración de Neon (`DATABASE_URL`,
+  `DATABASE_URL_UNPOOLED`...).
 - Cada push a `main` despliega en producción (integración Git de Vercel).
 
 ## Producción
@@ -33,6 +39,7 @@ imagen) se aplican solas al arrancar; mientras tanto, la API retiene las peticio
 | Variable                                  | Descripción                                             |
 | ----------------------------------------- | ------------------------------------------------------- |
 | `DATABASE_URL`                            | Postgres real. Vacío = PGlite embebido                  |
+| `DATABASE_URL_UNPOOLED`                   | Conexión directa para migraciones (si hay pooler)       |
 | `PGLITE_DIR`                              | Carpeta de PGlite (por defecto `.data/pglite`)          |
 | `NUXT_APP_SECRET`                         | Secreto de la sesión (obligatorio, 32+ caracteres)      |
 | `NUXT_OAUTH_GOOGLE_CLIENT_ID` / `_SECRET` | Activan el inicio de sesión con Google                  |

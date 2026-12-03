@@ -12,7 +12,11 @@ export function createDb(
   url = process.env.DATABASE_URL,
   dataDir = process.env.PGLITE_DIR ?? '.data/pglite',
 ): Db {
-  if (url) return drizzlePostgres(postgres(url), { schema }) as unknown as Db
+  if (url) {
+    // A través de un pooler en modo transacción (Neon: host "-pooler") no se usan sentencias preparadas con nombre.
+    const pooled = new URL(url).hostname.includes('-pooler')
+    return drizzlePostgres(postgres(url, { max: 5, prepare: !pooled }), { schema }) as unknown as Db
+  }
   mkdirSync(dataDir, { recursive: true })
   return drizzlePglite(new PGlite(dataDir), { schema })
 }
