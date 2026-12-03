@@ -4,10 +4,13 @@ Registro de cambios por hito. Formato basado en [Keep a Changelog](https://keepa
 
 ## [Sin publicar]
 
+## [0.11.0] – 2026-12-03
+
 ### Repositorio y despliegue
 
 #### Añadido
 
+- Git Flow: ramas `master` (producción) y `develop` (integración) protegidas, `feature/*` por pull request y guía en `CONTRIBUTING.md`.
 - Repositorio en GitHub con CI (lint, typecheck, tests unitarios y build) y demo pública en Vercel (`Dockerfile.vercel`, PGlite efímero y datos de demostración con `npm run seed:demo`).
 - Aviso de demo en `/login` (`NUXT_PUBLIC_DEMO=1`) con las credenciales de prueba (i18n es/en).
 - Documentación en `docs/`: funcionalidades, tecnologías, arquitectura, despliegue, especificación, estándares y roadmap.
