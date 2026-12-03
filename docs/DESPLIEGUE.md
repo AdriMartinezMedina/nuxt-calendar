@@ -6,7 +6,9 @@ La demo usa el **Container runtime** de Vercel con [`Dockerfile.vercel`](../Dock
 
 - Misma build que producción, con **PGlite en `/tmp`** (efímero). Al arrancar, `scripts/demo-start.mjs` levanta el
   servidor y carga los datos de demostración con `scripts/seed-demo.mjs` (Ana y Luis, calendario "Casa", turnos,
-  eventos, un evento privado y un plan con votación). Cuando Vercel duerme el contenedor, los datos se reinician.
+  eventos, un evento privado y un plan con votación). Mientras se cargan, `server/middleware/demo-seeding.ts`
+  responde 503 (con recarga automática) a las visitas, para que nadie vea la demo vacía. Cuando Vercel duerme el
+  contenedor, los datos se reinician.
 - `NUXT_PUBLIC_DEMO=1` muestra en `/login` las credenciales de prueba.
 - Variables del proyecto en Vercel: `PORT=3000` y `NUXT_APP_SECRET` (secreto aleatorio de 32+ caracteres).
 - Cada push a `main` despliega en producción (integración Git de Vercel).
