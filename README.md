@@ -24,6 +24,7 @@ contraseña `demo-calendar` (los datos se reinician periódicamente).
 | [docs/ESTANDARES.md](./docs/ESTANDARES.md)           | Reglas de calidad del proyecto                |
 | [docs/ROADMAP.md](./docs/ROADMAP.md)                 | Plan de evolución a producto                  |
 | [CHANGELOG.md](./CHANGELOG.md)                       | Cambios por hito (H0–H11)                     |
+| [CONTRIBUTING.md](./CONTRIBUTING.md) | Ramas (`master`, `develop`, `feature/*`) y cómo publicar |
 
 ## Puesta en marcha
 
