@@ -4,6 +4,36 @@ Registro de cambios por hito. Formato basado en [Keep a Changelog](https://keepa
 
 ## [Sin publicar]
 
+## [0.12.0] – 2026-12-04
+
+### Rediseño de la interfaz: «Tinta y personas»
+
+#### Cambiado
+
+- Nuevo design system: neutros cálidos (stone) y un primario negro tinta; el color queda reservado a miembros, turnos y eventos. Bricolage Grotesque para títulos e Inter para el resto. Tokens claro/oscuro en `main.css` y `app.config.ts` e iconos de la PWA en tinta.
+- Estructura: barra superior común. Dentro de un calendario hay cabecera con migas y pestañas de sección (Calendario, Turnos, Coincidir, Disponibilidad, Planes, Actividad, Ajustes) en todos los tamaños, en lugar del menú «Más secciones». En móvil, «Nuevo evento» es un botón flotante.
+- Portada nueva, acceso y registro a dos paneles, lista de calendarios en tarjetas e invitación con permisos.
+- Vistas del calendario:
+  - píldoras de turno con el color del miembro;
+  - barra de herramientas en una fila en escritorio;
+  - lista de «Próximos eventos» bajo el mes en móvil;
+  - agenda con bloque de fecha.
+- Páginas de sección:
+  - Turnos: paleta de brocha que hace de leyenda.
+  - Coincidir: dos columnas con tarjetas de hueco.
+  - Disponibilidad: tarjetas de estado.
+  - Planes: barra de votos y voto segmentado.
+  - Actividad: línea de tiempo agrupada (Hoy, Ayer…).
+  - Ajustes: dos columnas con zona de peligro.
+- Modales: en móvil, hojas a pantalla completa con pie fijo; las confirmaciones, hoja inferior. Formulario de evento por secciones y detalle con filas de iconos.
+- Colores de estado (éxito, aviso, error) un tono más oscuros en claro para un contraste AA.
+
+#### Añadido
+
+- `docs/REDISENO.md` (análisis, diseños, desviaciones) y `scripts/screenshots.mjs`, que captura todas las páginas en escritorio, tablet y móvil, en claro y oscuro (`docs/screenshots/before` y `after`).
+- Auditoría de accesibilidad `tests/e2e/a11y.spec.ts` con axe (WCAG 2.1 AA, claro y oscuro): sin infracciones graves ni críticas.
+- Título del documento («Nuxt Calendar») en todas las páginas.
+
 ## [0.11.0] – 2026-12-03
 
 ### Repositorio y despliegue
