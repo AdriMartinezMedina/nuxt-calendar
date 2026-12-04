@@ -2,9 +2,9 @@
 import { deflateSync } from 'node:zlib'
 import { mkdirSync, writeFileSync } from 'node:fs'
 
-const BG = [59, 130, 246]
-const FG = [255, 255, 255]
-const ACCENT = [37, 99, 235]
+const BG = [28, 25, 23]
+const FG = [250, 250, 249]
+const ACCENT = [68, 64, 60]
 
 function crc32(buf) {
   let c

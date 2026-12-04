@@ -9,8 +9,8 @@ export default defineNuxtConfig({
       short_name: 'Calendar',
       description: 'Calendario compartido para parejas, familias y amigos',
       lang: 'es',
-      theme_color: '#3b82f6',
-      background_color: '#ffffff',
+      theme_color: '#1c1917',
+      background_color: '#f5f5f4',
       display: 'standalone',
       start_url: '/calendars',
       scope: '/',
@@ -52,6 +52,10 @@ export default defineNuxtConfig({
     devOptions: { enabled: false },
   },
   css: ['~/assets/css/main.css'],
+  // Fuentes del design system, servidas desde el propio dominio (sirven también sin conexión)
+  fonts: {
+    defaults: { weights: [400, 500, 600, 700], styles: ['normal', 'italic'] },
+  },
   build: { transpile: ['vue-router'] },
   typescript: { strict: true },
   i18n: {
@@ -67,7 +71,8 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'es' },
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'theme-color', content: '#3b82f6' },
+        { name: 'theme-color', content: '#f5f5f4', media: '(prefers-color-scheme: light)' },
+        { name: 'theme-color', content: '#0c0a09', media: '(prefers-color-scheme: dark)' },
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
