@@ -57,12 +57,7 @@ async function onSubmit({ data }: FormSubmitEvent<LoginInput>) {
             {{ t('auth.demo.credentials') }}
           </p>
         </div>
-        <UButton
-          color="neutral"
-          variant="outline"
-          :label="t('auth.demo.fill')"
-          @click="fillDemo"
-        />
+        <UButton color="neutral" variant="outline" :label="t('auth.demo.fill')" @click="fillDemo" />
       </div>
       <UAlert v-if="error" color="error" variant="subtle" :title="error" role="alert" />
       <UFormField name="email" :label="t('auth.email')" required>
@@ -83,9 +78,11 @@ async function onSubmit({ data }: FormSubmitEvent<LoginInput>) {
 
     <template #footer>
       {{ t('auth.login.noAccount') }}
-      <ULink :to="registerLink" class="font-semibold text-highlighted underline-offset-4 hover:underline">{{
-        t('nav.register')
-      }}</ULink>
+      <ULink
+        :to="registerLink"
+        class="font-semibold text-highlighted underline-offset-4 hover:underline"
+        >{{ t('nav.register') }}</ULink
+      >
     </template>
   </AuthCard>
 </template>

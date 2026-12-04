@@ -217,13 +217,13 @@ async function removeBlock() {
 
       <div v-if="loaded" class="flex flex-col gap-6">
         <section aria-labelledby="availability-members">
-          <h2 id="availability-members" class="mb-3 font-heading text-base font-semibold text-highlighted">
+          <h2
+            id="availability-members"
+            class="mb-3 font-heading text-base font-semibold text-highlighted"
+          >
             {{ t('availability.members') }}
           </h2>
-          <ul
-            class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
-            data-testid="availability-members"
-          >
+          <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-testid="availability-members">
             <li
               v-for="member in members"
               :key="member.userId"
@@ -247,8 +247,13 @@ async function removeBlock() {
 
         <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div class="flex flex-col gap-6">
-            <section class="surface-card flex flex-col gap-3 p-4 sm:p-5" :aria-label="t('availability.quick.title')">
-              <h2 class="font-heading text-base font-semibold text-highlighted">{{ t('availability.quick.title') }}</h2>
+            <section
+              class="surface-card flex flex-col gap-3 p-4 sm:p-5"
+              :aria-label="t('availability.quick.title')"
+            >
+              <h2 class="font-heading text-base font-semibold text-highlighted">
+                {{ t('availability.quick.title') }}
+              </h2>
               <div class="flex flex-wrap gap-2" data-testid="availability-quick">
                 <UButton
                   v-for="action in QUICK_ACTIONS"
@@ -265,8 +270,13 @@ async function removeBlock() {
               </div>
             </section>
 
-            <section class="surface-card flex flex-col gap-4 p-4 sm:p-5" :aria-label="t('availability.form.title')">
-              <h2 class="font-heading text-base font-semibold text-highlighted">{{ t('availability.form.title') }}</h2>
+            <section
+              class="surface-card flex flex-col gap-4 p-4 sm:p-5"
+              :aria-label="t('availability.form.title')"
+            >
+              <h2 class="font-heading text-base font-semibold text-highlighted">
+                {{ t('availability.form.title') }}
+              </h2>
               <form
                 class="grid gap-4 sm:grid-cols-2"
                 data-testid="availability-form"
@@ -324,7 +334,10 @@ async function removeBlock() {
 
           <div class="flex flex-col gap-6">
             <section class="surface-card overflow-hidden" aria-labelledby="availability-mine">
-              <h2 id="availability-mine" class="border-b border-default px-4 py-3 sm:px-5 font-heading text-base font-semibold text-highlighted">
+              <h2
+                id="availability-mine"
+                class="border-b border-default px-4 py-3 sm:px-5 font-heading text-base font-semibold text-highlighted"
+              >
                 {{ t('availability.mine') }}
               </h2>
               <p
@@ -343,7 +356,9 @@ async function removeBlock() {
                 >
                   <div class="flex min-w-0 flex-col items-start gap-1">
                     <AvailabilityChip :status="block.status" />
-                    <span class="text-sm text-highlighted tabular-nums">{{ rangeLabel(block) }}</span>
+                    <span class="text-sm text-highlighted tabular-nums">{{
+                      rangeLabel(block)
+                    }}</span>
                     <p
                       v-if="block.note"
                       class="text-xs break-words text-muted"
@@ -370,7 +385,10 @@ async function removeBlock() {
             </section>
 
             <section class="surface-card overflow-hidden" aria-labelledby="availability-others">
-              <h2 id="availability-others" class="border-b border-default px-4 py-3 sm:px-5 font-heading text-base font-semibold text-highlighted">
+              <h2
+                id="availability-others"
+                class="border-b border-default px-4 py-3 sm:px-5 font-heading text-base font-semibold text-highlighted"
+              >
                 {{ t('availability.others') }}
               </h2>
               <p
@@ -389,7 +407,9 @@ async function removeBlock() {
                 >
                   <span class="text-sm font-semibold text-highlighted">{{ block.name }}</span>
                   <AvailabilityChip :status="block.status" />
-                  <span class="basis-full text-sm text-muted tabular-nums">{{ rangeLabel(block) }}</span>
+                  <span class="basis-full text-sm text-muted tabular-nums">{{
+                    rangeLabel(block)
+                  }}</span>
                 </li>
               </ul>
             </section>

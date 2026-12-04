@@ -217,9 +217,9 @@ async function submit() {
   <UModal v-model:open="open" :title="event ? t('events.edit') : t('events.new')">
     <template #body>
       <UForm
+        id="event-form-el"
         :schema="schema"
         :state="state"
-        id="event-form-el"
         class="flex flex-col gap-6"
         data-testid="event-form"
         @submit="submit"

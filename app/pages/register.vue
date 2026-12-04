@@ -60,9 +60,11 @@ async function onSubmit({ data }: FormSubmitEvent<RegisterInput>) {
 
     <template #footer>
       {{ t('auth.register.hasAccount') }}
-      <ULink :to="loginLink" class="font-semibold text-highlighted underline-offset-4 hover:underline">{{
-        t('nav.login')
-      }}</ULink>
+      <ULink
+        :to="loginLink"
+        class="font-semibold text-highlighted underline-offset-4 hover:underline"
+        >{{ t('nav.login') }}</ULink
+      >
     </template>
   </AuthCard>
 </template>

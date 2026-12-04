@@ -301,7 +301,10 @@ const closesLabel = computed(() =>
         </section>
 
         <section aria-labelledby="poll-options-title">
-          <h2 id="poll-options-title" class="mb-3 font-heading text-lg font-semibold text-highlighted">
+          <h2
+            id="poll-options-title"
+            class="mb-3 font-heading text-lg font-semibold text-highlighted"
+          >
             {{ t('polls.detail.options') }}
           </h2>
           <ul class="grid gap-3 md:grid-cols-2 lg:grid-cols-3 lg:gap-4" data-testid="poll-options">
@@ -325,9 +328,10 @@ const closesLabel = computed(() =>
                   <span class="text-[11px] font-semibold tracking-wide text-muted uppercase">{{
                     datePart(option, { weekday: 'short' })
                   }}</span>
-                  <span class="font-heading text-2xl leading-none font-bold text-highlighted tabular-nums">{{
-                    datePart(option, { day: 'numeric' })
-                  }}</span>
+                  <span
+                    class="font-heading text-2xl leading-none font-bold text-highlighted tabular-nums"
+                    >{{ datePart(option, { day: 'numeric' }) }}</span
+                  >
                   <span class="text-[11px] font-medium text-muted uppercase">{{
                     datePart(option, { month: 'short' })
                   }}</span>
@@ -363,7 +367,10 @@ const closesLabel = computed(() =>
                     :style="{ width: share(option, value) }"
                   />
                 </div>
-                <p class="flex flex-wrap gap-x-3 text-xs font-medium text-muted tabular-nums" data-testid="poll-counts">
+                <p
+                  class="flex flex-wrap gap-x-3 text-xs font-medium text-muted tabular-nums"
+                  data-testid="poll-counts"
+                >
                   <span class="inline-flex items-center gap-1">
                     <span class="size-2 rounded-full bg-success" aria-hidden="true" />{{
                       t('polls.detail.yesCount', { count: option.counts.yes })
@@ -442,14 +449,21 @@ const closesLabel = computed(() =>
         </section>
 
         <section class="hidden md:block" aria-labelledby="poll-matrix-title">
-          <h2 id="poll-matrix-title" class="mb-3 font-heading text-lg font-semibold text-highlighted">
+          <h2
+            id="poll-matrix-title"
+            class="mb-3 font-heading text-lg font-semibold text-highlighted"
+          >
             {{ t('polls.detail.matrix') }}
           </h2>
           <div class="surface-card overflow-x-auto">
             <table class="w-full text-left text-sm" data-testid="poll-matrix">
-              <thead class="border-b border-default bg-muted text-xs tracking-wide text-muted uppercase">
+              <thead
+                class="border-b border-default bg-muted text-xs tracking-wide text-muted uppercase"
+              >
                 <tr>
-                  <th scope="col" class="px-4 py-2.5 font-semibold">{{ t('polls.detail.member') }}</th>
+                  <th scope="col" class="px-4 py-2.5 font-semibold">
+                    {{ t('polls.detail.member') }}
+                  </th>
                   <th
                     v-for="option in poll.options"
                     :key="option.id"

@@ -121,12 +121,23 @@ const formOpen = ref(false)
               {{ t('polls.optionCount', { count: poll.options.length }, poll.options.length) }}
             </p>
             <p v-if="poll.location" class="flex items-center gap-1.5 text-sm text-default">
-              <UIcon name="i-lucide-map-pin" class="size-4 shrink-0 text-muted" aria-hidden="true" />
+              <UIcon
+                name="i-lucide-map-pin"
+                class="size-4 shrink-0 text-muted"
+                aria-hidden="true"
+              />
               <span class="truncate">{{ poll.location }}</span>
             </p>
             <div class="mt-auto flex flex-col gap-2 border-t border-default pt-3">
-              <p v-if="confirmedLabel(poll)" class="flex items-center gap-1.5 text-sm font-medium text-highlighted">
-                <UIcon name="i-lucide-circle-check" class="size-4 shrink-0 text-success" aria-hidden="true" />
+              <p
+                v-if="confirmedLabel(poll)"
+                class="flex items-center gap-1.5 text-sm font-medium text-highlighted"
+              >
+                <UIcon
+                  name="i-lucide-circle-check"
+                  class="size-4 shrink-0 text-success"
+                  aria-hidden="true"
+                />
                 {{ confirmedLabel(poll) }}
               </p>
               <template v-else-if="poll.status === 'open'">

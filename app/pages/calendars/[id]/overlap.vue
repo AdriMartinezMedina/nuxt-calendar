@@ -167,7 +167,11 @@ function createEvent(slot: FreeSlotDTO) {
                 v-for="member in members"
                 :key="member.userId"
                 class="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border py-1 pr-3.5 pl-1 text-sm font-medium transition has-checked:border-inverted has-checked:bg-elevated has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary lg:min-h-10"
-                :class="form.members.includes(member.userId) ? 'text-highlighted' : 'border-default text-muted'"
+                :class="
+                  form.members.includes(member.userId)
+                    ? 'text-highlighted'
+                    : 'border-default text-muted'
+                "
               >
                 <input
                   v-model="form.members"
@@ -260,7 +264,9 @@ function createEvent(slot: FreeSlotDTO) {
           <section v-else-if="result" :aria-busy="loading" :class="{ 'opacity-60': loading }">
             <h2 class="mb-3 font-heading text-lg font-semibold text-highlighted">
               {{ t('overlap.results') }}
-              <span class="ml-1 text-sm font-medium text-muted tabular-nums">{{ result.slots.length }}</span>
+              <span class="ml-1 text-sm font-medium text-muted tabular-nums">{{
+                result.slots.length
+              }}</span>
             </h2>
             <ul class="flex flex-col gap-3" data-testid="overlap-slots">
               <li
@@ -278,9 +284,10 @@ function createEvent(slot: FreeSlotDTO) {
                   <span class="text-[11px] font-semibold tracking-wide text-muted uppercase">{{
                     dayPart(slot.suggestedStart, { weekday: 'short' })
                   }}</span>
-                  <span class="font-heading text-2xl leading-none font-bold text-highlighted tabular-nums">{{
-                    dayPart(slot.suggestedStart, { day: 'numeric' })
-                  }}</span>
+                  <span
+                    class="font-heading text-2xl leading-none font-bold text-highlighted tabular-nums"
+                    >{{ dayPart(slot.suggestedStart, { day: 'numeric' }) }}</span
+                  >
                   <span class="text-[11px] font-medium text-muted uppercase">{{
                     dayPart(slot.suggestedStart, { month: 'short' })
                   }}</span>
@@ -294,7 +301,9 @@ function createEvent(slot: FreeSlotDTO) {
                     >
                   </p>
                   <p class="text-sm text-muted">
-                    {{ t('overlap.free', { start: timeOf(slot.startsAt), end: timeOf(slot.endsAt) }) }}
+                    {{
+                      t('overlap.free', { start: timeOf(slot.startsAt), end: timeOf(slot.endsAt) })
+                    }}
                   </p>
                   <div class="mt-1 flex items-center gap-2">
                     <UProgress

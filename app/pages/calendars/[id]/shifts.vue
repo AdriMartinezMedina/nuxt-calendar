@@ -275,7 +275,6 @@ const hours = (template: ShiftTemplateDTO) =>
         />
       </ClientOnly>
 
-
       <ShiftTemplatesModal
         v-model:open="templatesOpen"
         :calendar-id="calendar.id"

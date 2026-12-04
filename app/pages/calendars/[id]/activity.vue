@@ -228,7 +228,10 @@ function phrase(entry: ActivityDTO) {
               <p class="min-w-0 flex-1 pt-1.5 text-sm break-words text-highlighted">
                 {{ phrase(entry) }}
               </p>
-              <time class="shrink-0 pt-1.5 text-xs text-muted tabular-nums" :datetime="entry.createdAt">
+              <time
+                class="shrink-0 pt-1.5 text-xs text-muted tabular-nums"
+                :datetime="entry.createdAt"
+              >
                 {{ timeFormat.format(new Date(entry.createdAt)) }}
               </time>
             </li>

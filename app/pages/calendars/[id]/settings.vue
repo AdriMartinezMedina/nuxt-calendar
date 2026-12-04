@@ -91,7 +91,9 @@ async function remove() {
         <div v-if="isOwner" class="flex min-w-0 flex-col gap-6">
           <UCard>
             <template #header>
-              <h2 class="font-heading text-base font-semibold text-highlighted">{{ t('calendar.details') }}</h2>
+              <h2 class="font-heading text-base font-semibold text-highlighted">
+                {{ t('calendar.details') }}
+              </h2>
             </template>
             <CalendarForm
               :initial="calendar"

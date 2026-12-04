@@ -3,7 +3,9 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <div class="grid min-h-dvh bg-default md:grid-cols-[22.5rem_minmax(0,1fr)] lg:grid-cols-[40rem_minmax(0,1fr)]">
+  <div
+    class="grid min-h-dvh bg-default md:grid-cols-[22.5rem_minmax(0,1fr)] lg:grid-cols-[40rem_minmax(0,1fr)]"
+  >
     <aside
       class="hidden flex-col justify-between gap-10 bg-stone-900 p-8 text-stone-50 md:flex lg:p-12 dark:border-r dark:border-stone-800 dark:bg-stone-950"
     >

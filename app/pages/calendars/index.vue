@@ -27,7 +27,11 @@ async function onCreated(calendar: { id: string }) {
       :description="t('calendars.subtitle')"
     >
       <template #actions>
-        <UButton icon="i-lucide-plus" class="max-sm:w-full max-sm:justify-center" @click="creating = true">
+        <UButton
+          icon="i-lucide-plus"
+          class="max-sm:w-full max-sm:justify-center"
+          @click="creating = true"
+        >
           {{ t('calendars.new') }}
         </UButton>
       </template>
@@ -55,7 +59,9 @@ async function onCreated(calendar: { id: string }) {
           class="flex h-full min-h-32 w-full flex-col items-center justify-center gap-2 rounded-xl border-[1.5px] border-dashed border-accented p-5 text-center transition hover:bg-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:min-h-48"
           @click="creating = true"
         >
-          <span class="flex size-11 items-center justify-center rounded-full border border-default bg-default">
+          <span
+            class="flex size-11 items-center justify-center rounded-full border border-default bg-default"
+          >
             <UIcon name="i-lucide-plus" class="size-5 text-highlighted" />
           </span>
           <span class="font-semibold text-highlighted">{{ t('calendars.new') }}</span>

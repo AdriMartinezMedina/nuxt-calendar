@@ -82,7 +82,9 @@ async function accept() {
       <UAlert v-if="joinError" color="error" variant="subtle" :title="joinError" role="alert" />
       <div class="flex flex-col gap-2">
         <UButton block size="xl" :loading="joining" @click="accept">{{ t('join.accept') }}</UButton>
-        <UButton to="/calendars" block color="neutral" variant="ghost">{{ t('join.later') }}</UButton>
+        <UButton to="/calendars" block color="neutral" variant="ghost">{{
+          t('join.later')
+        }}</UButton>
       </div>
     </section>
   </div>
