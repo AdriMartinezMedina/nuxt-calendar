@@ -80,7 +80,7 @@ const memberItems = (members: MemberDTO[]) => [
         v-if="view !== 'agenda'"
         :model-value="showShifts"
         :label="t('views.shiftsShort')"
-        :ui="{ label: 'cursor-pointer max-lg:py-3' }"
+        :ui="{ root: 'items-center', label: 'cursor-pointer max-lg:py-3' }"
         data-testid="shifts-toggle"
         @update:model-value="$emit('update:showShifts', $event)"
       />
