@@ -61,16 +61,16 @@ async function remove() {
   <div>
     <AppErrorState v-if="error" :message="apiError(error)" @retry="refreshCalendar()" />
     <template v-else-if="calendar">
-      <AppPageHeader
-        :title="calendar.name"
+      <CalendarHeader
+        :calendar="calendar"
+        section
+        :title="t('calendar.settings')"
         :description="calendar.description ?? undefined"
-        :back-to="`/calendars/${calendar.id}`"
-        :back-label="t('calendar.backToCalendar')"
       >
         <template #actions>
           <UBadge :label="t(`roles.${calendar.role}`)" color="neutral" variant="subtle" />
         </template>
-      </AppPageHeader>
+      </CalendarHeader>
 
       <div class="flex flex-col gap-6">
         <CalendarMembers

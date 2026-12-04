@@ -260,7 +260,8 @@
         "cancelled": "{actor} canceló el plan «{title}»",
         "deleted": "{actor} eliminó el plan «{title}»"
       }
-    }
+    },
+    "yesterday": "Ayer"
   },
   "availability": {
     "title": "Disponibilidad",
@@ -355,7 +356,8 @@
       "apply": "Aplicar",
       "applied": "Patrón aplicado"
     },
-    "fullDayFree": "Todo el día (libre)"
+    "fullDayFree": "Todo el día (libre)",
+    "description": "Quién trabaja y cuándo, mes a mes."
   },
   "views": {
     "label": "Vista",

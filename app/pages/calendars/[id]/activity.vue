@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import type {
   ActivityDTO,
+  ActivityEntityType,
   ActivityPageDTO,
   ApiResponse,
   CalendarDetailDTO,
+  MemberDTO,
 } from '~~/shared/types/api'
 
 definePageMeta({ middleware: 'auth' })
@@ -19,6 +21,22 @@ const {
   refresh: refreshCalendar,
 } = await useFetch<ApiResponse<CalendarDetailDTO>>(() => `/api/calendars/${id.value}`)
 const calendar = computed(() => calendarData.value?.data)
+const { data: membersData } = await useFetch<ApiResponse<MemberDTO[]>>(
+  () => `/api/calendars/${id.value}/members`,
+)
+const memberColor = computed(
+  () => new Map((membersData.value?.data ?? []).map((m) => [m.userId, m.color])),
+)
+
+const ENTITY_ICONS: Record<ActivityEntityType, string> = {
+  event: 'i-lucide-calendar',
+  shift_template: 'i-lucide-layout-list',
+  shift_assignment: 'i-lucide-briefcase',
+  availability: 'i-lucide-user-check',
+  member: 'i-lucide-users',
+  calendar: 'i-lucide-settings',
+  poll: 'i-lucide-vote',
+}
 
 const items = ref<ActivityDTO[]>([])
 const nextCursor = ref<string | null>(null)
@@ -87,13 +105,22 @@ const dateTimeFormat = computed(
     }),
 )
 
+// «Hoy» y «Ayer» para los dos últimos días; el resto, con la fecha completa.
+function dayLabel(iso: string) {
+  const now = new Date()
+  const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1)
+  if (dayKey(iso) === dayKey(now.toISOString())) return t('common.today')
+  if (dayKey(iso) === dayKey(yesterday.toISOString())) return t('activity.yesterday')
+  return capitalizeFirst(dayFormat.value.format(new Date(iso)))
+}
+
 const groups = computed(() => {
   const result: { key: string; label: string; entries: ActivityDTO[] }[] = []
   for (const entry of items.value) {
     const key = dayKey(entry.createdAt)
     let group = result[result.length - 1]
     if (group?.key !== key) {
-      group = { key, label: dayFormat.value.format(new Date(entry.createdAt)), entries: [] }
+      group = { key, label: dayLabel(entry.createdAt), entries: [] }
       result.push(group)
     }
     group.entries.push(entry)
@@ -135,11 +162,11 @@ function phrase(entry: ActivityDTO) {
       @retry="refreshCalendar()"
     />
     <template v-else-if="calendar">
-      <AppPageHeader
+      <CalendarHeader
+        :calendar="calendar"
+        section
         :title="t('activity.title')"
         :description="t('activity.description', { name: calendar.name })"
-        :back-to="`/calendars/${calendar.id}`"
-        :back-label="t('calendar.backToCalendar')"
       />
 
       <p v-if="loading && !loaded" class="text-sm text-muted" role="status">
@@ -154,21 +181,58 @@ function phrase(entry: ActivityDTO) {
         data-testid="activity-empty"
       />
       <div v-else-if="loaded" class="flex flex-col gap-6" data-testid="activity-list">
-        <section v-for="group in groups" :key="group.key" data-testid="activity-day">
-          <h2 class="mb-2 text-sm font-semibold capitalize text-muted">{{ group.label }}</h2>
-          <ul class="divide-y divide-default rounded-lg border border-default">
+        <section
+          v-for="group in groups"
+          :key="group.key"
+          class="surface-card overflow-hidden"
+          data-testid="activity-day"
+        >
+          <h2
+            class="border-b border-default bg-muted px-4 py-2 text-xs font-semibold tracking-wide text-muted uppercase sm:px-5"
+          >
+            {{ group.label }}
+          </h2>
+          <ol class="px-4 py-2 sm:px-5">
             <li
-              v-for="entry in group.entries"
+              v-for="(entry, index) in group.entries"
               :key="entry.id"
-              class="flex items-start justify-between gap-3 px-3 py-3 sm:px-4"
+              class="relative flex items-start gap-3 py-3"
               data-testid="activity-item"
             >
-              <p class="min-w-0 break-words text-sm text-highlighted">{{ phrase(entry) }}</p>
-              <time class="shrink-0 text-xs text-muted" :datetime="entry.createdAt">
+              <span
+                v-if="index < group.entries.length - 1"
+                class="absolute top-12 bottom-0 left-4 w-px bg-(--ui-border)"
+                aria-hidden="true"
+              />
+              <span class="relative shrink-0">
+                <MemberAvatar
+                  v-if="entry.actor"
+                  :name="entry.actor.name"
+                  :color="memberColor.get(entry.actor.id) ?? '#a8a29e'"
+                  size="md"
+                />
+                <span
+                  v-else
+                  class="flex size-8 items-center justify-center rounded-full bg-elevated"
+                  aria-hidden="true"
+                >
+                  <UIcon name="i-lucide-eye-off" class="size-4 text-muted" />
+                </span>
+                <span
+                  class="absolute -right-1 -bottom-1 flex size-4.5 items-center justify-center rounded-full border border-default bg-default"
+                  aria-hidden="true"
+                >
+                  <UIcon :name="ENTITY_ICONS[entry.entityType]" class="size-2.5 text-muted" />
+                </span>
+              </span>
+              <p class="min-w-0 flex-1 pt-1.5 text-sm break-words text-highlighted">
+                {{ phrase(entry) }}
+              </p>
+              <time class="shrink-0 pt-1.5 text-xs text-muted tabular-nums" :datetime="entry.createdAt">
                 {{ timeFormat.format(new Date(entry.createdAt)) }}
               </time>
             </li>
-          </ul>
+          </ol>
         </section>
 
         <div v-if="nextCursor" class="flex flex-col items-center gap-2">

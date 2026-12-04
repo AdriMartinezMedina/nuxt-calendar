@@ -260,7 +260,8 @@
         "cancelled": "{actor} cancelled the plan “{title}”",
         "deleted": "{actor} deleted the plan “{title}”"
       }
-    }
+    },
+    "yesterday": "Yesterday"
   },
   "availability": {
     "title": "Availability",
@@ -355,7 +356,8 @@
       "apply": "Apply",
       "applied": "Pattern applied"
     },
-    "fullDayFree": "All day (free)"
+    "fullDayFree": "All day (free)",
+    "description": "Who works when, month by month."
   },
   "views": {
     "label": "View",

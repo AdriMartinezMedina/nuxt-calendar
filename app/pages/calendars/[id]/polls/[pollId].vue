@@ -184,7 +184,9 @@ const closesLabel = computed(() =>
   <div>
     <AppErrorState v-if="error" :message="apiError(error)" @retry="refreshCalendar()" />
     <template v-else-if="calendar">
-      <AppPageHeader
+      <CalendarHeader
+        :calendar="calendar"
+        section
         :title="poll?.title ?? t('polls.title')"
         :description="poll?.description ?? undefined"
         :back-to="`/calendars/${calendar.id}/polls`"
@@ -209,7 +211,7 @@ const closesLabel = computed(() =>
             @click="pending = { action: 'delete' }"
           />
         </template>
-      </AppPageHeader>
+      </CalendarHeader>
 
       <p v-if="loading" class="text-sm text-muted" role="status">{{ t('common.loading') }}</p>
       <AppErrorState v-else-if="pollError" :message="apiError(pollError)" @retry="refresh()" />

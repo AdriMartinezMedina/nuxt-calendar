@@ -114,11 +114,11 @@ const hours = (template: ShiftTemplateDTO) =>
   <div>
     <AppErrorState v-if="error" :message="apiError(error)" @retry="refreshCalendar()" />
     <template v-else-if="calendar">
-      <AppPageHeader
+      <CalendarHeader
+        :calendar="calendar"
+        section
         :title="t('shifts.title')"
-        :description="calendar.name"
-        :back-to="`/calendars/${calendar.id}`"
-        :back-label="t('calendar.backToCalendar')"
+        :description="t('shifts.description')"
       >
         <template #actions>
           <UButton
@@ -138,98 +138,124 @@ const hours = (template: ShiftTemplateDTO) =>
             @click="patternOpen = true"
           />
         </template>
-      </AppPageHeader>
+      </CalendarHeader>
 
       <div class="mb-4 flex flex-wrap items-center gap-2" data-testid="shift-toolbar">
-        <UButton
-          color="neutral"
-          variant="outline"
-          size="sm"
-          :label="t('common.today')"
-          data-testid="nav-today"
-          @click="go(new Date())"
-        />
-        <UButton
-          color="neutral"
-          variant="ghost"
-          size="sm"
-          icon="i-lucide-chevron-left"
-          :aria-label="t('views.previous')"
-          data-testid="nav-prev"
-          @click="go(shiftAnchor('month', anchor, -1))"
-        />
-        <UButton
-          color="neutral"
-          variant="ghost"
-          size="sm"
-          icon="i-lucide-chevron-right"
-          :aria-label="t('views.next')"
-          data-testid="nav-next"
-          @click="go(shiftAnchor('month', anchor, 1))"
-        />
         <h2
-          class="min-w-0 flex-1 truncate text-lg font-semibold capitalize"
+          class="order-first min-w-0 flex-1 truncate font-heading text-xl font-semibold text-highlighted sm:order-none sm:flex-none"
+          aria-live="polite"
           data-testid="period-title"
         >
-          {{ title }}
+          {{ capitalizeFirst(title) }}
         </h2>
+        <div class="flex items-center gap-1 sm:order-first">
+          <UButton
+            color="neutral"
+            variant="outline"
+            :label="t('common.today')"
+            data-testid="nav-today"
+            @click="go(new Date())"
+          />
+          <UButton
+            color="neutral"
+            variant="ghost"
+            icon="i-lucide-chevron-left"
+            :aria-label="t('views.previous')"
+            data-testid="nav-prev"
+            @click="go(shiftAnchor('month', anchor, -1))"
+          />
+          <UButton
+            color="neutral"
+            variant="ghost"
+            icon="i-lucide-chevron-right"
+            :aria-label="t('views.next')"
+            data-testid="nav-next"
+            @click="go(shiftAnchor('month', anchor, 1))"
+          />
+        </div>
       </div>
 
       <section
-        v-if="canEdit && templates.length"
-        class="mb-4 flex flex-col gap-3"
-        :aria-label="t('shifts.brush')"
+        v-if="templates.length"
+        class="surface-card mb-4 flex flex-col gap-3 p-3 sm:p-4"
+        :class="canEdit ? 'sm:sticky sm:top-18 sm:z-10' : ''"
+        :aria-label="canEdit ? t('shifts.brush') : t('shifts.template.list')"
+        data-testid="shift-legend"
       >
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="flex flex-col gap-3 lg:flex-row lg:items-center">
           <USelect
+            v-if="canEdit"
             v-model="target"
             :items="memberItems"
             :aria-label="t('shifts.member')"
-            class="w-44"
+            class="w-full shrink-0 sm:w-52"
             data-testid="shift-member"
           />
           <div
-            class="flex flex-wrap items-center gap-1.5"
-            role="group"
-            :aria-label="t('shifts.brush')"
+            class="-mx-3 flex items-center gap-2 overflow-x-auto px-3 scrollbar-none sm:mx-0 sm:flex-wrap sm:px-0"
+            :role="canEdit ? 'group' : 'list'"
+            :aria-label="canEdit ? t('shifts.brush') : undefined"
           >
-            <button
+            <component
+              :is="canEdit ? 'button' : 'div'"
               v-for="template in templates"
               :key="template.id"
-              type="button"
-              class="flex h-9 min-w-9 items-center justify-center rounded border px-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-primary"
-              :class="brush === template.id ? 'ring-2 ring-highlighted' : ''"
-              :style="{ backgroundColor: `${template.color}33`, borderColor: template.color }"
-              :title="`${template.name} · ${hours(template)}`"
-              :aria-label="`${template.name} (${hours(template)})`"
-              :aria-pressed="brush === template.id"
-              :data-testid="`brush-${template.code}`"
-              @click="brush = brush === template.id ? null : template.id"
+              :type="canEdit ? 'button' : undefined"
+              :role="canEdit ? undefined : 'listitem'"
+              class="flex h-12 shrink-0 items-center gap-2.5 rounded-lg border bg-default py-1.5 pr-3 pl-1.5 text-left transition"
+              :class="[
+                canEdit
+                  ? 'hover:bg-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
+                  : '',
+                brush === template.id ? 'border-inverted ring-2 ring-inverted' : 'border-default',
+              ]"
+              :title="canEdit ? `${template.name} · ${hours(template)}` : undefined"
+              :aria-label="canEdit ? `${template.name} (${hours(template)})` : undefined"
+              :aria-pressed="canEdit ? brush === template.id : undefined"
+              :data-testid="canEdit ? `brush-${template.code}` : undefined"
+              @click="canEdit && (brush = brush === template.id ? null : template.id)"
             >
-              {{ template.code }}
-            </button>
-            <UButton
-              color="neutral"
-              :variant="brush === ERASE ? 'solid' : 'outline'"
-              icon="i-lucide-eraser"
-              :aria-label="t('shifts.erase')"
+              <span
+                class="flex size-9 items-center justify-center rounded-md border font-heading text-base font-bold text-highlighted"
+                :style="{ backgroundColor: `${template.color}38`, borderColor: template.color }"
+                aria-hidden="true"
+                >{{ template.code }}</span
+              >
+              <span class="flex flex-col leading-tight">
+                <span class="text-sm font-semibold text-highlighted">{{ template.name }}</span>
+                <span class="text-xs text-muted tabular-nums">{{ hours(template) }}</span>
+              </span>
+            </component>
+            <button
+              v-if="canEdit"
+              type="button"
+              class="flex h-12 shrink-0 items-center gap-2 rounded-lg border bg-default px-3 text-sm font-semibold text-highlighted transition hover:bg-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              :class="brush === ERASE ? 'border-inverted ring-2 ring-inverted' : 'border-default'"
               :aria-pressed="brush === ERASE"
               data-testid="brush-erase"
               @click="brush = brush === ERASE ? null : ERASE"
-            />
+            >
+              <UIcon name="i-lucide-eraser" class="size-5" aria-hidden="true" />
+              {{ t('shifts.erase') }}
+            </button>
           </div>
         </div>
-        <p class="text-sm text-muted">{{ t('shifts.hint') }}</p>
+        <p class="flex items-center gap-1.5 text-sm text-muted">
+          <UIcon name="i-lucide-info" class="size-4 shrink-0" aria-hidden="true" />
+          {{ canEdit ? t('shifts.hint') : t('shifts.viewerHint') }}
+        </p>
       </section>
-      <p v-else-if="!canEdit" class="mb-4 text-sm text-muted">{{ t('shifts.viewerHint') }}</p>
-      <div
+      <p v-else-if="!canEdit" class="mb-4 text-sm text-muted">{{ t('shifts.emptyViewer') }}</p>
+      <AppEmptyState
         v-else
-        class="mb-4 flex flex-col items-start gap-2 rounded-lg border border-dashed border-default p-4"
+        class="mb-4"
+        icon="i-lucide-briefcase"
+        :title="t('shifts.template.list')"
+        :description="t('shifts.empty')"
         data-testid="shift-empty"
       >
-        <p class="text-sm text-muted">{{ t('shifts.empty') }}</p>
         <UButton :label="t('shifts.templates')" @click="templatesOpen = true" />
-      </div>
+      </AppEmptyState>
 
       <AppErrorState
         v-if="assignmentsError"
@@ -249,20 +275,6 @@ const hours = (template: ShiftTemplateDTO) =>
         />
       </ClientOnly>
 
-      <ul
-        v-if="templates.length"
-        class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted"
-        data-testid="shift-legend"
-      >
-        <li v-for="template in templates" :key="template.id" class="flex items-center gap-1.5">
-          <span
-            class="inline-flex size-5 items-center justify-center rounded border font-semibold text-highlighted"
-            :style="{ backgroundColor: `${template.color}33`, borderColor: template.color }"
-            >{{ template.code }}</span
-          >
-          {{ template.name }} · {{ hours(template) }}
-        </li>
-      </ul>
 
       <ShiftTemplatesModal
         v-model:open="templatesOpen"

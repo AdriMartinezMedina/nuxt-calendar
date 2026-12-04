@@ -58,11 +58,11 @@ const formOpen = ref(false)
   <div>
     <AppErrorState v-if="error" :message="apiError(error)" @retry="refreshCalendar()" />
     <template v-else-if="calendar">
-      <AppPageHeader
+      <CalendarHeader
+        :calendar="calendar"
+        section
         :title="t('polls.title')"
         :description="t('polls.description', { name: calendar.name })"
-        :back-to="`/calendars/${calendar.id}`"
-        :back-label="t('calendar.backToCalendar')"
       >
         <template v-if="canEdit" #actions>
           <UButton
@@ -72,7 +72,7 @@ const formOpen = ref(false)
             @click="formOpen = true"
           />
         </template>
-      </AppPageHeader>
+      </CalendarHeader>
 
       <p v-if="loading" class="text-sm text-muted" role="status">{{ t('common.loading') }}</p>
       <AppErrorState v-else-if="pollsError" :message="t('polls.loadError')" @retry="refresh()" />

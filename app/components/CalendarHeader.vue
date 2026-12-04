@@ -10,6 +10,9 @@ const props = defineProps<{
   description?: string
   /** Página de sección (Turnos, Planes…): las migas llevan al calendario. */
   section?: boolean
+  /** Migas a otra página de la sección (p. ej. del detalle de un plan a la lista). */
+  backTo?: string
+  backLabel?: string
 }>()
 const { t } = useI18n()
 const color = useCalendarColor(() => props.calendar.id)
@@ -26,15 +29,24 @@ const color = useCalendarColor(() => props.calendar.id)
       {{ t('calendars.title') }}
     </NuxtLink>
     <NuxtLink
+      v-else-if="backTo"
+      :to="backTo"
+      class="-ml-1 inline-flex min-h-11 items-center gap-1.5 rounded-md px-1 text-sm font-medium text-muted hover:text-highlighted focus-visible:outline-2 focus-visible:outline-primary lg:min-h-8"
+    >
+      <UIcon name="i-lucide-arrow-left" class="size-4" />
+      {{ backLabel }}
+    </NuxtLink>
+    <NuxtLink
       v-else
       :to="`/calendars/${calendar.id}`"
+      :aria-label="`${t('calendar.backToCalendar')}: ${calendar.name}`"
       class="group inline-flex min-h-11 items-center rounded-md focus-visible:outline-2 focus-visible:outline-primary lg:min-h-8"
     >
       <span
         class="inline-flex h-8 items-center gap-1.5 rounded-md border border-default bg-default px-2.5 text-[13px] font-medium text-highlighted transition-colors group-hover:bg-elevated"
       >
-        <UIcon name="i-lucide-chevron-left" class="size-3.5 text-muted" />
-        <span class="size-2 rounded-full" :style="{ backgroundColor: color }" />
+        <UIcon name="i-lucide-chevron-left" class="size-3.5 text-muted" aria-hidden="true" />
+        <span class="size-2 rounded-full" :style="{ backgroundColor: color }" aria-hidden="true" />
         {{ calendar.name }}
       </span>
     </NuxtLink>
