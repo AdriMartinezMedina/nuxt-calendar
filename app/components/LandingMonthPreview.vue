@@ -84,7 +84,7 @@ const upcoming = [
               ? 'bg-inverted font-semibold text-inverted'
               : cell.inMonth
                 ? 'text-highlighted'
-                : 'text-dimmed'
+                : 'text-muted'
           "
           >{{ cell.day }}</span
         >

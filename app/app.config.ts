@@ -7,6 +7,9 @@ export default defineAppConfig({
       // El primario se fija a negro tinta en main.css; la paleta stone da sus tonos claros.
       primary: 'stone',
       neutral: 'stone',
+      success: 'emerald',
+      warning: 'amber',
+      error: 'red',
     },
     button: {
       slots: { base: `rounded-lg font-semibold ${TOUCH}` },

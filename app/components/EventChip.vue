@@ -40,7 +40,6 @@ const style = computed(() => {
         variant === 'block',
     }"
     :style="style"
-    :aria-label="`${title}${time ? `, ${time}` : ''}`"
     data-testid="event-chip"
     @click.stop="$emit('select', event)"
   >

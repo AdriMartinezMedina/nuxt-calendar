@@ -102,8 +102,7 @@ function onColumnClick(day: Date, clickEvent: MouseEvent) {
         >
           <button
             type="button"
-            class="inline-flex flex-col items-center gap-0.5 rounded-lg px-2 py-0.5 hover:bg-elevated focus-visible:outline-2 focus-visible:outline-primary"
-            :aria-label="dayHeader(column.day).label"
+            class="relative inline-flex flex-col items-center gap-0.5 rounded-lg px-2 py-0.5 hover:bg-elevated focus-visible:outline-2 focus-visible:outline-primary"
             @click="$emit('select-day', column.day)"
           >
             <span class="text-[11px] font-medium tracking-wide text-muted uppercase">{{
@@ -114,6 +113,7 @@ function onColumnClick(day: Date, clickEvent: MouseEvent) {
               :class="isSameDay(column.day, now) ? 'bg-inverted text-inverted' : 'text-highlighted'"
               >{{ column.day.getDate() }}</span
             >
+            <span class="sr-only">{{ dayHeader(column.day).label }}</span>
           </button>
           <div
             v-if="column.fullDayBands.length"

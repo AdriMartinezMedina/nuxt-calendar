@@ -27,6 +27,10 @@
   --ui-text-dimmed: var(--ui-color-neutral-500);
   --ui-bg-elevated: var(--ui-color-neutral-100);
   --ui-border-accented: var(--ui-color-neutral-300);
+  /* Estados un tono más oscuros que los de Nuxt UI: texto pequeño con contraste AA (≥ 4,5:1). */
+  --ui-success: var(--ui-color-success-700);
+  --ui-warning: var(--ui-color-warning-700);
+  --ui-error: var(--ui-color-error-700);
 }
 
 .dark {
@@ -41,6 +45,9 @@
   --ui-bg-elevated: var(--ui-color-neutral-800);
   --ui-border: var(--ui-color-neutral-800);
   --ui-border-accented: var(--ui-color-neutral-700);
+  --ui-success: var(--ui-color-success-400);
+  --ui-warning: var(--ui-color-warning-400);
+  --ui-error: var(--ui-color-error-400);
 }
 
 @layer base {
