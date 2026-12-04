@@ -200,11 +200,11 @@ async function removeBlock() {
   <div>
     <AppErrorState v-if="error" :message="apiError(error)" @retry="refreshCalendar()" />
     <template v-else-if="calendar">
-      <AppPageHeader
+      <CalendarHeader
+        :calendar="calendar"
+        section
         :title="t('availability.title')"
         :description="t('availability.description', { name: calendar.name })"
-        :back-to="`/calendars/${calendar.id}`"
-        :back-label="t('calendar.backToCalendar')"
       />
 
       <AppErrorState
@@ -216,192 +216,205 @@ async function removeBlock() {
       <p v-else-if="!loaded" class="text-sm text-muted" role="status">{{ t('common.loading') }}</p>
 
       <div v-if="loaded" class="flex flex-col gap-6">
-        <section :aria-labelledby="'availability-members'">
-          <h2 id="availability-members" class="mb-2 text-sm font-semibold text-muted">
+        <section aria-labelledby="availability-members">
+          <h2
+            id="availability-members"
+            class="mb-3 font-heading text-base font-semibold text-highlighted"
+          >
             {{ t('availability.members') }}
           </h2>
-          <ul
-            class="divide-y divide-default rounded-lg border border-default"
-            data-testid="availability-members"
-          >
+          <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-testid="availability-members">
             <li
               v-for="member in members"
               :key="member.userId"
-              class="flex items-center justify-between gap-3 px-3 py-3 sm:px-4"
+              class="surface-card flex items-center gap-3 p-3 sm:p-4"
               data-testid="availability-member"
               :data-user-id="member.userId"
             >
-              <span class="flex min-w-0 items-center gap-2">
-                <span
-                  class="size-3 shrink-0 rounded-full"
-                  :style="{ backgroundColor: member.color }"
-                  aria-hidden="true"
-                />
-                <span class="truncate text-sm text-highlighted">
+              <MemberAvatar :name="member.name" :color="member.color" size="lg" />
+              <span class="flex min-w-0 flex-col items-start gap-1">
+                <span class="max-w-full truncate text-sm font-semibold text-highlighted">
                   {{ member.name
-                  }}<span v-if="member.userId === user?.id" class="text-muted">
+                  }}<span v-if="member.userId === user?.id" class="font-normal text-muted">
                     ({{ t('common.you') }})</span
                   >
                 </span>
+                <AvailabilityChip :status="statusOf(member.userId)" />
               </span>
-              <AvailabilityChip :status="statusOf(member.userId)" class="shrink-0" />
             </li>
           </ul>
         </section>
 
-        <section class="flex flex-col gap-3" :aria-label="t('availability.quick.title')">
-          <h2 class="text-sm font-semibold text-muted">{{ t('availability.quick.title') }}</h2>
-          <div class="flex flex-wrap gap-2" data-testid="availability-quick">
-            <UButton
-              v-for="action in QUICK_ACTIONS"
-              :key="action"
-              color="neutral"
-              variant="outline"
-              size="lg"
-              :label="t(`availability.quick.${action}`)"
-              :disabled="saving"
-              :data-testid="`quick-${action}`"
-              @click="quick(action)"
-            />
-          </div>
-        </section>
-
-        <section class="flex flex-col gap-3" :aria-label="t('availability.form.title')">
-          <h2 class="text-sm font-semibold text-muted">{{ t('availability.form.title') }}</h2>
-          <form
-            class="grid gap-4 rounded-lg border border-default p-4 sm:grid-cols-2"
-            data-testid="availability-form"
-            @submit.prevent="submitForm"
-          >
-            <UFormField :label="t('availability.form.status')">
-              <USelect
-                v-model="form.status"
-                :items="statusItems"
-                class="w-full"
-                data-testid="availability-status"
-              />
-            </UFormField>
-            <UFormField
-              :label="t('availability.form.note')"
-              :hint="`${form.note.length}/${AVAILABILITY_NOTE_MAX}`"
+        <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <div class="flex min-w-0 flex-col gap-6">
+            <section
+              class="surface-card flex flex-col gap-3 p-4 sm:p-5"
+              :aria-label="t('availability.quick.title')"
             >
-              <UInput
-                v-model="form.note"
-                :maxlength="AVAILABILITY_NOTE_MAX"
-                :placeholder="t('availability.form.notePlaceholder')"
-                class="w-full"
-                data-testid="availability-note"
-              />
-            </UFormField>
-            <UFormField :label="t('availability.form.start')">
-              <UInput
-                v-model="form.startsAt"
-                type="datetime-local"
-                class="w-full"
-                data-testid="availability-start"
-              />
-            </UFormField>
-            <UFormField :label="t('availability.form.end')" :error="formError || undefined">
-              <UInput
-                v-model="form.endsAt"
-                type="datetime-local"
-                class="w-full"
-                data-testid="availability-end"
-              />
-            </UFormField>
-            <div class="sm:col-span-2 sm:justify-self-end">
-              <UButton
-                type="submit"
-                block
-                :label="t('availability.form.submit')"
-                :loading="saving"
-                :disabled="!!formError"
-                data-testid="availability-submit"
-              />
-            </div>
-          </form>
-        </section>
-
-        <section :aria-labelledby="'availability-mine'">
-          <h2 id="availability-mine" class="mb-2 text-sm font-semibold text-muted">
-            {{ t('availability.mine') }}
-          </h2>
-          <p
-            v-if="mine.length === 0"
-            class="text-sm text-muted"
-            data-testid="availability-mine-empty"
-          >
-            {{ t('availability.mineEmpty') }}
-          </p>
-          <ul
-            v-else
-            class="divide-y divide-default rounded-lg border border-default"
-            data-testid="availability-mine"
-          >
-            <li
-              v-for="block in mine"
-              :key="block.id"
-              class="flex items-center justify-between gap-3 px-3 py-3 sm:px-4"
-              data-testid="availability-mine-item"
-            >
-              <div class="flex min-w-0 flex-col gap-1">
-                <div class="flex flex-wrap items-center gap-2">
-                  <AvailabilityChip :status="block.status" />
-                  <span class="text-sm text-highlighted">{{ rangeLabel(block) }}</span>
-                </div>
-                <p
-                  v-if="block.note"
-                  class="break-words text-xs text-muted"
-                  data-testid="availability-mine-note"
-                >
-                  {{ block.note }}
-                </p>
+              <h2 class="font-heading text-base font-semibold text-highlighted">
+                {{ t('availability.quick.title') }}
+              </h2>
+              <div class="flex flex-wrap gap-2" data-testid="availability-quick">
+                <UButton
+                  v-for="action in QUICK_ACTIONS"
+                  :key="action"
+                  color="neutral"
+                  variant="outline"
+                  size="xl"
+                  class="justify-center rounded-full max-sm:min-h-12 max-sm:grow"
+                  :label="t(`availability.quick.${action}`)"
+                  :disabled="saving"
+                  :data-testid="`quick-${action}`"
+                  @click="quick(action)"
+                />
               </div>
-              <UButton
-                color="error"
-                variant="ghost"
-                icon="i-lucide-trash-2"
-                :aria-label="
-                  t('availability.deleteAria', {
-                    from: dateTime.format(block.startsAt),
-                    to: dateTime.format(block.endsAt),
-                  })
-                "
-                data-testid="availability-delete"
-                @click="pendingDelete = block.id"
-              />
-            </li>
-          </ul>
-        </section>
+            </section>
 
-        <section :aria-labelledby="'availability-others'">
-          <h2 id="availability-others" class="mb-2 text-sm font-semibold text-muted">
-            {{ t('availability.others') }}
-          </h2>
-          <p
-            v-if="others.length === 0"
-            class="text-sm text-muted"
-            data-testid="availability-others-empty"
-          >
-            {{ t('availability.othersEmpty') }}
-          </p>
-          <ul
-            v-else
-            class="divide-y divide-default rounded-lg border border-default"
-            data-testid="availability-others"
-          >
-            <li
-              v-for="block in others"
-              :key="block.id"
-              class="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-3 sm:px-4"
-              data-testid="availability-other-item"
+            <section
+              class="surface-card flex flex-col gap-4 p-4 sm:p-5"
+              :aria-label="t('availability.form.title')"
             >
-              <span class="text-sm font-medium text-highlighted">{{ block.name }}</span>
-              <AvailabilityChip :status="block.status" />
-              <span class="text-sm text-muted">{{ rangeLabel(block) }}</span>
-            </li>
-          </ul>
-        </section>
+              <h2 class="font-heading text-base font-semibold text-highlighted">
+                {{ t('availability.form.title') }}
+              </h2>
+              <form
+                class="grid gap-4 sm:grid-cols-2"
+                data-testid="availability-form"
+                @submit.prevent="submitForm"
+              >
+                <UFormField :label="t('availability.form.status')">
+                  <USelect
+                    v-model="form.status"
+                    :items="statusItems"
+                    class="w-full"
+                    data-testid="availability-status"
+                  />
+                </UFormField>
+                <UFormField
+                  :label="t('availability.form.note')"
+                  :hint="`${form.note.length}/${AVAILABILITY_NOTE_MAX}`"
+                >
+                  <UInput
+                    v-model="form.note"
+                    :maxlength="AVAILABILITY_NOTE_MAX"
+                    :placeholder="t('availability.form.notePlaceholder')"
+                    class="w-full"
+                    data-testid="availability-note"
+                  />
+                </UFormField>
+                <UFormField :label="t('availability.form.start')">
+                  <UInput
+                    v-model="form.startsAt"
+                    type="datetime-local"
+                    class="w-full"
+                    data-testid="availability-start"
+                  />
+                </UFormField>
+                <UFormField :label="t('availability.form.end')" :error="formError || undefined">
+                  <UInput
+                    v-model="form.endsAt"
+                    type="datetime-local"
+                    class="w-full"
+                    data-testid="availability-end"
+                  />
+                </UFormField>
+                <div class="sm:col-span-2 sm:justify-self-end">
+                  <UButton
+                    type="submit"
+                    block
+                    :label="t('availability.form.submit')"
+                    :loading="saving"
+                    :disabled="!!formError"
+                    data-testid="availability-submit"
+                  />
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <div class="flex min-w-0 flex-col gap-6">
+            <section class="surface-card overflow-hidden" aria-labelledby="availability-mine">
+              <h2
+                id="availability-mine"
+                class="border-b border-default px-4 py-3 sm:px-5 font-heading text-base font-semibold text-highlighted"
+              >
+                {{ t('availability.mine') }}
+              </h2>
+              <p
+                v-if="mine.length === 0"
+                class="px-4 py-6 text-center text-sm text-muted sm:px-5"
+                data-testid="availability-mine-empty"
+              >
+                {{ t('availability.mineEmpty') }}
+              </p>
+              <ul v-else class="divide-y divide-default" data-testid="availability-mine">
+                <li
+                  v-for="block in mine"
+                  :key="block.id"
+                  class="flex items-center justify-between gap-3 px-4 py-3 sm:px-5"
+                  data-testid="availability-mine-item"
+                >
+                  <div class="flex min-w-0 flex-col items-start gap-1">
+                    <AvailabilityChip :status="block.status" />
+                    <span class="text-sm text-highlighted tabular-nums">{{
+                      rangeLabel(block)
+                    }}</span>
+                    <p
+                      v-if="block.note"
+                      class="text-xs break-words text-muted"
+                      data-testid="availability-mine-note"
+                    >
+                      {{ block.note }}
+                    </p>
+                  </div>
+                  <UButton
+                    color="error"
+                    variant="ghost"
+                    icon="i-lucide-trash-2"
+                    :aria-label="
+                      t('availability.deleteAria', {
+                        from: dateTime.format(block.startsAt),
+                        to: dateTime.format(block.endsAt),
+                      })
+                    "
+                    data-testid="availability-delete"
+                    @click="pendingDelete = block.id"
+                  />
+                </li>
+              </ul>
+            </section>
+
+            <section class="surface-card overflow-hidden" aria-labelledby="availability-others">
+              <h2
+                id="availability-others"
+                class="border-b border-default px-4 py-3 sm:px-5 font-heading text-base font-semibold text-highlighted"
+              >
+                {{ t('availability.others') }}
+              </h2>
+              <p
+                v-if="others.length === 0"
+                class="px-4 py-6 text-center text-sm text-muted sm:px-5"
+                data-testid="availability-others-empty"
+              >
+                {{ t('availability.othersEmpty') }}
+              </p>
+              <ul v-else class="divide-y divide-default" data-testid="availability-others">
+                <li
+                  v-for="block in others"
+                  :key="block.id"
+                  class="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 sm:px-5"
+                  data-testid="availability-other-item"
+                >
+                  <span class="text-sm font-semibold text-highlighted">{{ block.name }}</span>
+                  <AvailabilityChip :status="block.status" />
+                  <span class="basis-full text-sm text-muted tabular-nums">{{
+                    rangeLabel(block)
+                  }}</span>
+                </li>
+              </ul>
+            </section>
+          </div>
+        </div>
       </div>
 
       <ConfirmDialog

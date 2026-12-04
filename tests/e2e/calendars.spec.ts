@@ -5,11 +5,11 @@ test.describe('calendarios', () => {
   test('crear, listar, editar y eliminar un calendario', async ({ page }) => {
     await registerAndLand(page, 'Ana')
     await createCalendar(page, 'Pareja', 'Turnos y planes')
-    await expect(page.getByText('Turnos y planes')).toBeVisible()
+    await expect(page.getByText('Turnos y planes', { exact: true })).toBeVisible()
     await expect(page.getByTestId('member-row')).toHaveCount(1)
 
     await page.getByRole('link', { name: 'Volver al calendario' }).click()
-    await page.getByRole('link', { name: 'Volver a calendarios' }).click()
+    await page.getByRole('link', { name: 'Mis calendarios' }).click()
     const card = page.getByTestId('calendar-card')
     await expect(card).toHaveCount(1)
     await expect(card).toContainText('Pareja')
@@ -21,7 +21,8 @@ test.describe('calendarios', () => {
     const settings = page.locator('form').filter({ has: page.getByLabel('Descripción') })
     await settings.getByLabel('Nombre').fill('Familia')
     await settings.getByRole('button', { name: 'Guardar' }).click()
-    await expect(page.getByRole('heading', { name: 'Familia', level: 1 })).toBeVisible()
+    // En Ajustes el h1 es la sección; el nombre del calendario va en las migas.
+    await expect(page.getByRole('link', { name: 'Volver al calendario: Familia' })).toBeVisible()
 
     await page.getByRole('button', { name: 'Eliminar calendario' }).click()
     await page.getByRole('dialog').getByRole('button', { name: 'Eliminar', exact: true }).click()

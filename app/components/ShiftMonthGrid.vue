@@ -89,30 +89,32 @@ const dayLabel = (day: Date) =>
 
 <template>
   <div
-    class="overflow-hidden rounded-lg border border-default"
+    class="surface-card overflow-hidden"
     role="group"
     :aria-label="t('shifts.grid')"
     data-testid="shift-grid"
   >
     <div
-      class="grid grid-cols-7 border-b border-default bg-elevated text-center text-xs text-muted"
+      class="grid grid-cols-7 border-b border-default bg-muted text-center text-xs font-medium tracking-wide text-muted uppercase"
     >
       <div v-for="(name, index) in weekdays" :key="index" class="py-2">
         <span class="sm:hidden">{{ name.narrow }}</span>
-        <span class="hidden sm:inline">{{ name.short }}</span>
+        <span class="hidden sm:inline">{{ name.short.replace('.', '') }}</span>
       </div>
     </div>
     <div class="grid grid-cols-7">
       <component
         :is="paintable ? 'button' : 'div'"
-        v-for="cell in cells"
+        v-for="(cell, index) in cells"
         :key="cell.key"
         :type="paintable ? 'button' : undefined"
-        class="min-h-16 min-w-0 border-b border-r border-default p-1 text-left sm:min-h-24"
+        class="flex min-h-18 min-w-0 flex-col border-default p-1 text-left sm:min-h-24 sm:p-1.5 lg:min-h-28"
         :class="[
-          isSameMonth(cell.day, anchor) ? '' : 'bg-elevated/50',
+          isSameMonth(cell.day, anchor) ? '' : 'bg-muted',
+          (index + 1) % 7 === 0 ? '' : 'border-r',
+          index >= cells.length - 7 ? '' : 'border-b',
           paintable
-            ? 'cursor-pointer hover:bg-accented focus-visible:outline-2 focus-visible:outline-primary'
+            ? 'cursor-pointer transition-colors hover:bg-elevated focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary'
             : '',
         ]"
         :aria-label="paintable ? dayLabel(cell.day) : undefined"
@@ -121,31 +123,31 @@ const dayLabel = (day: Date) =>
         @click="paintable && $emit('paint', cell.key)"
       >
         <span
-          class="mx-auto flex size-6 items-center justify-center rounded-full text-xs sm:mx-0 sm:size-7 sm:text-sm"
+          class="mx-auto flex size-7 shrink-0 items-center justify-center rounded-full text-sm tabular-nums sm:mx-0"
           :class="
             isSameDay(cell.day, today)
-              ? 'bg-primary font-semibold text-inverted'
+              ? 'bg-inverted font-semibold text-inverted'
               : isSameMonth(cell.day, anchor)
-                ? 'text-highlighted'
-                : 'text-dimmed'
+                ? 'font-medium text-highlighted'
+                : 'text-muted'
           "
         >
           {{ cell.day.getDate() }}
         </span>
-        <span class="mt-1 flex flex-col gap-0.5">
+        <span class="mt-1 flex flex-col gap-1">
           <span
             v-for="chip in cell.chips"
             :key="chip.key"
-            class="flex min-w-0 items-center justify-center gap-0.5 rounded border px-0.5 text-[10px] font-semibold leading-4 text-highlighted sm:justify-start sm:gap-1 sm:px-1 sm:text-xs"
+            class="flex h-5 min-w-0 items-center justify-center gap-1 rounded-md border px-0.5 text-[11px] leading-none font-semibold text-highlighted sm:h-6 sm:justify-start sm:px-1.5 sm:text-xs"
             :class="chip.continuation ? 'border-dashed opacity-60' : ''"
-            :style="{ backgroundColor: `${chip.color}33`, borderColor: chip.color }"
+            :style="{ backgroundColor: `${chip.color}38`, borderColor: chip.color }"
             :title="chip.label"
             :aria-label="chip.label"
             :data-testid="chip.continuation ? 'shift-continuation' : 'shift-chip'"
             :data-code="chip.code"
           >
             <span
-              class="hidden size-1.5 shrink-0 rounded-full sm:inline-block"
+              class="hidden size-2 shrink-0 rounded-full sm:inline-block"
               :style="{ backgroundColor: chip.memberColor }"
               aria-hidden="true"
             />

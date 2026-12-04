@@ -42,15 +42,7 @@ const { data: membersData } = await useFetch<ApiResponse<MemberDTO[]>>(
 const calendar = computed(() => calendarData.value?.data)
 const members = computed(() => membersData.value?.data ?? [])
 const canEdit = computed(() => calendar.value?.role !== 'viewer')
-const sectionItems = computed(() => {
-  const base = `/calendars/${id.value}`
-  return [
-    { label: t('calendar.overlap'), icon: 'i-lucide-calendar-search', to: `${base}/overlap` },
-    { label: t('calendar.availability'), icon: 'i-lucide-user-check', to: `${base}/availability` },
-    { label: t('calendar.polls'), icon: 'i-lucide-vote', to: `${base}/polls` },
-    { label: t('calendar.activity'), icon: 'i-lucide-history', to: `${base}/activity` },
-  ]
-})
+const memberNames = computed(() => members.value.map((m) => m.name).join(', '))
 
 const view = computed(() => parseViewMode(route.query.view))
 const anchor = computed(() => parseDateParam(route.query.date))
@@ -187,47 +179,37 @@ const agendaDays = computed(() =>
   <div>
     <AppErrorState v-if="error" :message="apiError(error)" @retry="refreshCalendar()" />
     <template v-else-if="calendar">
-      <AppPageHeader
+      <CalendarHeader
+        :calendar="calendar"
         :title="calendar.name"
         :description="calendar.description ?? undefined"
-        back-to="/calendars"
-        :back-label="t('calendar.back')"
       >
         <template #actions>
+          <NuxtLink
+            v-if="members.length > 1"
+            :to="`/calendars/${calendar.id}/settings`"
+            class="hidden items-center -space-x-2 rounded-full focus-visible:outline-2 focus-visible:outline-primary sm:flex"
+            :aria-label="t('calendar.membersLabel', { names: memberNames })"
+          >
+            <MemberAvatar
+              v-for="item in members.slice(0, 5)"
+              :key="item.userId"
+              :name="item.name"
+              :color="item.color"
+              class="ring-2 ring-(--app-canvas)"
+            />
+          </NuxtLink>
           <UButton
             v-if="canEdit"
             icon="i-lucide-plus"
             :label="t('events.new')"
+            class="max-sm:fixed max-sm:right-4 max-sm:bottom-[calc(1.25rem+env(safe-area-inset-bottom))] max-sm:z-20 max-sm:size-14 max-sm:justify-center max-sm:rounded-full max-sm:shadow-[0_8px_24px_rgb(28_25_23/0.24)] dark:max-sm:ring-2 dark:max-sm:ring-accented"
+            :ui="{ label: 'max-sm:sr-only', leadingIcon: 'max-sm:size-6' }"
             data-testid="new-event"
             @click="newEvent()"
           />
-          <UButton
-            :to="`/calendars/${calendar.id}/shifts`"
-            color="neutral"
-            variant="outline"
-            icon="i-lucide-briefcase"
-            :label="t('calendar.shifts')"
-            data-testid="calendar-shifts"
-          />
-          <UDropdownMenu :items="sectionItems" :content="{ align: 'end' }">
-            <UButton
-              color="neutral"
-              variant="outline"
-              icon="i-lucide-ellipsis"
-              :label="t('calendar.more')"
-              data-testid="calendar-more"
-            />
-          </UDropdownMenu>
-          <UButton
-            :to="`/calendars/${calendar.id}/settings`"
-            color="neutral"
-            variant="outline"
-            icon="i-lucide-settings"
-            :label="t('calendar.settings')"
-            data-testid="calendar-settings"
-          />
         </template>
-      </AppPageHeader>
+      </CalendarHeader>
 
       <CalendarToolbar
         :title="title"

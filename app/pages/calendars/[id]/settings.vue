@@ -61,50 +61,68 @@ async function remove() {
   <div>
     <AppErrorState v-if="error" :message="apiError(error)" @retry="refreshCalendar()" />
     <template v-else-if="calendar">
-      <AppPageHeader
-        :title="calendar.name"
+      <CalendarHeader
+        :calendar="calendar"
+        section
+        :title="t('calendar.settings')"
         :description="calendar.description ?? undefined"
-        :back-to="`/calendars/${calendar.id}`"
-        :back-label="t('calendar.backToCalendar')"
       >
         <template #actions>
-          <UBadge :label="t(`roles.${calendar.role}`)" color="neutral" variant="subtle" />
+          <RoleBadge :role="calendar.role" />
         </template>
-      </AppPageHeader>
+      </CalendarHeader>
 
-      <div class="flex flex-col gap-6">
-        <CalendarMembers
-          :calendar-id="calendar.id"
-          :members="members"
-          :role="calendar.role"
-          :current-user-id="user?.id ?? ''"
-          @changed="refreshMembers()"
-          @left="navigateTo('/calendars')"
-        />
-        <CalendarInvitations v-if="isOwner" :calendar-id="calendar.id" />
-
-        <UCard v-if="isOwner">
-          <template #header>
-            <h2 class="font-medium text-highlighted">{{ t('calendar.settings') }}</h2>
-          </template>
-          <CalendarForm
-            :initial="calendar"
-            :submit-label="t('common.save')"
-            :loading="saving"
-            :error="saveError"
-            @submit="save"
+      <div
+        class="grid items-start gap-6"
+        :class="isOwner ? 'lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]' : ''"
+      >
+        <div class="flex min-w-0 flex-col gap-6">
+          <CalendarMembers
+            :calendar-id="calendar.id"
+            :members="members"
+            :role="calendar.role"
+            :current-user-id="user?.id ?? ''"
+            @changed="refreshMembers()"
+            @left="navigateTo('/calendars')"
           />
-          <template #footer>
+          <CalendarInvitations v-if="isOwner" :calendar-id="calendar.id" />
+        </div>
+
+        <div v-if="isOwner" class="flex min-w-0 flex-col gap-6">
+          <UCard>
+            <template #header>
+              <h2 class="font-heading text-base font-semibold text-highlighted">
+                {{ t('calendar.details') }}
+              </h2>
+            </template>
+            <CalendarForm
+              :initial="calendar"
+              :submit-label="t('common.save')"
+              :loading="saving"
+              :error="saveError"
+              @submit="save"
+            />
+          </UCard>
+
+          <section
+            class="flex flex-col items-start gap-3 rounded-xl border border-error/40 bg-error/5 p-4 sm:p-5"
+            aria-labelledby="danger-zone-title"
+          >
+            <h2 id="danger-zone-title" class="font-heading text-base font-semibold text-error">
+              {{ t('calendar.danger.title') }}
+            </h2>
+            <p class="text-sm text-default">{{ t('calendar.danger.description') }}</p>
             <UButton
               color="error"
               variant="outline"
               icon="i-lucide-trash-2"
+              class="bg-default"
               @click="confirmDelete = true"
             >
               {{ t('calendar.deleteTitle') }}
             </UButton>
-          </template>
-        </UCard>
+          </section>
+        </div>
       </div>
 
       <ConfirmDialog

@@ -4,10 +4,12 @@ defineProps<{ icon: string; title: string; description?: string }>()
 
 <template>
   <div
-    class="flex flex-col items-center gap-3 rounded-lg border border-dashed border-default px-6 py-12 text-center"
+    class="flex flex-col items-center gap-3 rounded-xl border border-dashed border-accented bg-default/60 px-6 py-12 text-center"
   >
-    <UIcon :name="icon" class="size-10 text-dimmed" />
-    <h2 class="text-lg font-medium text-highlighted">{{ title }}</h2>
+    <span class="flex size-14 items-center justify-center rounded-full bg-elevated">
+      <UIcon :name="icon" class="size-7 text-muted" />
+    </span>
+    <h2 class="font-heading text-lg font-semibold text-highlighted">{{ title }}</h2>
     <p v-if="description" class="max-w-sm text-sm text-muted">{{ description }}</p>
     <slot />
   </div>

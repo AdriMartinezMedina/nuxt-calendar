@@ -46,7 +46,8 @@ test.describe('compartir calendarios', () => {
     await expect(guest.getByTestId('member-row')).toHaveCount(2)
     // Un lector no gestiona invitaciones ni ajustes.
     await expect(guest.getByRole('heading', { name: 'Invitaciones' })).toHaveCount(0)
-    await expect(guest.getByRole('heading', { name: 'Ajustes' })).toHaveCount(0)
+    await expect(guest.getByRole('heading', { name: 'Datos del calendario' })).toHaveCount(0)
+    await expect(guest.getByRole('heading', { name: 'Zona de peligro' })).toHaveCount(0)
 
     await page.reload()
     await expect(page.getByTestId('member-row')).toHaveCount(2)
@@ -123,9 +124,13 @@ test.describe('compartir calendarios', () => {
     await page.getByRole('button', { name: 'Cambiar color' }).click()
     await page.getByRole('button', { name: '#3b82f6' }).click()
     await expect(page.getByText('Miembro actualizado', { exact: true })).toBeVisible()
-    await expect(page.getByTestId('member-row').locator('span[aria-hidden]').first()).toHaveCSS(
-      'background-color',
-      'rgb(59, 130, 246)',
-    )
+    // La muestra del botón de color refleja el color guardado.
+    await expect(
+      page
+        .getByTestId('member-row')
+        .getByRole('button', { name: 'Cambiar color' })
+        .locator('span[aria-hidden]')
+        .first(),
+    ).toHaveCSS('background-color', 'rgb(59, 130, 246)')
   })
 })

@@ -85,7 +85,7 @@ for (const viewport of VIEWPORTS) {
     await expect(page.getByTestId('poll-option').first()).toBeVisible()
     await expectNoHorizontalOverflow(page)
     await open(page, `/calendars/${id}`)
-    await expect(page.getByTestId('calendar-more')).toBeVisible()
+    await expect(page.getByTestId('calendar-tabs')).toBeVisible()
     await expectNoHorizontalOverflow(page)
   })
 }

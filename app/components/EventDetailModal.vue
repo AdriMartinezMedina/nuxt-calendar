@@ -69,85 +69,144 @@ async function respond(status: AttendanceStatus) {
 
 <template>
   <UModal v-model:open="open" :title="event ? eventTitle(event, t) : ''">
+    <template #title>
+      <span v-if="event" class="flex min-w-0 items-center gap-2.5">
+        <span
+          class="size-3 shrink-0 rounded-full"
+          :style="{ backgroundColor: event.color }"
+          aria-hidden="true"
+        />
+        <span class="min-w-0 break-words" :class="{ italic: event.masked }">{{
+          eventTitle(event, t)
+        }}</span>
+      </span>
+    </template>
     <template #body>
-      <div v-if="event" class="flex flex-col gap-4" data-testid="event-detail">
-        <div class="flex items-start gap-2">
-          <span
-            class="mt-1.5 size-3 shrink-0 rounded-full"
-            :style="{ backgroundColor: event.color }"
-            aria-hidden="true"
-          />
-          <div class="min-w-0">
-            <p class="text-sm" data-testid="event-when">{{ when }}</p>
-            <template v-if="!event.masked">
-              <p v-if="recurrenceSummary" class="text-sm text-muted" data-testid="event-recurrence">
-                {{ recurrenceSummary }}
-              </p>
-              <p v-if="event.location" class="text-sm text-muted">{{ event.location }}</p>
-              <p class="text-xs text-muted">
-                {{ t(`events.categories.${event.category}`) }} ·
-                {{ t('events.createdBy', { name: event.createdBy.name }) }}
-              </p>
-            </template>
-            <p
-              v-if="event.private"
-              class="mt-1 flex items-center gap-1 text-xs text-muted"
-              data-testid="event-private"
-            >
-              <UIcon name="i-lucide-lock" class="size-3.5" aria-hidden="true" />
-              {{ t('events.privateIcon') }}
-            </p>
-          </div>
-        </div>
+      <div v-if="event" class="flex flex-col gap-5" data-testid="event-detail">
+        <ul class="flex flex-col gap-3 text-sm">
+          <li class="flex items-start gap-3">
+            <UIcon
+              name="i-lucide-clock"
+              class="mt-0.5 size-4 shrink-0 text-muted"
+              aria-hidden="true"
+            />
+            <span class="text-highlighted" data-testid="event-when">{{ when }}</span>
+          </li>
+          <template v-if="!event.masked">
+            <li v-if="recurrenceSummary" class="flex items-start gap-3">
+              <UIcon
+                name="i-lucide-repeat"
+                class="mt-0.5 size-4 shrink-0 text-muted"
+                aria-hidden="true"
+              />
+              <span data-testid="event-recurrence">{{ recurrenceSummary }}</span>
+            </li>
+            <li v-if="event.location" class="flex items-start gap-3">
+              <UIcon
+                name="i-lucide-map-pin"
+                class="mt-0.5 size-4 shrink-0 text-muted"
+                aria-hidden="true"
+              />
+              <span class="min-w-0 break-words">{{ event.location }}</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <UIcon
+                name="i-lucide-tag"
+                class="mt-0.5 size-4 shrink-0 text-muted"
+                aria-hidden="true"
+              />
+              <span>{{ t(`events.categories.${event.category}`) }}</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <UIcon
+                name="i-lucide-user"
+                class="mt-0.5 size-4 shrink-0 text-muted"
+                aria-hidden="true"
+              />
+              <span>{{ t('events.createdBy', { name: event.createdBy.name }) }}</span>
+            </li>
+          </template>
+          <li v-if="event.private" class="flex items-start gap-3" data-testid="event-private">
+            <UIcon
+              name="i-lucide-lock"
+              class="mt-0.5 size-4 shrink-0 text-muted"
+              aria-hidden="true"
+            />
+            <span class="text-muted">{{ t('events.privateIcon') }}</span>
+          </li>
+        </ul>
         <template v-if="!event.masked">
-          <p v-if="event.description" class="whitespace-pre-line text-sm">
+          <p
+            v-if="event.description"
+            class="rounded-lg bg-muted p-3 text-sm whitespace-pre-line text-default"
+          >
             {{ event.description }}
           </p>
 
-          <section>
-            <h3 class="mb-2 text-sm font-medium text-highlighted">
+          <section class="flex flex-col gap-3 border-t border-default pt-4">
+            <h3 class="font-heading text-base font-semibold text-highlighted">
               {{ t('events.attendance.label') }}
             </h3>
-            <div class="flex flex-wrap gap-2">
-              <UButton
+            <div
+              class="grid grid-cols-3 gap-1 rounded-lg bg-elevated p-1"
+              role="group"
+              :aria-label="t('events.attendance.label')"
+            >
+              <button
                 v-for="status in ATTENDANCE_STATUSES"
                 :key="status"
-                size="sm"
-                :variant="event.myStatus === status ? 'solid' : 'outline'"
+                type="button"
+                class="flex min-h-11 items-center justify-center rounded-md px-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-60 lg:min-h-9"
+                :class="
+                  event.myStatus === status
+                    ? 'bg-default text-highlighted shadow-xs'
+                    : 'text-muted hover:text-highlighted'
+                "
                 :aria-pressed="event.myStatus === status"
-                :loading="saving"
-                :label="t(`events.attendance.${status}`)"
+                :disabled="saving"
                 :data-testid="`rsvp-${status}`"
                 @click="respond(status)"
-              />
+              >
+                {{ t(`events.attendance.${status}`) }}
+              </button>
             </div>
-            <p v-if="event.attendees.length === 0" class="mt-2 text-sm text-muted">
+            <p v-if="event.attendees.length === 0" class="text-sm text-muted">
               {{ t('events.attendance.none') }}
             </p>
-            <ul v-else class="mt-2 flex flex-col gap-1 text-sm" data-testid="attendees">
-              <li v-for="attendee in event.attendees" :key="attendee.userId">
-                {{ attendee.name }} — {{ t(`events.attendance.${attendee.status}`) }}
+            <ul v-else class="flex flex-col gap-2 text-sm" data-testid="attendees">
+              <li
+                v-for="attendee in event.attendees"
+                :key="attendee.userId"
+                class="flex items-center gap-2.5"
+              >
+                <MemberAvatar :name="attendee.name" size="sm" />
+                <span class="text-muted"
+                  ><span class="font-medium text-highlighted">{{ attendee.name }}</span> —
+                  {{ t(`events.attendance.${attendee.status}`) }}</span
+                >
               </li>
             </ul>
           </section>
-
-          <div v-if="canEdit" class="flex justify-end gap-2">
-            <UButton
-              color="error"
-              variant="ghost"
-              icon="i-lucide-trash-2"
-              :label="t('common.delete')"
-              data-testid="event-delete"
-              @click="emit('delete', event)"
-            />
-            <UButton
-              icon="i-lucide-pencil"
-              :label="t('common.edit')"
-              data-testid="event-edit"
-              @click="emit('edit', event)"
-            />
-          </div>
         </template>
+      </div>
+    </template>
+    <template v-if="event && !event.masked && canEdit" #footer>
+      <div class="flex w-full items-center justify-between gap-2">
+        <UButton
+          color="error"
+          variant="ghost"
+          icon="i-lucide-trash-2"
+          :label="t('common.delete')"
+          data-testid="event-delete"
+          @click="emit('delete', event)"
+        />
+        <UButton
+          icon="i-lucide-pencil"
+          :label="t('common.edit')"
+          class="max-sm:flex-1 max-sm:justify-center sm:min-w-28 sm:justify-center"
+          data-testid="event-edit"
+          @click="emit('edit', event)"
+        />
       </div>
     </template>
   </UModal>

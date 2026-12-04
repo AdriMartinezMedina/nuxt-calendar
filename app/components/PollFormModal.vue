@@ -104,7 +104,13 @@ async function submit() {
 <template>
   <UModal v-model:open="open" :title="t('polls.form.title')">
     <template #body>
-      <form class="flex flex-col gap-4" data-testid="poll-form" novalidate @submit.prevent="submit">
+      <form
+        id="poll-form-el"
+        class="flex flex-col gap-4"
+        data-testid="poll-form"
+        novalidate
+        @submit.prevent="submit"
+      >
         <UAlert v-if="error" color="error" variant="subtle" :title="error" />
         <UFormField :label="t('polls.form.name')" :error="titleError || undefined" required>
           <UInput
@@ -193,22 +199,26 @@ async function submit() {
             data-testid="poll-closes"
           />
         </UFormField>
-
-        <div class="flex justify-end gap-2">
-          <UButton
-            color="neutral"
-            variant="ghost"
-            :label="t('common.cancel')"
-            @click="open = false"
-          />
-          <UButton
-            type="submit"
-            :loading="loading"
-            :label="t('polls.form.submit')"
-            data-testid="poll-submit"
-          />
-        </div>
       </form>
+    </template>
+    <template #footer>
+      <div class="flex w-full justify-end gap-2">
+        <UButton
+          color="neutral"
+          variant="outline"
+          class="max-sm:flex-1 max-sm:justify-center"
+          :label="t('common.cancel')"
+          @click="open = false"
+        />
+        <UButton
+          type="submit"
+          form="poll-form-el"
+          class="max-sm:flex-1 max-sm:justify-center"
+          :loading="loading"
+          :label="t('polls.form.submit')"
+          data-testid="poll-submit"
+        />
+      </div>
     </template>
   </UModal>
 </template>
