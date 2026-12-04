@@ -4,6 +4,14 @@ Registro de cambios por hito. Formato basado en [Keep a Changelog](https://keepa
 
 ## [Sin publicar]
 
+## [0.12.1] – 2026-12-04
+
+### Documentación
+
+#### Añadido
+
+- Sección «Capturas» en el README con imágenes del nuevo diseño tomadas de la demo (escritorio, modo oscuro y móvil), en `docs/screenshots/`.
+
 ## [0.12.0] – 2026-12-04
 
 ### Rediseño de la interfaz: «Tinta y personas»
