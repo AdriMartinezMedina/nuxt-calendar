@@ -166,7 +166,7 @@ function createEvent(slot: FreeSlotDTO) {
               <label
                 v-for="member in members"
                 :key="member.userId"
-                class="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border py-1 pr-3.5 pl-1 text-sm font-medium transition has-checked:border-inverted has-checked:bg-elevated has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary lg:min-h-10"
+                class="relative flex min-h-11 cursor-pointer items-center gap-2 rounded-full border py-1 pr-3.5 pl-1 text-sm font-medium transition has-checked:border-inverted has-checked:bg-elevated has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary lg:min-h-10"
                 :class="
                   form.members.includes(member.userId)
                     ? 'text-highlighted'
@@ -177,7 +177,7 @@ function createEvent(slot: FreeSlotDTO) {
                   v-model="form.members"
                   type="checkbox"
                   :value="member.userId"
-                  class="sr-only"
+                  class="absolute inset-0 size-full cursor-pointer appearance-none rounded-full opacity-0"
                   data-testid="overlap-member"
                 />
                 <MemberAvatar :name="member.name" :color="member.color" size="sm" />

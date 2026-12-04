@@ -246,7 +246,7 @@ async function removeBlock() {
         </section>
 
         <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-          <div class="flex flex-col gap-6">
+          <div class="flex min-w-0 flex-col gap-6">
             <section
               class="surface-card flex flex-col gap-3 p-4 sm:p-5"
               :aria-label="t('availability.quick.title')"
@@ -332,7 +332,7 @@ async function removeBlock() {
             </section>
           </div>
 
-          <div class="flex flex-col gap-6">
+          <div class="flex min-w-0 flex-col gap-6">
             <section class="surface-card overflow-hidden" aria-labelledby="availability-mine">
               <h2
                 id="availability-mine"

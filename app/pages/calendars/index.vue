@@ -8,10 +8,8 @@ const { user } = useUserSession()
 const apiError = useApiError()
 const creating = ref(false)
 
-const { data, pending, error, refresh } = await useFetch<ApiResponse<CalendarSummaryDTO[]>>(
-  '/api/calendars',
-  { key: CALENDARS_KEY },
-)
+const { data, pending, error, refresh } =
+  await useFetch<ApiResponse<CalendarSummaryDTO[]>>('/api/calendars')
 const calendars = computed(() => data.value?.data ?? [])
 
 async function onCreated(calendar: { id: string }) {

@@ -180,8 +180,10 @@ async function respond(status: AttendanceStatus) {
                 class="flex items-center gap-2.5"
               >
                 <MemberAvatar :name="attendee.name" size="sm" />
-                <span class="font-medium text-highlighted">{{ attendee.name }}</span>
-                <span class="text-muted">— {{ t(`events.attendance.${attendee.status}`) }}</span>
+                <span class="text-muted"
+                  ><span class="font-medium text-highlighted">{{ attendee.name }}</span> —
+                  {{ t(`events.attendance.${attendee.status}`) }}</span
+                >
               </li>
             </ul>
           </section>
