@@ -80,6 +80,7 @@ const memberItems = (members: MemberDTO[]) => [
         v-if="view !== 'agenda'"
         :model-value="showShifts"
         :label="t('views.shiftsShort')"
+        :ui="{ label: 'cursor-pointer max-lg:py-3' }"
         data-testid="shifts-toggle"
         @update:model-value="$emit('update:showShifts', $event)"
       />
@@ -93,7 +94,7 @@ const memberItems = (members: MemberDTO[]) => [
         v-for="mode in VIEW_MODES"
         :key="mode"
         type="button"
-        class="h-10 flex-1 rounded-md px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-primary lg:h-8"
+        class="h-11 flex-1 rounded-md px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-primary lg:h-8"
         :class="
           view === mode
             ? 'bg-default font-semibold text-highlighted shadow-xs dark:ring dark:ring-accented'

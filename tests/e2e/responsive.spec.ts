@@ -90,9 +90,14 @@ for (const viewport of VIEWPORTS) {
   })
 }
 
-test('los controles táctiles principales miden al menos 32px en móvil', async ({ page }) => {
+test('los controles táctiles principales miden al menos 44px en móvil', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 667 })
   await registerAndLand(page)
   const box = await page.getByRole('button', { name: 'Nuevo calendario' }).first().boundingBox()
-  expect(box!.height).toBeGreaterThanOrEqual(32)
+  expect(box!.height).toBeGreaterThanOrEqual(44)
+  await createCalendar(page, 'Casa', undefined, { settings: false })
+  for (const mode of ['month', 'week', 'day', 'agenda']) {
+    const view = await page.getByTestId(`view-${mode}`).boundingBox()
+    expect(view!.height).toBeGreaterThanOrEqual(44)
+  }
 })

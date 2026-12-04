@@ -85,7 +85,7 @@ function timeLabel(event: EventDTO) {
         >
           <button
             type="button"
-            class="mx-auto flex size-8 items-center justify-center rounded-full text-sm tabular-nums hover:bg-elevated focus-visible:outline-2 focus-visible:outline-primary sm:mx-0 sm:size-7"
+            class="relative mx-auto flex size-8 items-center justify-center rounded-full text-sm tabular-nums before:absolute before:-inset-1.5 before:content-[''] sm:before:hidden hover:bg-elevated focus-visible:outline-2 focus-visible:outline-primary sm:mx-0 sm:size-7"
             :class="
               isSameDay(cell.day, today)
                 ? 'bg-inverted font-semibold text-inverted hover:bg-inverted'
