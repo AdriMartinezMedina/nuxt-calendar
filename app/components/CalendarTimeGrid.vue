@@ -77,7 +77,8 @@ const dayHeader = (day: Date) => ({
 })
 
 onMounted(() => {
-  if (scroller.value) scroller.value.scrollTop = 7 * HOUR_PX
+  // Margen para que la etiqueta de las 07:00 no quede cortada por arriba.
+  if (scroller.value) scroller.value.scrollTop = 7 * HOUR_PX - 12
 })
 
 function onColumnClick(day: Date, clickEvent: MouseEvent) {
