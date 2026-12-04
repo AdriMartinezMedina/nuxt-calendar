@@ -93,7 +93,10 @@ const upcoming = [
             v-if="event.time"
             class="hidden min-w-0 items-center gap-1 text-[10px] leading-4 sm:flex"
           >
-            <span class="size-1.5 shrink-0 rounded-full" :style="{ backgroundColor: event.color }" />
+            <span
+              class="size-1.5 shrink-0 rounded-full"
+              :style="{ backgroundColor: event.color }"
+            />
             <span class="truncate font-medium text-highlighted">{{ event.title }}</span>
           </span>
           <span
@@ -121,7 +124,11 @@ const upcoming = [
       </div>
     </div>
     <ul class="divide-y divide-default sm:hidden">
-      <li v-for="item in upcoming" :key="item.title" class="flex items-center gap-3 px-4 py-2.5 text-sm">
+      <li
+        v-for="item in upcoming"
+        :key="item.title"
+        class="flex items-center gap-3 px-4 py-2.5 text-sm"
+      >
         <span class="w-12 text-xs text-muted">{{ item.label }}</span>
         <span class="size-2 rounded-full" :style="{ backgroundColor: item.color }" />
         <span class="font-medium text-highlighted">{{ item.title }}</span>

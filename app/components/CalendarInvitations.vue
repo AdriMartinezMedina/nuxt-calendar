@@ -61,7 +61,9 @@ async function copy(invitation: InvitationDTO) {
 <template>
   <UCard>
     <template #header>
-      <h2 class="font-heading text-base font-semibold text-highlighted">{{ t('calendar.invitations.title') }}</h2>
+      <h2 class="font-heading text-base font-semibold text-highlighted">
+        {{ t('calendar.invitations.title') }}
+      </h2>
       <p class="mt-0.5 text-sm text-muted">{{ t('calendar.invitations.description') }}</p>
     </template>
 

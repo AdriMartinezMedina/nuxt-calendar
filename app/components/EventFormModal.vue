@@ -219,156 +219,216 @@ async function submit() {
       <UForm
         :schema="schema"
         :state="state"
-        class="flex flex-col gap-4"
+        id="event-form-el"
+        class="flex flex-col gap-6"
         data-testid="event-form"
         @submit="submit"
       >
         <UAlert v-if="error" color="error" variant="subtle" :title="error" />
-        <UFormField v-if="inSeries" :label="t('events.scope.label')">
-          <URadioGroup v-model="scope" :items="scopeItems" data-testid="scope-edit" />
-        </UFormField>
-        <UFormField name="title" :label="t('events.title')" required>
-          <UInput v-model="state.title" class="w-full" maxlength="120" />
-        </UFormField>
-        <USwitch v-model="state.allDay" :label="t('events.allDay')" />
-        <div class="grid gap-4 sm:grid-cols-2">
-          <UFormField name="start" :label="t('events.start')" required>
-            <UInput
-              v-model="state.start"
-              :type="state.allDay ? 'date' : 'datetime-local'"
-              class="w-full"
-            />
+        <section class="flex flex-col gap-4" aria-labelledby="event-section-what">
+          <h3
+            id="event-section-what"
+            class="text-xs font-semibold tracking-wide text-muted uppercase"
+          >
+            {{ t('events.sections.what') }}
+          </h3>
+          <UFormField v-if="inSeries" :label="t('events.scope.label')">
+            <URadioGroup v-model="scope" :items="scopeItems" data-testid="scope-edit" />
           </UFormField>
-          <UFormField name="end" :label="t('events.end')" required>
-            <UInput
-              v-model="state.end"
-              :type="state.allDay ? 'date' : 'datetime-local'"
-              class="w-full"
-            />
+          <UFormField name="title" :label="t('events.title')" required>
+            <UInput v-model="state.title" class="w-full" maxlength="120" />
           </UFormField>
-        </div>
-        <template v-if="showRepeat">
-          <UFormField name="recurrence" :label="t('events.recurrence.label')">
-            <USelect v-model="repeat" :items="frequencyItems" class="w-full" data-testid="repeat" />
-          </UFormField>
-          <template v-if="repeat !== FREQUENCY_NONE">
-            <UFormField name="recurrence.interval" :label="t('events.recurrence.every')">
-              <div class="flex items-center gap-2">
-                <UInput
-                  v-model.number="interval"
-                  type="number"
-                  min="1"
-                  max="99"
-                  class="w-24"
-                  data-testid="repeat-interval"
-                />
-                <span class="text-sm text-muted">{{
-                  t(`events.recurrence.unit.${repeat}`, interval)
-                }}</span>
-              </div>
+        </section>
+        <section class="flex flex-col gap-4" aria-labelledby="event-section-when">
+          <h3
+            id="event-section-when"
+            class="text-xs font-semibold tracking-wide text-muted uppercase"
+          >
+            {{ t('events.sections.when') }}
+          </h3>
+          <USwitch v-model="state.allDay" :label="t('events.allDay')" />
+          <div class="grid gap-4 sm:grid-cols-2">
+            <UFormField name="start" :label="t('events.start')" required>
+              <UInput
+                v-model="state.start"
+                :type="state.allDay ? 'date' : 'datetime-local'"
+                class="w-full"
+              />
             </UFormField>
-            <fieldset v-if="repeat === 'weekly'">
-              <legend class="mb-1.5 text-sm font-medium text-highlighted">
-                {{ t('events.recurrence.weekdays') }}
-              </legend>
-              <div class="flex flex-wrap gap-1.5">
-                <UButton
-                  v-for="day in weekdayItems"
-                  :key="day.index"
-                  size="xs"
-                  color="neutral"
-                  :variant="weekdays.includes(day.index) ? 'solid' : 'outline'"
-                  :aria-pressed="weekdays.includes(day.index)"
-                  :label="day.label"
-                  :data-testid="`weekday-${day.index}`"
-                  @click="toggleWeekday(day.index)"
-                />
-              </div>
-            </fieldset>
-            <div class="grid gap-4 sm:grid-cols-2">
-              <UFormField :label="t('events.recurrence.ends')">
-                <USelect
-                  v-model="endMode"
-                  :items="endItems"
-                  class="w-full"
-                  data-testid="repeat-end"
-                />
-              </UFormField>
-              <UFormField
-                v-if="endMode === 'until'"
-                name="recurrence.until"
-                :label="t('events.recurrence.until')"
-              >
-                <UInput v-model="until" type="date" class="w-full" />
-              </UFormField>
-              <UFormField
-                v-if="endMode === 'count'"
-                name="recurrence.count"
-                :label="t('events.recurrence.count')"
-              >
-                <UInput v-model.number="count" type="number" min="1" max="500" class="w-full" />
-              </UFormField>
-            </div>
-          </template>
-        </template>
-        <UFormField name="location" :label="t('events.location')">
-          <UInput v-model="state.location" class="w-full" maxlength="200" />
-        </UFormField>
-        <UFormField name="description" :label="t('events.description')">
-          <UTextarea v-model="state.description" class="w-full" :rows="3" maxlength="2000" />
-        </UFormField>
-        <UFormField name="category" :label="t('events.category')">
-          <USelect v-model="state.category" :items="categoryItems" class="w-full" />
-        </UFormField>
-        <fieldset>
-          <legend class="mb-1.5 text-sm font-medium text-highlighted">
-            {{ t('events.color') }}
-          </legend>
-          <div class="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              class="rounded-full border border-default px-2.5 py-1 text-xs"
-              :class="state.color === null ? 'bg-primary text-inverted' : ''"
-              :aria-pressed="state.color === null"
-              @click="state.color = null"
-            >
-              {{ t('events.colorDefault') }}
-            </button>
-            <button
-              v-for="color in MEMBER_COLORS"
-              :key="color"
-              type="button"
-              class="size-7 rounded-full border-2"
-              :class="state.color === color ? 'border-highlighted' : 'border-transparent'"
-              :style="{ backgroundColor: color }"
-              :aria-label="color"
-              :aria-pressed="state.color === color"
-              @click="state.color = color"
-            />
+            <UFormField name="end" :label="t('events.end')" required>
+              <UInput
+                v-model="state.end"
+                :type="state.allDay ? 'date' : 'datetime-local'"
+                class="w-full"
+              />
+            </UFormField>
           </div>
-        </fieldset>
-        <UFormField v-if="canSetPrivate" name="private" :description="t('events.privateHint')">
-          <USwitch
-            v-model="state.private"
-            :label="t('events.private')"
-            :disabled="privacyLocked"
-            data-testid="event-private-switch"
-          />
-        </UFormField>
-        <div class="flex justify-end gap-2">
-          <UButton
-            color="neutral"
-            variant="ghost"
-            :label="t('common.cancel')"
-            @click="open = false"
-          />
-          <UButton
-            type="submit"
-            :loading="loading"
-            :label="event ? t('common.save') : t('common.create')"
-          />
-        </div>
+          <template v-if="showRepeat">
+            <UFormField name="recurrence" :label="t('events.recurrence.label')">
+              <USelect
+                v-model="repeat"
+                :items="frequencyItems"
+                class="w-full"
+                data-testid="repeat"
+              />
+            </UFormField>
+            <template v-if="repeat !== FREQUENCY_NONE">
+              <UFormField name="recurrence.interval" :label="t('events.recurrence.every')">
+                <div class="flex items-center gap-2">
+                  <UInput
+                    v-model.number="interval"
+                    type="number"
+                    min="1"
+                    max="99"
+                    class="w-24"
+                    data-testid="repeat-interval"
+                  />
+                  <span class="text-sm text-muted">{{
+                    t(`events.recurrence.unit.${repeat}`, interval)
+                  }}</span>
+                </div>
+              </UFormField>
+              <fieldset v-if="repeat === 'weekly'">
+                <legend class="mb-1.5 text-sm font-medium text-highlighted">
+                  {{ t('events.recurrence.weekdays') }}
+                </legend>
+                <div class="flex flex-wrap gap-1.5">
+                  <UButton
+                    v-for="day in weekdayItems"
+                    :key="day.index"
+                    size="md"
+                    color="neutral"
+                    class="min-w-10 justify-center rounded-full"
+                    :variant="weekdays.includes(day.index) ? 'solid' : 'outline'"
+                    :aria-pressed="weekdays.includes(day.index)"
+                    :label="day.label"
+                    :data-testid="`weekday-${day.index}`"
+                    @click="toggleWeekday(day.index)"
+                  />
+                </div>
+              </fieldset>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <UFormField :label="t('events.recurrence.ends')">
+                  <USelect
+                    v-model="endMode"
+                    :items="endItems"
+                    class="w-full"
+                    data-testid="repeat-end"
+                  />
+                </UFormField>
+                <UFormField
+                  v-if="endMode === 'until'"
+                  name="recurrence.until"
+                  :label="t('events.recurrence.until')"
+                >
+                  <UInput v-model="until" type="date" class="w-full" />
+                </UFormField>
+                <UFormField
+                  v-if="endMode === 'count'"
+                  name="recurrence.count"
+                  :label="t('events.recurrence.count')"
+                >
+                  <UInput v-model.number="count" type="number" min="1" max="500" class="w-full" />
+                </UFormField>
+              </div>
+            </template>
+          </template>
+        </section>
+        <section class="flex flex-col gap-4" aria-labelledby="event-section-where">
+          <h3
+            id="event-section-where"
+            class="text-xs font-semibold tracking-wide text-muted uppercase"
+          >
+            {{ t('events.sections.where') }}
+          </h3>
+          <UFormField name="location" :label="t('events.location')">
+            <UInput v-model="state.location" class="w-full" maxlength="200" />
+          </UFormField>
+          <UFormField name="description" :label="t('events.description')">
+            <UTextarea v-model="state.description" class="w-full" :rows="3" maxlength="2000" />
+          </UFormField>
+          <UFormField name="category" :label="t('events.category')">
+            <USelect v-model="state.category" :items="categoryItems" class="w-full" />
+          </UFormField>
+        </section>
+        <section class="flex flex-col gap-4" aria-labelledby="event-section-look">
+          <h3
+            id="event-section-look"
+            class="text-xs font-semibold tracking-wide text-muted uppercase"
+          >
+            {{ t('events.sections.look') }}
+          </h3>
+          <fieldset>
+            <legend class="mb-2 text-sm font-medium text-highlighted">
+              {{ t('events.color') }}
+            </legend>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                class="h-8 rounded-full border border-accented px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                :class="
+                  state.color === null
+                    ? 'border-inverted bg-inverted text-inverted'
+                    : 'text-highlighted'
+                "
+                :aria-pressed="state.color === null"
+                @click="state.color = null"
+              >
+                {{ t('events.colorDefault') }}
+              </button>
+              <button
+                v-for="color in MEMBER_COLORS"
+                :key="color"
+                type="button"
+                class="size-8 rounded-full ring-offset-2 ring-offset-(--ui-bg) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                :class="state.color === color ? 'ring-2 ring-inverted' : ''"
+                :style="{ backgroundColor: color }"
+                :aria-label="color"
+                :aria-pressed="state.color === color"
+                @click="state.color = color"
+              />
+            </div>
+          </fieldset>
+        </section>
+        <section
+          v-if="canSetPrivate"
+          class="flex flex-col gap-4"
+          aria-labelledby="event-section-privacy"
+        >
+          <h3
+            id="event-section-privacy"
+            class="text-xs font-semibold tracking-wide text-muted uppercase"
+          >
+            {{ t('events.sections.privacy') }}
+          </h3>
+          <UFormField name="private" :description="t('events.privateHint')">
+            <USwitch
+              v-model="state.private"
+              :label="t('events.private')"
+              :disabled="privacyLocked"
+              data-testid="event-private-switch"
+            />
+          </UFormField>
+        </section>
       </UForm>
+    </template>
+    <template #footer>
+      <div class="flex w-full justify-end gap-2">
+        <UButton
+          color="neutral"
+          variant="outline"
+          class="max-sm:flex-1 max-sm:justify-center"
+          :label="t('common.cancel')"
+          @click="open = false"
+        />
+        <UButton
+          type="submit"
+          form="event-form-el"
+          class="max-sm:flex-1 max-sm:justify-center"
+          :loading="loading"
+          :label="event ? t('common.save') : t('common.create')"
+        />
+      </div>
     </template>
   </UModal>
 </template>

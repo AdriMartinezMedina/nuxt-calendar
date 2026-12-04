@@ -62,7 +62,9 @@ async function confirmRemoval() {
 <template>
   <UCard>
     <template #header>
-      <h2 class="font-heading text-base font-semibold text-highlighted">{{ t('calendar.members.title') }}</h2>
+      <h2 class="font-heading text-base font-semibold text-highlighted">
+        {{ t('calendar.members.title') }}
+      </h2>
     </template>
 
     <ul class="divide-y divide-default">
@@ -97,11 +99,7 @@ async function confirmRemoval() {
           <RoleBadge v-else :role="member.role" />
 
           <UPopover v-if="member.userId === currentUserId">
-            <UButton
-              color="neutral"
-              variant="outline"
-              :aria-label="t('calendar.members.color')"
-            >
+            <UButton color="neutral" variant="outline" :aria-label="t('calendar.members.color')">
               <span
                 class="size-4 rounded-full ring-1 ring-black/10"
                 :style="{ backgroundColor: member.color }"

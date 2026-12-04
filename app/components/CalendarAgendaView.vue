@@ -99,7 +99,10 @@ function timeLabel(event: EventDTO) {
                   <span class="sm:hidden">{{ timeLabel(event) }}</span>
                   <template v-if="event.location">
                     <span class="sm:hidden"> · </span>
-                    <UIcon name="i-lucide-map-pin" class="hidden size-3.5 align-[-2px] sm:inline-block" />
+                    <UIcon
+                      name="i-lucide-map-pin"
+                      class="hidden size-3.5 align-[-2px] sm:inline-block"
+                    />
                     {{ event.location }}
                   </template>
                 </span>

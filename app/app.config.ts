@@ -23,10 +23,25 @@ export default defineAppConfig({
     textarea: {
       defaultVariants: { size: 'lg' },
     },
+    // Escritorio: diálogo centrado de 16 px de radio. Móvil: hoja a pantalla completa con cabecera
+    // y pie fijos (el cuerpo es lo único que se desplaza).
     modal: {
       slots: {
+        content: 'sm:rounded-2xl sm:shadow-[0_8px_24px_rgb(28_25_23/0.12)]',
+        header: 'pe-14',
         title: 'font-heading text-lg font-semibold text-highlighted',
+        footer: 'bg-default max-sm:pb-[calc(1rem+env(safe-area-inset-bottom))]',
       },
+      compoundVariants: [
+        {
+          scrollable: false,
+          fullscreen: false,
+          class: {
+            content:
+              'sm:max-w-xl max-sm:inset-0 max-sm:h-dvh max-sm:max-h-dvh max-sm:w-full max-sm:max-w-none max-sm:translate-x-0 max-sm:translate-y-0 max-sm:rounded-none max-sm:ring-0',
+          },
+        },
+      ],
     },
     card: {
       slots: {

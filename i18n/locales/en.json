@@ -455,6 +455,13 @@
       "health": "Health",
       "travel": "Travel",
       "other": "Other"
+    },
+    "sections": {
+      "what": "What",
+      "when": "When",
+      "where": "Where and more",
+      "look": "Appearance",
+      "privacy": "Privacy"
     }
   },
   "join": {

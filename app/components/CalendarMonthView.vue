@@ -146,16 +146,16 @@ function timeLabel(event: EventDTO) {
     </div>
 
     <section class="surface-card overflow-hidden sm:hidden" :aria-label="t('views.upcoming')">
-      <h2 class="border-b border-default px-4 py-3 font-heading text-base font-semibold text-highlighted">
+      <h2
+        class="border-b border-default px-4 py-3 font-heading text-base font-semibold text-highlighted"
+      >
         {{ t('views.upcoming') }}
       </h2>
       <p v-if="upcoming.length === 0" class="px-4 py-6 text-center text-sm text-muted">
         {{ t('views.emptyMonth') }}
       </p>
       <div v-for="group in upcoming" :key="group.key">
-        <h3
-          class="bg-muted px-4 py-1.5 text-xs font-semibold tracking-wide text-muted uppercase"
-        >
+        <h3 class="bg-muted px-4 py-1.5 text-xs font-semibold tracking-wide text-muted uppercase">
           {{ group.label }}
         </h3>
         <ul class="divide-y divide-default">
@@ -178,7 +178,8 @@ function timeLabel(event: EventDTO) {
                   >{{ eventTitle(event, t) }}</span
                 >
                 <span class="block truncate text-[13px] text-muted tabular-nums">
-                  {{ timeLabel(event) }}<template v-if="event.location"> · {{ event.location }}</template>
+                  {{ timeLabel(event)
+                  }}<template v-if="event.location"> · {{ event.location }}</template>
                 </span>
               </span>
               <UIcon name="i-lucide-chevron-right" class="size-4 shrink-0 text-muted" />

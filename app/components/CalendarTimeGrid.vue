@@ -124,7 +124,11 @@ function onColumnClick(day: Date, clickEvent: MouseEvent) {
         </div>
       </div>
 
-      <div v-if="hasAllDay" class="flex border-b border-default bg-muted/60" data-testid="all-day-row">
+      <div
+        v-if="hasAllDay"
+        class="flex border-b border-default bg-muted/60"
+        data-testid="all-day-row"
+      >
         <div class="w-14 shrink-0 p-1.5 text-[11px] leading-tight text-muted">
           {{ t('events.allDayLabel') }}
         </div>

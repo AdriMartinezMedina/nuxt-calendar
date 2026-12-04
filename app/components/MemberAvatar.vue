@@ -33,9 +33,7 @@ const style = computed(() =>
     class="inline-flex shrink-0 items-center justify-center rounded-full font-semibold uppercase"
     :class="[
       SIZES[size],
-      pending
-        ? 'border-[1.5px] border-dashed border-accented text-muted'
-        : 'text-highlighted',
+      pending ? 'border-[1.5px] border-dashed border-accented text-muted' : 'text-highlighted',
     ]"
     :style="style"
     aria-hidden="true"
