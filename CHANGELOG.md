@@ -4,6 +4,17 @@ Registro de cambios por hito. Formato basado en [Keep a Changelog](https://keepa
 
 ## [Sin publicar]
 
+## [0.12.2] – 2026-12-04
+
+#### Corregido
+
+- Barra del calendario en móvil y tablet: el interruptor «Turnos» quedaba desalineado respecto a su etiqueta.
+
+#### Cambiado
+
+- La 0.12.1 incluyó, sin anotarlo, objetivos táctiles de 44 px en móvil y tablet: los botones Mes·Semana·Día·Agenda pasan a 44 px, el número de día del mes tiene más área táctil y `responsive.spec.ts` comprueba los 44 px.
+- Capturas «después» de las vistas del calendario rehechas con la build de producción.
+
 ## [0.12.1] – 2026-12-04
 
 ### Documentación
