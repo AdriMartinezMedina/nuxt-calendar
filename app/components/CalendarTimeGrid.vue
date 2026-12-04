@@ -28,14 +28,14 @@ const hourLabel = (hour: number) =>
     new Date(2000, 0, 1, hour),
   )
 
-const LANE_PX = 6
+const LANE_PX = 10
 const bandLabel = (band: ShiftBand) => `${band.memberName}: ${band.templateName}`
 
 const columns = computed(() =>
   props.days.map((day) => {
     const key = toDateParam(day)
     const bands = props.bands?.[key] ?? []
-    const lanes = [...new Set(bands.map((band) => band.userId))]
+    const lanes = [...new Set(bands.filter((band) => !band.fullDay).map((band) => band.userId))]
     return {
       day,
       key,
@@ -49,7 +49,8 @@ const columns = computed(() =>
             height: `${((band.endMinute - band.startMinute) / 60) * HOUR_PX}px`,
             left: `${lanes.indexOf(band.userId) * LANE_PX}px`,
             width: `${LANE_PX}px`,
-            backgroundColor: `${band.color}88`,
+            backgroundColor: `${band.color}59`,
+            borderColor: band.color,
           },
         })),
       allDay: eventsOnDay(props.events, day).filter((event) => event.allDay),
@@ -58,8 +59,8 @@ const columns = computed(() =>
         style: {
           top: `${(segment.startMinute / 60) * HOUR_PX}px`,
           height: `${Math.max(((segment.endMinute - segment.startMinute) / 60) * HOUR_PX, MIN_SEGMENT_PX)}px`,
-          left: `${(segment.column / segment.columns) * 100}%`,
-          width: `${100 / segment.columns}%`,
+          left: `calc(${lanes.length * LANE_PX + 2}px + (100% - ${lanes.length * LANE_PX + 4}px) * ${segment.column / segment.columns})`,
+          width: `calc((100% - ${lanes.length * LANE_PX + 4}px) / ${segment.columns})`,
         },
       })),
     }
@@ -71,7 +72,7 @@ const isWeek = computed(() => props.days.length > 1)
 const nowTop = `${((now.getHours() * 60 + now.getMinutes()) / 60) * HOUR_PX}px`
 
 const dayHeader = (day: Date) => ({
-  name: new Intl.DateTimeFormat(locale.value, { weekday: 'short' }).format(day),
+  name: new Intl.DateTimeFormat(locale.value, { weekday: 'short' }).format(day).replace('.', ''),
   label: new Intl.DateTimeFormat(locale.value, { dateStyle: 'full' }).format(day),
 })
 
@@ -90,51 +91,41 @@ function onColumnClick(day: Date, clickEvent: MouseEvent) {
 </script>
 
 <template>
-  <div class="overflow-x-auto rounded-lg border border-default" data-testid="time-grid">
+  <div class="surface-card overflow-x-auto" data-testid="time-grid">
     <div :class="isWeek ? 'min-w-[42rem]' : ''">
-      <div class="flex border-b border-default bg-elevated">
+      <div class="flex border-b border-default bg-muted">
         <div class="w-14 shrink-0" />
         <div
           v-for="column in columns"
           :key="column.key"
-          class="min-w-0 flex-1 border-l border-default py-1.5 text-center"
+          class="min-w-0 flex-1 border-l border-default py-2 text-center"
         >
           <button
             type="button"
-            class="rounded px-2 text-sm hover:bg-accented focus-visible:outline-2 focus-visible:outline-primary"
-            :class="isSameDay(column.day, now) ? 'font-semibold text-primary' : 'text-highlighted'"
+            class="inline-flex flex-col items-center gap-0.5 rounded-lg px-2 py-0.5 hover:bg-elevated focus-visible:outline-2 focus-visible:outline-primary"
             :aria-label="dayHeader(column.day).label"
             @click="$emit('select-day', column.day)"
           >
-            <span class="block text-xs capitalize text-muted">{{
+            <span class="text-[11px] font-medium tracking-wide text-muted uppercase">{{
               dayHeader(column.day).name
             }}</span>
-            {{ column.day.getDate() }}
+            <span
+              class="flex size-8 items-center justify-center rounded-full font-heading text-lg font-semibold tabular-nums"
+              :class="isSameDay(column.day, now) ? 'bg-inverted text-inverted' : 'text-highlighted'"
+              >{{ column.day.getDate() }}</span
+            >
           </button>
           <div
             v-if="column.fullDayBands.length"
-            class="mt-0.5 flex flex-wrap justify-center gap-0.5 px-0.5"
+            class="mt-1 flex flex-wrap justify-center gap-0.5 px-0.5"
           >
-            <span
-              v-for="band in column.fullDayBands"
-              :key="band.key"
-              class="rounded px-1 text-[10px] font-semibold leading-4 text-highlighted"
-              :style="{
-                backgroundColor: `${band.color}55`,
-                borderLeft: `3px solid ${band.memberColor}`,
-              }"
-              :title="bandLabel(band)"
-              :aria-label="bandLabel(band)"
-              data-testid="shift-band"
-              :data-code="band.code"
-              >{{ band.code }}</span
-            >
+            <ShiftPill v-for="band in column.fullDayBands" :key="band.key" :band="band" />
           </div>
         </div>
       </div>
 
-      <div v-if="hasAllDay" class="flex border-b border-default" data-testid="all-day-row">
-        <div class="w-14 shrink-0 p-1 text-[0.65rem] leading-tight text-muted">
+      <div v-if="hasAllDay" class="flex border-b border-default bg-muted/60" data-testid="all-day-row">
+        <div class="w-14 shrink-0 p-1.5 text-[11px] leading-tight text-muted">
           {{ t('events.allDayLabel') }}
         </div>
         <div
@@ -146,6 +137,7 @@ function onColumnClick(day: Date, clickEvent: MouseEvent) {
             v-for="event in column.allDay"
             :key="event.id"
             :event="event"
+            variant="pill"
             @select="$emit('select-event', $event)"
           />
         </div>
@@ -157,7 +149,7 @@ function onColumnClick(day: Date, clickEvent: MouseEvent) {
             <div
               v-for="hour in hours"
               :key="hour"
-              class="pr-1 text-right text-[0.65rem] text-muted"
+              class="pr-2 text-right text-[11px] text-muted tabular-nums"
               :style="{ height: `${HOUR_PX}px` }"
             >
               <span v-if="hour > 0" class="relative -top-2">{{ hourLabel(hour) }}</span>
@@ -167,7 +159,7 @@ function onColumnClick(day: Date, clickEvent: MouseEvent) {
             v-for="column in columns"
             :key="column.key"
             class="relative min-w-0 flex-1 border-l border-default"
-            :class="{ 'cursor-pointer': canCreate }"
+            :class="{ 'cursor-pointer hover:bg-muted/40': canCreate }"
             :data-date="column.key"
             data-testid="time-column"
             @click="onColumnClick(column.day, $event)"
@@ -175,30 +167,33 @@ function onColumnClick(day: Date, clickEvent: MouseEvent) {
             <div
               v-for="hour in hours"
               :key="hour"
-              class="border-t border-default/60"
+              class="border-t border-default/70"
               :style="{ height: `${HOUR_PX}px` }"
             />
             <div
               v-for="item in column.laneBands"
               :key="item.band.key"
-              class="pointer-events-none absolute"
-              :class="item.band.continuation ? 'opacity-60' : ''"
+              class="pointer-events-none absolute flex justify-center rounded-sm border pt-0.5 text-[9px] leading-none font-bold text-highlighted"
+              :class="item.band.continuation ? 'border-dashed opacity-60' : ''"
               :style="item.style"
               :title="bandLabel(item.band)"
               data-testid="shift-band"
               :data-code="item.band.code"
               :data-continuation="item.band.continuation"
-            />
+            >
+              <span aria-hidden="true">{{ item.band.code }}</span>
+            </div>
             <div
               v-for="segment in column.segments"
               :key="segment.event.id"
-              class="absolute min-w-0 px-px"
+              class="absolute min-w-0 px-px py-px"
               :style="segment.style"
             >
               <EventChip
                 :event="segment.event"
+                variant="block"
                 show-time
-                class="h-full !items-start !py-0.5"
+                class="h-full"
                 @select="$emit('select-event', $event)"
               />
             </div>
@@ -207,7 +202,9 @@ function onColumnClick(day: Date, clickEvent: MouseEvent) {
               class="pointer-events-none absolute inset-x-0 z-10 border-t-2 border-error"
               :style="{ top: nowTop }"
               aria-hidden="true"
-            />
+            >
+              <span class="absolute -top-[5px] -left-[5px] size-2 rounded-full bg-error" />
+            </div>
           </div>
         </div>
       </div>
