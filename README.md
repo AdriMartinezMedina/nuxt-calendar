@@ -12,6 +12,27 @@ turnos con patrones, eventos privados, disponibilidad, buscador de huecos comune
 🌐 **Demo:** [nuxt-calendar-indol.vercel.app](https://nuxt-calendar-indol.vercel.app) · `ana@demo.dev` / `luis@demo.dev`,
 contraseña `demo-calendar` (los datos se reinician periódicamente).
 
+## Capturas
+
+![Vista mes del calendario «Casa» con eventos y turnos de Ana y Luis](docs/screenshots/calendar-month-desktop.webp)
+
+| Turnos con paleta de brocha | ¿Cuándo coincidimos? |
+| --- | --- |
+| ![Turnos del mes pintados con plantillas](docs/screenshots/shifts-desktop.webp) | ![Huecos libres comunes con su puntuación](docs/screenshots/overlap-desktop.webp) |
+| **Plan con votación** | **Modo oscuro** |
+| ![Opciones de fecha de un plan con votos](docs/screenshots/poll-detail-desktop.webp) | ![Vista mes en modo oscuro](docs/screenshots/calendar-month-desktop-dark.webp) |
+| **Semana** | **Acceso** |
+| ![Vista semana con carriles de turno](docs/screenshots/calendar-week-desktop.webp) | ![Inicio de sesión a dos paneles](docs/screenshots/login-desktop.webp) |
+
+En el móvil:
+
+| Mes | Agenda | Turnos | Disponibilidad |
+| --- | --- | --- | --- |
+| ![Mes en móvil con próximos eventos](docs/screenshots/calendar-month-mobile.webp) | ![Agenda en móvil](docs/screenshots/calendar-agenda-mobile.webp) | ![Turnos en móvil](docs/screenshots/shifts-mobile.webp) | ![Disponibilidad en móvil](docs/screenshots/availability-mobile.webp) |
+
+Capturas de la demo con los datos de ejemplo. El diseño y el antes/después de cada página están en
+[docs/REDISENO.md](docs/REDISENO.md).
+
 ## Documentación
 
 | Documento                                            | Contenido                                     |
