@@ -196,7 +196,12 @@
       "view": "Calendar",
       "overlap": "Overlap"
     },
-    "membersLabel": "Members: {names}"
+    "membersLabel": "Members: {names}",
+    "details": "Calendar details",
+    "danger": {
+      "title": "Danger zone",
+      "description": "The calendar and all its events, shifts and plans will be deleted. This cannot be undone."
+    }
   },
   "activity": {
     "title": "Activity",
@@ -574,6 +579,8 @@
       "description": "The plan and all its votes will be deleted. If it was confirmed, the event stays.",
       "done": "Plan deleted"
     },
-    "back": "Back to plans"
+    "back": "Back to plans",
+    "participation": "{voted} of {total} have voted",
+    "participationLabel": "Participation"
   }
 }

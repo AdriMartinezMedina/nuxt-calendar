@@ -1,5 +1,11 @@
 <script setup lang="ts">
-import type { ApiResponse, CalendarDetailDTO, PollDTO, PollStatus } from '~~/shared/types/api'
+import type {
+  ApiResponse,
+  CalendarDetailDTO,
+  MemberDTO,
+  PollDTO,
+  PollStatus,
+} from '~~/shared/types/api'
 
 definePageMeta({ middleware: 'auth' })
 
@@ -15,6 +21,11 @@ const {
 } = await useFetch<ApiResponse<CalendarDetailDTO>>(() => `/api/calendars/${id.value}`)
 const calendar = computed(() => calendarData.value?.data)
 const canEdit = computed(() => calendar.value?.role !== 'viewer')
+const { data: membersData } = await useFetch<ApiResponse<MemberDTO[]>>(
+  () => `/api/calendars/${id.value}/members`,
+)
+const memberCount = computed(() => membersData.value?.data.length ?? 0)
+const votedCount = (poll: PollDTO) => Math.max(memberCount.value - poll.missing.length, 0)
 
 // Las fechas se muestran en la zona del navegador: se cargan solo en cliente.
 const {
@@ -83,21 +94,24 @@ const formOpen = ref(false)
         :description="canEdit ? t('polls.empty.description') : t('polls.emptyViewer')"
         data-testid="polls-empty"
       />
-      <ul v-else class="flex flex-col gap-3" data-testid="polls-list">
+      <ul v-else class="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3" data-testid="polls-list">
         <li v-for="poll in polls" :key="poll.id">
           <NuxtLink
             :to="`/calendars/${calendar.id}/polls/${poll.id}`"
-            class="flex flex-col gap-2 rounded-lg border border-default p-4 transition hover:bg-elevated/50 focus-visible:outline-2 focus-visible:outline-primary"
+            class="surface-card flex h-full flex-col gap-3 p-4 transition hover:border-accented focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:p-5"
+            :class="{ 'opacity-75': poll.status === 'cancelled' }"
             data-testid="poll-item"
           >
-            <div class="flex flex-wrap items-start justify-between gap-2">
-              <span class="min-w-0 break-words text-base font-medium text-highlighted">{{
-                poll.title
-              }}</span>
+            <div class="flex items-start justify-between gap-3">
+              <span
+                class="min-w-0 font-heading text-lg leading-snug font-semibold break-words text-highlighted"
+                >{{ poll.title }}</span
+              >
               <UBadge
                 :color="COLORS[poll.status]"
-                variant="subtle"
+                :variant="poll.status === 'open' ? 'outline' : 'subtle'"
                 :label="t(`polls.status.${poll.status}`)"
+                class="shrink-0 rounded-full"
                 :data-status="poll.status"
                 data-testid="poll-status"
               />
@@ -106,15 +120,36 @@ const formOpen = ref(false)
               {{ t('polls.createdBy', { name: poll.createdBy.name }) }} ·
               {{ t('polls.optionCount', { count: poll.options.length }, poll.options.length) }}
             </p>
-            <p v-if="confirmedLabel(poll)" class="text-sm text-highlighted">
-              {{ confirmedLabel(poll) }}
+            <p v-if="poll.location" class="flex items-center gap-1.5 text-sm text-default">
+              <UIcon name="i-lucide-map-pin" class="size-4 shrink-0 text-muted" aria-hidden="true" />
+              <span class="truncate">{{ poll.location }}</span>
             </p>
-            <p v-else-if="poll.status === 'open'" class="text-sm text-muted">
-              {{ Object.keys(poll.myVotes).length ? t('polls.voted') : t('polls.notVoted') }}
-              <template v-if="poll.missing.length">
-                · {{ t('polls.pending', { count: poll.missing.length }, poll.missing.length) }}
+            <div class="mt-auto flex flex-col gap-2 border-t border-default pt-3">
+              <p v-if="confirmedLabel(poll)" class="flex items-center gap-1.5 text-sm font-medium text-highlighted">
+                <UIcon name="i-lucide-circle-check" class="size-4 shrink-0 text-success" aria-hidden="true" />
+                {{ confirmedLabel(poll) }}
+              </p>
+              <template v-else-if="poll.status === 'open'">
+                <div v-if="memberCount" class="flex items-center gap-2">
+                  <UProgress
+                    :model-value="votedCount(poll)"
+                    :max="memberCount"
+                    size="sm"
+                    class="flex-1"
+                    :aria-label="t('polls.participationLabel')"
+                  />
+                  <span class="shrink-0 text-xs font-medium text-muted tabular-nums">{{
+                    t('polls.participation', { voted: votedCount(poll), total: memberCount })
+                  }}</span>
+                </div>
+                <p class="text-sm text-muted">
+                  {{ Object.keys(poll.myVotes).length ? t('polls.voted') : t('polls.notVoted') }}
+                  <template v-if="poll.missing.length">
+                    · {{ t('polls.pending', { count: poll.missing.length }, poll.missing.length) }}
+                  </template>
+                </p>
               </template>
-            </p>
+            </div>
           </NuxtLink>
         </li>
       </ul>

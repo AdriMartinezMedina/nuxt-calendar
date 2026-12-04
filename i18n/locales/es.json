@@ -196,7 +196,12 @@
       "view": "Calendario",
       "overlap": "Coincidir"
     },
-    "membersLabel": "Miembros: {names}"
+    "membersLabel": "Miembros: {names}",
+    "details": "Datos del calendario",
+    "danger": {
+      "title": "Zona de peligro",
+      "description": "Se eliminarán el calendario y todos sus eventos, turnos y planes. No se puede deshacer."
+    }
   },
   "activity": {
     "title": "Actividad",
@@ -574,6 +579,8 @@
       "description": "Se eliminarán el plan y todos sus votos. Si ya estaba confirmado, el evento se mantiene.",
       "done": "Plan eliminado"
     },
-    "back": "Volver a planes"
+    "back": "Volver a planes",
+    "participation": "{voted} de {total} han votado",
+    "participationLabel": "Participación"
   }
 }
