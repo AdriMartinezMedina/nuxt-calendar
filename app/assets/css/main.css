@@ -17,7 +17,7 @@
 }
 
 :root {
-  --ui-radius: 0.5rem;
+  --ui-radius: 0.25rem;
   --ui-header-height: 4rem;
   --app-canvas: var(--ui-color-neutral-100);
   --ui-primary: var(--ui-color-neutral-900);
@@ -66,7 +66,7 @@
 @utility surface-card {
   background-color: var(--ui-bg);
   border: 1px solid var(--ui-border);
-  border-radius: calc(var(--ui-radius) * 1.5);
+  border-radius: var(--radius-xl);
   box-shadow: 0 1px 2px rgb(28 25 23 / 0.06);
 
   &:where(.dark, .dark *) {

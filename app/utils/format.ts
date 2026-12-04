@@ -12,3 +12,8 @@ export function eventTitle(
 ): string {
   return event.masked ? t('events.busy') : event.title
 }
+
+/** Primera letra en mayúscula y el resto intacto («diciembre de 2026» → «Diciembre de 2026»). */
+export function capitalizeFirst(text: string): string {
+  return text.charAt(0).toLocaleUpperCase() + text.slice(1)
+}

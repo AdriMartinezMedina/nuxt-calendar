@@ -11,7 +11,9 @@
     "login": "Sign in",
     "register": "Create account",
     "logout": "Sign out",
-    "language": "Language"
+    "language": "Language",
+    "userMenu": "User menu for {name}",
+    "home": "Go to my calendars"
   },
   "common": {
     "save": "Save",
@@ -91,7 +93,23 @@
   },
   "home": {
     "title": "Your calendar, shared",
-    "subtitle": "Shifts, plans and events for everyone in one place. Built for couples, families and friends."
+    "subtitle": "Shifts, plans and events for everyone in one place. Built for couples, families and friends.",
+    "eyebrow": "Shared calendar · PWA",
+    "preview": "Shared calendar example: December with Ana's events and Luis's shifts",
+    "features": {
+      "shifts": {
+        "title": "Shifts with patterns",
+        "description": "Paint shifts or apply cycles like 2M-2T-2N-2L."
+      },
+      "overlap": {
+        "title": "When are we all free?",
+        "description": "Find the slots where everyone is free."
+      },
+      "polls": {
+        "title": "Plans with voting",
+        "description": "Suggest a few dates and let everyone vote."
+      }
+    }
   },
   "auth": {
     "name": "Name",
@@ -113,7 +131,14 @@
     "demo": {
       "title": "Public demo",
       "description": "Sign in as Ana (ana{'@'}demo.dev) or Luis (luis{'@'}demo.dev), password demo-calendar. Data is reset periodically.",
-      "fill": "Use Ana's account"
+      "fill": "Fill in",
+      "credentials": "ana{'@'}demo.dev / demo-calendar"
+    },
+    "panel": {
+      "tagline": "See at a glance when you're all free.",
+      "footer": "Everyone's shifts, plans and events in one place.",
+      "week": "Example week with Luis's shifts, Ana's plans and the days they are both free",
+      "free": "Free"
     }
   },
   "calendars": {
@@ -130,7 +155,9 @@
       "namePlaceholder": "Couple, Family, Friends…",
       "description": "Description (optional)"
     },
-    "created": "Calendar created"
+    "created": "Calendar created",
+    "greeting": "Hi, {name}",
+    "newHint": "For your partner, your family or your friends"
   },
   "calendar": {
     "back": "Back to calendars",
@@ -163,7 +190,13 @@
     "availability": "Availability",
     "overlap": "When are we free?",
     "polls": "Plans",
-    "more": "More sections"
+    "more": "More sections",
+    "tabs": {
+      "label": "Calendar sections",
+      "view": "Calendar",
+      "overlap": "Overlap"
+    },
+    "membersLabel": "Members: {names}"
   },
   "activity": {
     "title": "Activity",
@@ -339,7 +372,10 @@
     "more": "+{count} more",
     "emptyAgenda": "No events in the next 30 days.",
     "emptyDay": "No events this day.",
-    "loadError": "Could not load events."
+    "loadError": "Could not load events.",
+    "shiftsShort": "Shifts",
+    "upcoming": "Upcoming events",
+    "emptyMonth": "No events this month."
   },
   "events": {
     "new": "New event",
@@ -418,7 +454,17 @@
     "title": "Calendar invitation",
     "description": "You have been invited to join \"{name}\" as {role}.",
     "accept": "Join calendar",
-    "invalid": "This invitation is invalid or has expired."
+    "invalid": "This invitation is invalid or has expired.",
+    "eyebrow": "Invitation",
+    "heading": "You're invited to {name}",
+    "invalidHint": "Ask whoever invited you for a new link.",
+    "later": "Not now",
+    "perms": {
+      "edit": "Create and edit events, shifts and plans",
+      "see": "See the calendar's events, shifts and plans",
+      "vote": "Reply to events and vote on plan dates",
+      "availability": "Share your availability"
+    }
   },
   "overlap": {
     "title": "When are we free?",

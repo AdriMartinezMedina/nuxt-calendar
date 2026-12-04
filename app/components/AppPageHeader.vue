@@ -1,9 +1,16 @@
 <script setup lang="ts">
-defineProps<{ title: string; description?: string; backTo?: string; backLabel?: string }>()
+defineProps<{
+  title: string
+  description?: string
+  /** Línea pequeña sobre el título (p. ej. un saludo). */
+  eyebrow?: string
+  backTo?: string
+  backLabel?: string
+}>()
 </script>
 
 <template>
-  <div class="mb-6 flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+  <div class="mb-6 flex flex-col gap-4 sm:mb-8 lg:flex-row lg:items-end lg:justify-between">
     <div class="min-w-0">
       <UButton
         v-if="backTo"
@@ -16,8 +23,13 @@ defineProps<{ title: string; description?: string; backTo?: string; backLabel?: 
       >
         {{ backLabel }}
       </UButton>
-      <h1 class="truncate text-2xl font-semibold text-highlighted">{{ title }}</h1>
-      <p v-if="description" class="mt-1 text-sm text-muted">{{ description }}</p>
+      <p v-if="eyebrow" class="mb-1 text-sm font-medium text-muted">{{ eyebrow }}</p>
+      <h1
+        class="font-heading text-2xl leading-tight font-bold break-words text-highlighted sm:text-[1.75rem]"
+      >
+        {{ title }}
+      </h1>
+      <p v-if="description" class="mt-1 text-sm text-muted sm:text-[15px]">{{ description }}</p>
     </div>
     <div v-if="$slots.actions" class="flex shrink-0 flex-wrap gap-2">
       <slot name="actions" />

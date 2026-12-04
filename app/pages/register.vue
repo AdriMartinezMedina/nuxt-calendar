@@ -37,7 +37,7 @@ async function onSubmit({ data }: FormSubmitEvent<RegisterInput>) {
 
 <template>
   <AuthCard :title="t('auth.register.title')" :subtitle="t('auth.register.subtitle')">
-    <UForm :schema="schema" :state="state" class="flex flex-col gap-4" @submit="onSubmit">
+    <UForm :schema="schema" :state="state" class="flex flex-col gap-5" @submit="onSubmit">
       <UAlert v-if="error" color="error" variant="subtle" :title="error" role="alert" />
       <UFormField name="name" :label="t('auth.name')" required>
         <UInput v-model="state.name" autocomplete="name" class="w-full" />
@@ -53,14 +53,16 @@ async function onSubmit({ data }: FormSubmitEvent<RegisterInput>) {
           class="w-full"
         />
       </UFormField>
-      <UButton type="submit" block :loading="loading">{{ t('auth.register.submit') }}</UButton>
+      <UButton type="submit" block size="xl" :loading="loading">{{
+        t('auth.register.submit')
+      }}</UButton>
     </UForm>
 
     <template #footer>
-      <p class="text-center text-sm text-muted">
-        {{ t('auth.register.hasAccount') }}
-        <ULink :to="loginLink" class="font-medium text-primary">{{ t('nav.login') }}</ULink>
-      </p>
+      {{ t('auth.register.hasAccount') }}
+      <ULink :to="loginLink" class="font-semibold text-highlighted underline-offset-4 hover:underline">{{
+        t('nav.login')
+      }}</ULink>
     </template>
   </AuthCard>
 </template>
