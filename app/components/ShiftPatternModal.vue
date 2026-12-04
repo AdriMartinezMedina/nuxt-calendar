@@ -89,7 +89,12 @@ async function apply() {
 <template>
   <UModal v-model:open="open" :title="t('shifts.patternForm.title')">
     <template #body>
-      <form class="flex flex-col gap-4" data-testid="shift-pattern-form" @submit.prevent="apply">
+      <form
+        id="shift-pattern-form-el"
+        class="flex flex-col gap-4"
+        data-testid="shift-pattern-form"
+        @submit.prevent="apply"
+      >
         <UAlert v-if="error" color="error" variant="subtle" :title="error" />
         <UFormField :label="t('shifts.member')">
           <USelect
@@ -125,22 +130,27 @@ async function apply() {
         <p v-else-if="canApply" class="text-sm text-muted" data-testid="pattern-preview">
           {{ t('shifts.patternForm.preview', { count: days }) }}
         </p>
-        <div class="flex justify-end gap-2">
-          <UButton
-            color="neutral"
-            variant="ghost"
-            :label="t('common.cancel')"
-            @click="open = false"
-          />
-          <UButton
-            type="submit"
-            :disabled="!canApply"
-            :loading="loading"
-            :label="t('shifts.patternForm.apply')"
-            data-testid="pattern-apply"
-          />
-        </div>
       </form>
+    </template>
+    <template #footer>
+      <div class="flex w-full justify-end gap-2">
+        <UButton
+          color="neutral"
+          variant="outline"
+          class="max-sm:flex-1 max-sm:justify-center"
+          :label="t('common.cancel')"
+          @click="open = false"
+        />
+        <UButton
+          type="submit"
+          form="shift-pattern-form-el"
+          class="max-sm:flex-1 max-sm:justify-center"
+          :disabled="!canApply"
+          :loading="loading"
+          :label="t('shifts.patternForm.apply')"
+          data-testid="pattern-apply"
+        />
+      </div>
     </template>
   </UModal>
 </template>

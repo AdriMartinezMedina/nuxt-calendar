@@ -5,17 +5,16 @@ const config = useRuntimeConfig()
 </script>
 
 <template>
-  <UCard>
-    <template #header>
-      <div class="flex items-center gap-2 text-primary">
-        <UIcon name="i-lucide-calendar-days" class="size-6" />
-        <span class="font-semibold">{{ t('app.name') }}</span>
-      </div>
-      <h1 class="mt-3 text-xl font-semibold text-highlighted">{{ title }}</h1>
-      <p class="text-sm text-muted">{{ subtitle }}</p>
-    </template>
+  <div class="flex flex-col gap-6">
+    <AppLogo class="self-center md:hidden" />
+    <div>
+      <h1 class="font-heading text-[1.75rem] leading-tight font-bold text-highlighted">
+        {{ title }}
+      </h1>
+      <p class="mt-1.5 text-[15px] text-muted">{{ subtitle }}</p>
+    </div>
 
-    <div class="flex flex-col gap-4">
+    <div class="flex flex-col gap-5">
       <slot />
       <template v-if="config.public.googleEnabled">
         <USeparator :label="t('common.or')" />
@@ -23,6 +22,7 @@ const config = useRuntimeConfig()
           to="/api/auth/google"
           external
           block
+          size="lg"
           color="neutral"
           variant="outline"
           icon="i-lucide-log-in"
@@ -32,8 +32,8 @@ const config = useRuntimeConfig()
       </template>
     </div>
 
-    <template #footer>
+    <div class="text-center text-sm text-muted">
       <slot name="footer" />
-    </template>
-  </UCard>
+    </div>
+  </div>
 </template>

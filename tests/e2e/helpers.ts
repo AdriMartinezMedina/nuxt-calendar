@@ -48,17 +48,17 @@ export async function createCalendar(
   if (settings) await openSettings(page)
 }
 
-const SECTION_LABELS = {
-  'calendar-overlap': '¿Cuándo coincidimos?',
-  'calendar-availability': 'Disponibilidad',
-  'calendar-polls': 'Planes',
-  'calendar-activity': 'Actividad',
+const SECTION_PATHS = {
+  'calendar-overlap': 'overlap',
+  'calendar-availability': 'availability',
+  'calendar-polls': 'polls',
+  'calendar-activity': 'activity',
 } as const
 
-/** Abre una sección secundaria desde el menú "Más secciones" de la cabecera del calendario. */
-export async function openCalendarSection(page: Page, testid: keyof typeof SECTION_LABELS) {
-  await page.getByTestId('calendar-more').click()
-  await page.getByRole('menuitem', { name: SECTION_LABELS[testid], exact: true }).click()
+/** Abre una sección del calendario desde sus pestañas (bajo la cabecera, en todos los tamaños). */
+export async function openCalendarSection(page: Page, testid: keyof typeof SECTION_PATHS) {
+  await page.getByTestId('calendar-tabs').getByTestId(testid).click()
+  await expect(page).toHaveURL(new RegExp(`/calendars/[0-9a-f-]{36}/${SECTION_PATHS[testid]}$`))
 }
 
 export async function openSettings(page: Page) {

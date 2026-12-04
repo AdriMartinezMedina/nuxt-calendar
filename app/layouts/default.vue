@@ -27,32 +27,39 @@ const menu = computed(() => [
 </script>
 
 <template>
-  <div class="min-h-dvh bg-default">
-    <header class="sticky top-0 z-10 border-b border-default bg-default/90 backdrop-blur">
-      <UContainer class="flex h-14 items-center justify-between gap-3">
-        <NuxtLink to="/calendars" class="flex items-center gap-2 font-semibold">
-          <UIcon name="i-lucide-calendar-days" class="size-5 text-primary" />
-          <span class="hidden sm:inline">{{ t('app.name') }}</span>
-        </NuxtLink>
-        <nav class="flex items-center gap-1" :aria-label="t('nav.calendars')">
-          <UButton to="/calendars" variant="ghost" color="neutral" icon="i-lucide-layout-list">
+  <div class="min-h-dvh bg-canvas">
+    <header class="sticky top-0 z-30 border-b border-default bg-default/95 backdrop-blur">
+      <div class="mx-auto flex h-14 max-w-7xl items-center gap-2 px-4 sm:h-16 sm:px-6 lg:px-8">
+        <AppLogo to="/calendars" name-class="hidden sm:inline" />
+        <nav class="ml-6 hidden lg:flex" :aria-label="t('nav.calendars')">
+          <UButton
+            to="/calendars"
+            variant="ghost"
+            color="neutral"
+            icon="i-lucide-layout-grid"
+            active-class="bg-elevated text-highlighted"
+            exact
+          >
             {{ t('nav.calendars') }}
           </UButton>
-          <UDropdownMenu :items="menu">
-            <UButton
-              variant="ghost"
-              color="neutral"
-              icon="i-lucide-user-round"
-              :aria-label="user?.name"
-              data-testid="user-menu"
-            />
-          </UDropdownMenu>
         </nav>
-      </UContainer>
+        <UDropdownMenu :items="menu" :content="{ align: 'end' }">
+          <UButton
+            variant="ghost"
+            color="neutral"
+            class="ml-auto min-h-11 gap-1.5 rounded-full p-1.5 sm:pr-2.5"
+            :aria-label="t('nav.userMenu', { name: user?.name ?? '' })"
+            data-testid="user-menu"
+          >
+            <MemberAvatar :name="user?.name ?? '?'" color="#57534e" />
+            <UIcon name="i-lucide-chevron-down" class="hidden size-4 text-muted sm:block" />
+          </UButton>
+        </UDropdownMenu>
+      </div>
     </header>
     <AppOfflineBanner />
-    <UContainer as="main" class="py-6 sm:py-8">
+    <main class="mx-auto w-full max-w-7xl px-4 pt-6 pb-28 sm:px-6 sm:pt-8 sm:pb-12 lg:px-8">
       <slot />
-    </UContainer>
+    </main>
   </div>
 </template>

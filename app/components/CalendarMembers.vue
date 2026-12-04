@@ -62,7 +62,9 @@ async function confirmRemoval() {
 <template>
   <UCard>
     <template #header>
-      <h2 class="font-medium text-highlighted">{{ t('calendar.members.title') }}</h2>
+      <h2 class="font-heading text-base font-semibold text-highlighted">
+        {{ t('calendar.members.title') }}
+      </h2>
     </template>
 
     <ul class="divide-y divide-default">
@@ -73,15 +75,9 @@ async function confirmRemoval() {
         data-testid="member-row"
       >
         <div class="flex min-w-0 items-center gap-3">
-          <span
-            class="flex size-9 shrink-0 items-center justify-center rounded-full text-sm font-medium text-white"
-            :style="{ backgroundColor: member.color }"
-            aria-hidden="true"
-          >
-            {{ initialOf(member.name) }}
-          </span>
+          <MemberAvatar :name="member.name" :color="member.color" size="lg" />
           <div class="min-w-0">
-            <p class="truncate font-medium text-highlighted">
+            <p class="truncate text-sm font-semibold text-highlighted">
               {{ member.name }}
               <span v-if="member.userId === currentUserId" class="text-muted">
                 ({{ t('common.you') }})
@@ -100,26 +96,28 @@ async function confirmRemoval() {
             class="w-40"
             @update:model-value="update(member, { role: $event as string })"
           />
-          <UBadge v-else :label="t(`roles.${member.role}`)" color="neutral" variant="subtle" />
+          <RoleBadge v-else :role="member.role" />
 
           <UPopover v-if="member.userId === currentUserId">
-            <UButton
-              color="neutral"
-              variant="outline"
-              size="sm"
-              icon="i-lucide-palette"
-              :aria-label="t('calendar.members.color')"
-            />
+            <UButton color="neutral" variant="outline" :aria-label="t('calendar.members.color')">
+              <span
+                class="size-4 rounded-full ring-1 ring-black/10"
+                :style="{ backgroundColor: member.color }"
+                aria-hidden="true"
+              />
+              <UIcon name="i-lucide-chevron-down" class="size-4 text-muted" aria-hidden="true" />
+            </UButton>
             <template #content>
               <div class="grid grid-cols-4 gap-2 p-3">
                 <button
                   v-for="color in MEMBER_COLORS"
                   :key="color"
                   type="button"
-                  class="size-8 rounded-full border-2 focus-visible:outline-2 focus-visible:outline-primary"
-                  :class="member.color === color ? 'border-highlighted' : 'border-transparent'"
+                  class="size-8 rounded-full ring-offset-2 ring-offset-(--ui-bg) focus-visible:outline-2 focus-visible:outline-primary"
+                  :class="member.color === color ? 'ring-2 ring-inverted' : ''"
                   :style="{ backgroundColor: color }"
                   :aria-label="color"
+                  :aria-pressed="member.color === color"
                   @click="update(member, { color })"
                 />
               </div>
@@ -128,7 +126,6 @@ async function confirmRemoval() {
 
           <UButton
             v-if="member.userId === currentUserId || isOwner"
-            size="sm"
             color="error"
             variant="ghost"
             :icon="member.userId === currentUserId ? 'i-lucide-log-out' : 'i-lucide-user-minus'"

@@ -43,16 +43,22 @@ async function onSubmit({ data }: FormSubmitEvent<LoginInput>) {
 
 <template>
   <AuthCard :title="t('auth.login.title')" :subtitle="t('auth.login.subtitle')">
-    <UForm :schema="schema" :state="state" class="flex flex-col gap-4" @submit="onSubmit">
-      <UAlert
+    <UForm :schema="schema" :state="state" class="flex flex-col gap-5" @submit="onSubmit">
+      <div
         v-if="demo"
-        color="info"
-        variant="subtle"
-        :title="t('auth.demo.title')"
-        :description="t('auth.demo.description')"
-        :actions="[{ label: t('auth.demo.fill'), onClick: fillDemo }]"
+        role="note"
+        class="flex items-center gap-3 rounded-lg border border-default bg-muted p-3"
         data-testid="demo-banner"
-      />
+      >
+        <UIcon name="i-lucide-info" class="size-5 shrink-0 text-muted" />
+        <div class="min-w-0 flex-1 text-sm">
+          <p class="font-semibold text-highlighted">{{ t('auth.demo.title') }}</p>
+          <p class="truncate text-muted tabular-nums" :title="t('auth.demo.description')">
+            {{ t('auth.demo.credentials') }}
+          </p>
+        </div>
+        <UButton color="neutral" variant="outline" :label="t('auth.demo.fill')" @click="fillDemo" />
+      </div>
       <UAlert v-if="error" color="error" variant="subtle" :title="error" role="alert" />
       <UFormField name="email" :label="t('auth.email')" required>
         <UInput v-model="state.email" type="email" autocomplete="email" class="w-full" />
@@ -65,14 +71,18 @@ async function onSubmit({ data }: FormSubmitEvent<LoginInput>) {
           class="w-full"
         />
       </UFormField>
-      <UButton type="submit" block :loading="loading">{{ t('auth.login.submit') }}</UButton>
+      <UButton type="submit" block size="xl" :loading="loading">{{
+        t('auth.login.submit')
+      }}</UButton>
     </UForm>
 
     <template #footer>
-      <p class="text-center text-sm text-muted">
-        {{ t('auth.login.noAccount') }}
-        <ULink :to="registerLink" class="font-medium text-primary">{{ t('nav.register') }}</ULink>
-      </p>
+      {{ t('auth.login.noAccount') }}
+      <ULink
+        :to="registerLink"
+        class="font-semibold text-highlighted underline-offset-4 hover:underline"
+        >{{ t('nav.register') }}</ULink
+      >
     </template>
   </AuthCard>
 </template>

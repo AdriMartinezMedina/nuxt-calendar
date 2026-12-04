@@ -5,7 +5,7 @@ test.describe('autenticación', () => {
   test('la portada ofrece registro e inicio de sesión', async ({ page }) => {
     await open(page, '/')
     await expect(page.getByRole('heading', { name: 'Tu calendario, compartido' })).toBeVisible()
-    await page.getByRole('link', { name: 'Iniciar sesión' }).click()
+    await page.getByRole('main').getByRole('link', { name: 'Iniciar sesión' }).click()
     await expect(page).toHaveURL(/\/login$/)
   })
 

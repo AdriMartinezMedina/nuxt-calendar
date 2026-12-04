@@ -1,2 +1,91 @@
 @import 'tailwindcss';
 @import '@nuxt/ui';
+
+/*
+ * Design system «Tinta y personas»: la interfaz es tinta sobre papel y el color es de las personas.
+ * Neutros cálidos (stone) y un primario negro tinta; los colores saturados quedan para miembros,
+ * turnos y eventos. Referencia: docs/REDISENO.md.
+ */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Superficies propias: el fondo de página (canvas) queda detrás de las tarjetas (bg-default). */
+@theme inline {
+  --color-canvas: var(--app-canvas);
+}
+
+:root {
+  --ui-radius: 0.25rem;
+  --ui-header-height: 4rem;
+  --app-canvas: var(--ui-color-neutral-100);
+  --ui-primary: var(--ui-color-neutral-900);
+  --ui-text-inverted: var(--ui-color-neutral-50);
+  --ui-text: var(--ui-color-neutral-700);
+  --ui-text-muted: var(--ui-color-neutral-600);
+  --ui-text-dimmed: var(--ui-color-neutral-500);
+  --ui-bg-elevated: var(--ui-color-neutral-100);
+  --ui-border-accented: var(--ui-color-neutral-300);
+  /* Estados un tono más oscuros que los de Nuxt UI: texto pequeño con contraste AA (≥ 4,5:1). */
+  --ui-success: var(--ui-color-success-700);
+  --ui-warning: var(--ui-color-warning-700);
+  --ui-error: var(--ui-color-error-700);
+}
+
+.dark {
+  --app-canvas: var(--ui-color-neutral-950);
+  --ui-primary: var(--ui-color-neutral-50);
+  --ui-text-inverted: var(--ui-color-neutral-900);
+  --ui-text: var(--ui-color-neutral-300);
+  --ui-text-muted: var(--ui-color-neutral-400);
+  --ui-text-dimmed: var(--ui-color-neutral-500);
+  --ui-bg: var(--ui-color-neutral-900);
+  --ui-bg-muted: var(--ui-color-neutral-800);
+  --ui-bg-elevated: var(--ui-color-neutral-800);
+  --ui-border: var(--ui-color-neutral-800);
+  --ui-border-accented: var(--ui-color-neutral-700);
+  --ui-success: var(--ui-color-success-400);
+  --ui-warning: var(--ui-color-warning-400);
+  --ui-error: var(--ui-color-error-400);
+}
+
+@layer base {
+  body {
+    @apply bg-canvas text-default antialiased;
+    font-feature-settings: 'cv11';
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Títulos con la fuente de display. */
+@utility font-heading {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Tarjeta estándar: superficie sobre canvas, borde y sombra suave (sin sombra en oscuro). */
+@utility surface-card {
+  background-color: var(--ui-bg);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 1px 2px rgb(28 25 23 / 0.06);
+
+  &:where(.dark, .dark *) {
+    box-shadow: none;
+  }
+}
+
+/* Barras de desplazamiento horizontal sin barra visible (pestañas en móvil). */
+@utility scrollbar-none {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

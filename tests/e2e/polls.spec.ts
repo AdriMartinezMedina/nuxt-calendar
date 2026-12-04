@@ -153,8 +153,7 @@ test.describe('planes con votación', () => {
   test('el formulario rechaza fechas pasadas', async ({ page }) => {
     await registerAndLand(page, 'Ana')
     await createCalendar(page, 'Validación', undefined, { settings: false })
-    await page.getByTestId('calendar-more').click()
-    await page.getByRole('menuitem', { name: 'Planes', exact: true }).click()
+    await openCalendarSection(page, 'calendar-polls')
     await page.getByTestId('poll-new').click()
     const dialog = page.getByRole('dialog')
     await dialog.getByTestId('poll-submit').click()

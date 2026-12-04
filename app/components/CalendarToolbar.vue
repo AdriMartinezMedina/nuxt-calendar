@@ -31,12 +31,11 @@ const memberItems = (members: MemberDTO[]) => [
 </script>
 
 <template>
-  <div class="mb-4 flex flex-col gap-3" data-testid="calendar-toolbar">
-    <div class="flex flex-wrap items-center gap-2">
+  <div class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2" data-testid="calendar-toolbar">
+    <div class="flex items-center gap-1 max-sm:order-2 sm:order-1">
       <UButton
         color="neutral"
         variant="outline"
-        size="sm"
         :label="t('common.today')"
         data-testid="nav-today"
         @click="$emit('today')"
@@ -44,7 +43,6 @@ const memberItems = (members: MemberDTO[]) => [
       <UButton
         color="neutral"
         variant="ghost"
-        size="sm"
         icon="i-lucide-chevron-left"
         :aria-label="t('views.previous')"
         data-testid="nav-prev"
@@ -53,53 +51,60 @@ const memberItems = (members: MemberDTO[]) => [
       <UButton
         color="neutral"
         variant="ghost"
-        size="sm"
         icon="i-lucide-chevron-right"
         :aria-label="t('views.next')"
         data-testid="nav-next"
         @click="$emit('next')"
       />
-      <h2
-        class="min-w-0 flex-1 truncate text-lg font-semibold capitalize"
-        data-testid="period-title"
-      >
-        {{ title }}
-      </h2>
     </div>
-    <div class="flex flex-wrap items-center gap-2">
-      <div
-        role="group"
-        :aria-label="t('views.label')"
-        class="inline-flex rounded-lg border border-default p-0.5"
-      >
-        <UButton
-          v-for="mode in VIEW_MODES"
-          :key="mode"
-          size="xs"
-          color="neutral"
-          :variant="view === mode ? 'solid' : 'ghost'"
-          :aria-pressed="view === mode"
-          :label="t(`views.${mode}`)"
-          :data-testid="`view-${mode}`"
-          @click="$emit('update:view', mode)"
-        />
-      </div>
+    <h2
+      class="min-w-0 flex-1 truncate font-heading text-xl font-semibold text-highlighted max-sm:order-1 sm:order-2"
+      aria-live="polite"
+      data-testid="period-title"
+    >
+      {{ capitalizeFirst(title) }}
+    </h2>
+    <div
+      class="flex flex-wrap items-center gap-x-4 gap-y-2 max-sm:order-4 max-sm:w-full sm:order-4 sm:w-full lg:order-3 lg:w-auto"
+    >
       <USelect
         v-if="members.length > 1"
         :model-value="member"
         :items="memberItems(members)"
         :aria-label="t('views.member')"
-        class="w-44"
+        class="w-40 max-sm:flex-1"
         data-testid="member-filter"
         @update:model-value="$emit('update:member', $event as string)"
       />
       <USwitch
         v-if="view !== 'agenda'"
         :model-value="showShifts"
-        :label="t('views.shifts')"
+        :label="t('views.shiftsShort')"
         data-testid="shifts-toggle"
         @update:model-value="$emit('update:showShifts', $event)"
       />
+    </div>
+    <div
+      role="group"
+      :aria-label="t('views.label')"
+      class="inline-flex rounded-lg border border-default bg-elevated p-0.5 max-sm:order-3 max-sm:w-full sm:order-3 lg:order-4"
+    >
+      <button
+        v-for="mode in VIEW_MODES"
+        :key="mode"
+        type="button"
+        class="h-10 flex-1 rounded-md px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-primary lg:h-8"
+        :class="
+          view === mode
+            ? 'bg-default font-semibold text-highlighted shadow-xs dark:ring dark:ring-accented'
+            : 'text-muted hover:text-highlighted'
+        "
+        :aria-pressed="view === mode"
+        :data-testid="`view-${mode}`"
+        @click="$emit('update:view', mode)"
+      >
+        {{ t(`views.${mode}`) }}
+      </button>
     </div>
   </div>
 </template>

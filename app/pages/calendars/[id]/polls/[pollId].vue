@@ -55,6 +55,23 @@ const startLabel = (option: PollOptionDTO) => dateTime.value.format(new Date(opt
 const rangeLabel = (option: PollOptionDTO) =>
   t('polls.range', { from: startLabel(option), to: timeOnly.value.format(new Date(option.endsAt)) })
 
+const datePart = (option: PollOptionDTO, options: Intl.DateTimeFormatOptions) =>
+  new Intl.DateTimeFormat(locale.value, options).format(new Date(option.startsAt)).replace('.', '')
+const totalVotes = (option: PollOptionDTO) =>
+  option.counts.yes + option.counts.maybe + option.counts.no
+const share = (option: PollOptionDTO, value: PollVote) =>
+  totalVotes(option) ? `${(option.counts[value] / totalVotes(option)) * 100}%` : '0%'
+const VOTE_TEXT: Record<PollVote, string> = {
+  yes: 'text-success',
+  maybe: 'text-warning',
+  no: 'text-error',
+}
+const VOTE_BAR: Record<PollVote, string> = {
+  yes: 'bg-success',
+  maybe: 'bg-warning',
+  no: 'bg-error',
+}
+
 const VOTE_ICONS: Record<PollVote, string> = {
   yes: 'i-lucide-check',
   maybe: 'i-lucide-circle-help',
@@ -184,7 +201,9 @@ const closesLabel = computed(() =>
   <div>
     <AppErrorState v-if="error" :message="apiError(error)" @retry="refreshCalendar()" />
     <template v-else-if="calendar">
-      <AppPageHeader
+      <CalendarHeader
+        :calendar="calendar"
+        section
         :title="poll?.title ?? t('polls.title')"
         :description="poll?.description ?? undefined"
         :back-to="`/calendars/${calendar.id}/polls`"
@@ -209,12 +228,15 @@ const closesLabel = computed(() =>
             @click="pending = { action: 'delete' }"
           />
         </template>
-      </AppPageHeader>
+      </CalendarHeader>
 
       <p v-if="loading" class="text-sm text-muted" role="status">{{ t('common.loading') }}</p>
       <AppErrorState v-else-if="pollError" :message="apiError(pollError)" @retry="refresh()" />
       <div v-else-if="poll" class="flex flex-col gap-6">
-        <section class="flex flex-col gap-2" :aria-label="t('polls.title')">
+        <section
+          class="surface-card flex flex-col gap-3 p-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:p-5"
+          :aria-label="t('polls.title')"
+        >
           <div class="flex flex-wrap items-center gap-2">
             <UBadge
               :color="
@@ -224,7 +246,8 @@ const closesLabel = computed(() =>
                     ? 'success'
                     : 'neutral'
               "
-              variant="subtle"
+              :variant="poll.status === 'open' ? 'outline' : 'subtle'"
+              class="rounded-full"
               :label="t(`polls.status.${poll.status}`)"
               :data-status="poll.status"
               data-testid="poll-status"
@@ -233,18 +256,35 @@ const closesLabel = computed(() =>
               t('polls.createdBy', { name: poll.createdBy.name })
             }}</span>
           </div>
-          <p v-if="poll.location" class="flex items-center gap-1 text-sm text-muted">
-            <UIcon name="i-lucide-map-pin" class="size-4 shrink-0" aria-hidden="true" />
+          <p v-if="poll.location" class="flex items-center gap-1.5 text-sm text-default">
+            <UIcon name="i-lucide-map-pin" class="size-4 shrink-0 text-muted" aria-hidden="true" />
             <span class="min-w-0 break-words">{{ poll.location }}</span>
           </p>
-          <p v-if="closesLabel && isOpen" class="text-sm text-muted">
+          <p v-if="closesLabel && isOpen" class="flex items-center gap-1.5 text-sm text-default">
+            <UIcon name="i-lucide-clock" class="size-4 shrink-0 text-muted" aria-hidden="true" />
             {{ t('polls.detail.closesAt', { date: closesLabel }) }}
+          </p>
+          <p
+            v-if="isOpen"
+            class="flex items-center gap-1.5 text-sm text-default"
+            data-testid="poll-missing"
+          >
+            <UIcon name="i-lucide-users" class="size-4 shrink-0 text-muted" aria-hidden="true" />
+            {{
+              poll.missing.length
+                ? t('polls.detail.missing', { names: poll.missing.map((m) => m.name).join(', ') })
+                : t('polls.detail.allVoted')
+            }}
           </p>
           <div
             v-if="poll.status === 'confirmed' && confirmedOption"
-            class="flex flex-wrap items-center gap-3"
+            class="flex flex-wrap items-center gap-3 sm:basis-full"
           >
-            <p class="text-sm font-medium text-highlighted" data-testid="poll-confirmed">
+            <p
+              class="flex items-center gap-1.5 text-sm font-semibold text-highlighted"
+              data-testid="poll-confirmed"
+            >
+              <UIcon name="i-lucide-circle-check" class="size-4 text-success" aria-hidden="true" />
               {{ t('polls.detail.confirmedOn', { date: startLabel(confirmedOption) }) }}
             </p>
             <UButton
@@ -252,82 +292,132 @@ const closesLabel = computed(() =>
               :to="eventLink"
               color="neutral"
               variant="outline"
-              size="sm"
+              size="md"
               icon="i-lucide-calendar-check"
               :label="t('polls.detail.viewEvent')"
               data-testid="poll-view-event"
             />
           </div>
-          <p v-if="isOpen" class="text-sm text-muted" data-testid="poll-missing">
-            {{
-              poll.missing.length
-                ? t('polls.detail.missing', { names: poll.missing.map((m) => m.name).join(', ') })
-                : t('polls.detail.allVoted')
-            }}
-          </p>
         </section>
 
-        <section :aria-labelledby="'poll-options-title'">
-          <h2 id="poll-options-title" class="mb-2 text-sm font-semibold text-muted">
+        <section aria-labelledby="poll-options-title">
+          <h2
+            id="poll-options-title"
+            class="mb-3 font-heading text-lg font-semibold text-highlighted"
+          >
             {{ t('polls.detail.options') }}
           </h2>
-          <ul class="grid gap-3 lg:grid-cols-2" data-testid="poll-options">
+          <ul class="grid gap-3 md:grid-cols-2 lg:grid-cols-3 lg:gap-4" data-testid="poll-options">
             <li
               v-for="option in poll.options"
               :key="option.id"
-              class="flex flex-col gap-3 rounded-lg border p-4"
-              :class="
-                option.id === poll.bestOptionId && isOpen
-                  ? 'border-primary bg-primary/5'
-                  : 'border-default'
-              "
+              class="surface-card flex flex-col gap-4 p-4 sm:p-5"
+              :class="{
+                'border-inverted ring-1 ring-inverted': option.id === poll.bestOptionId && isOpen,
+                'border-success ring-1 ring-success': option.id === poll.confirmedOptionId,
+              }"
               data-testid="poll-option"
               :data-best="option.id === poll.bestOptionId"
               :data-chosen="option.id === poll.confirmedOptionId"
             >
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="min-w-0 break-words text-sm font-medium text-highlighted">{{
-                  rangeLabel(option)
-                }}</span>
-                <UBadge
-                  v-if="option.id === poll.bestOptionId && isOpen"
-                  color="primary"
-                  icon="i-lucide-star"
-                  :label="t('polls.detail.best')"
-                  data-testid="poll-best"
-                />
-                <UBadge
-                  v-else-if="option.id === poll.confirmedOptionId"
-                  color="success"
-                  icon="i-lucide-check"
-                  :label="t('polls.status.confirmed')"
-                />
+              <div class="flex items-start gap-3">
+                <div
+                  class="flex w-14 shrink-0 flex-col items-center rounded-lg border border-default bg-muted py-1.5 text-center"
+                  aria-hidden="true"
+                >
+                  <span class="text-[11px] font-semibold tracking-wide text-muted uppercase">{{
+                    datePart(option, { weekday: 'short' })
+                  }}</span>
+                  <span
+                    class="font-heading text-2xl leading-none font-bold text-highlighted tabular-nums"
+                    >{{ datePart(option, { day: 'numeric' }) }}</span
+                  >
+                  <span class="text-[11px] font-medium text-muted uppercase">{{
+                    datePart(option, { month: 'short' })
+                  }}</span>
+                </div>
+                <div class="flex min-w-0 flex-1 flex-col items-start gap-1.5">
+                  <span class="text-sm font-semibold break-words text-highlighted tabular-nums">{{
+                    rangeLabel(option)
+                  }}</span>
+                  <UBadge
+                    v-if="option.id === poll.bestOptionId && isOpen"
+                    color="primary"
+                    icon="i-lucide-star"
+                    class="rounded-full"
+                    :label="t('polls.detail.best')"
+                    data-testid="poll-best"
+                  />
+                  <UBadge
+                    v-else-if="option.id === poll.confirmedOptionId"
+                    color="success"
+                    icon="i-lucide-check"
+                    class="rounded-full"
+                    :label="t('polls.status.confirmed')"
+                  />
+                </div>
               </div>
-              <p class="text-xs text-muted" data-testid="poll-counts">
-                {{ t('polls.detail.yesCount', { count: option.counts.yes }) }} ·
-                {{ t('polls.detail.maybeCount', { count: option.counts.maybe }) }} ·
-                {{ t('polls.detail.noCount', { count: option.counts.no }) }}
-              </p>
+
+              <div class="flex flex-col gap-1.5">
+                <div class="flex h-2 overflow-hidden rounded-full bg-elevated" aria-hidden="true">
+                  <span
+                    v-for="value in POLL_VOTES"
+                    :key="value"
+                    :class="VOTE_BAR[value]"
+                    :style="{ width: share(option, value) }"
+                  />
+                </div>
+                <p
+                  class="flex flex-wrap gap-x-3 text-xs font-medium text-muted tabular-nums"
+                  data-testid="poll-counts"
+                >
+                  <span class="inline-flex items-center gap-1">
+                    <span class="size-2 rounded-full bg-success" aria-hidden="true" />{{
+                      t('polls.detail.yesCount', { count: option.counts.yes })
+                    }}
+                  </span>
+                  <span class="inline-flex items-center gap-1">
+                    <span class="size-2 rounded-full bg-warning" aria-hidden="true" />{{
+                      t('polls.detail.maybeCount', { count: option.counts.maybe })
+                    }}
+                  </span>
+                  <span class="inline-flex items-center gap-1">
+                    <span class="size-2 rounded-full bg-error" aria-hidden="true" />{{
+                      t('polls.detail.noCount', { count: option.counts.no })
+                    }}
+                  </span>
+                </p>
+              </div>
+
               <div
                 v-if="isOpen"
                 role="group"
                 :aria-label="t('polls.vote.group', { date: startLabel(option) })"
-                class="grid grid-cols-3 gap-2"
+                class="grid grid-cols-3 gap-1 rounded-lg bg-elevated p-1"
               >
-                <UButton
+                <button
                   v-for="value in POLL_VOTES"
                   :key="value"
-                  size="lg"
-                  block
-                  :color="poll.myVotes[option.id] === value ? VOTE_COLORS[value] : 'neutral'"
-                  :variant="poll.myVotes[option.id] === value ? 'solid' : 'outline'"
-                  :icon="VOTE_ICONS[value]"
-                  :label="t(`polls.vote.${value}`)"
+                  type="button"
+                  class="flex min-h-11 items-center justify-center gap-1.5 rounded-md text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-60 lg:min-h-9"
+                  :class="
+                    poll.myVotes[option.id] === value
+                      ? 'bg-default text-highlighted shadow-xs'
+                      : 'text-muted hover:text-highlighted'
+                  "
                   :aria-pressed="poll.myVotes[option.id] === value"
                   :disabled="voting"
                   :data-testid="`vote-${value}`"
                   @click="vote(option, value)"
-                />
+                >
+                  <UIcon
+                    :name="VOTE_ICONS[value]"
+                    class="size-4"
+                    :class="poll.myVotes[option.id] === value ? VOTE_TEXT[value] : ''"
+                    aria-hidden="true"
+                  />
+                  {{ t(`polls.vote.${value}`) }}
+                </button>
               </div>
               <ul
                 v-if="option.votes.length"
@@ -345,9 +435,11 @@ const closesLabel = computed(() =>
               </ul>
               <UButton
                 v-if="isOpen && canManage"
-                size="lg"
+                :color="option.id === poll.bestOptionId ? 'primary' : 'neutral'"
+                :variant="option.id === poll.bestOptionId ? 'solid' : 'outline'"
                 block
                 icon="i-lucide-calendar-check"
+                class="mt-auto"
                 :label="t('polls.confirm.action')"
                 data-testid="poll-confirm"
                 @click="pending = { action: 'confirm', option }"
@@ -356,20 +448,27 @@ const closesLabel = computed(() =>
           </ul>
         </section>
 
-        <section class="hidden md:block" :aria-labelledby="'poll-matrix-title'">
-          <h2 id="poll-matrix-title" class="mb-2 text-sm font-semibold text-muted">
+        <section class="hidden md:block" aria-labelledby="poll-matrix-title">
+          <h2
+            id="poll-matrix-title"
+            class="mb-3 font-heading text-lg font-semibold text-highlighted"
+          >
             {{ t('polls.detail.matrix') }}
           </h2>
-          <div class="overflow-x-auto rounded-lg border border-default">
+          <div class="surface-card overflow-x-auto">
             <table class="w-full text-left text-sm" data-testid="poll-matrix">
-              <thead class="bg-elevated/50 text-muted">
+              <thead
+                class="border-b border-default bg-muted text-xs tracking-wide text-muted uppercase"
+              >
                 <tr>
-                  <th scope="col" class="px-3 py-2 font-medium">{{ t('polls.detail.member') }}</th>
+                  <th scope="col" class="px-4 py-2.5 font-semibold">
+                    {{ t('polls.detail.member') }}
+                  </th>
                   <th
                     v-for="option in poll.options"
                     :key="option.id"
                     scope="col"
-                    class="px-3 py-2 font-medium"
+                    class="px-4 py-2.5 font-semibold"
                   >
                     {{ startLabel(option) }}
                   </th>
@@ -377,21 +476,22 @@ const closesLabel = computed(() =>
               </thead>
               <tbody class="divide-y divide-default">
                 <tr v-for="row in memberRows" :key="row.userId" data-testid="poll-matrix-row">
-                  <th scope="row" class="px-3 py-2 font-medium text-highlighted">
+                  <th scope="row" class="px-4 py-3 font-medium text-highlighted">
                     {{ row.name
-                    }}<span v-if="row.userId === user?.id" class="text-muted">
+                    }}<span v-if="row.userId === user?.id" class="font-normal text-muted">
                       ({{ t('common.you') }})</span
                     >
                   </th>
-                  <td v-for="option in poll.options" :key="option.id" class="px-3 py-2">
+                  <td v-for="option in poll.options" :key="option.id" class="px-4 py-3">
                     <UBadge
                       v-if="voteOf(option, row.userId)"
                       :color="VOTE_COLORS[voteOf(option, row.userId)!]"
                       variant="subtle"
+                      class="rounded-full"
                       :icon="VOTE_ICONS[voteOf(option, row.userId)!]"
                       :label="t(`polls.vote.${voteOf(option, row.userId)}`)"
                     />
-                    <span v-else class="text-dimmed">{{ t('polls.detail.noVote') }}</span>
+                    <span v-else class="text-muted">{{ t('polls.detail.noVote') }}</span>
                   </td>
                 </tr>
               </tbody>

@@ -11,7 +11,9 @@
     "login": "Iniciar sesión",
     "register": "Crear cuenta",
     "logout": "Cerrar sesión",
-    "language": "Idioma"
+    "language": "Idioma",
+    "userMenu": "Menú de usuario de {name}",
+    "home": "Ir a mis calendarios"
   },
   "common": {
     "save": "Guardar",
@@ -91,7 +93,23 @@
   },
   "home": {
     "title": "Tu calendario, compartido",
-    "subtitle": "Turnos, planes y eventos de todos en un solo sitio. Pensado para parejas, familias y amigos."
+    "subtitle": "Turnos, planes y eventos de todos en un solo sitio. Pensado para parejas, familias y amigos.",
+    "eyebrow": "Calendario compartido · PWA",
+    "preview": "Ejemplo de calendario compartido: diciembre con los eventos de Ana y los turnos de Luis",
+    "features": {
+      "shifts": {
+        "title": "Turnos con patrones",
+        "description": "Pinta los turnos o aplica ciclos como 2M-2T-2N-2L."
+      },
+      "overlap": {
+        "title": "¿Cuándo coincidimos?",
+        "description": "Encuentra los huecos en los que todos estáis libres."
+      },
+      "polls": {
+        "title": "Planes con votación",
+        "description": "Propón varias fechas y que cada uno vote."
+      }
+    }
   },
   "auth": {
     "name": "Nombre",
@@ -113,7 +131,14 @@
     "demo": {
       "title": "Demo pública",
       "description": "Entra como Ana (ana{'@'}demo.dev) o Luis (luis{'@'}demo.dev), contraseña demo-calendar. Los datos se reinician periódicamente.",
-      "fill": "Usar cuenta de Ana"
+      "fill": "Rellenar",
+      "credentials": "ana{'@'}demo.dev / demo-calendar"
+    },
+    "panel": {
+      "tagline": "Sabed de un vistazo cuándo coincidís libres.",
+      "footer": "Turnos, planes y eventos de todos en un solo sitio.",
+      "week": "Semana de ejemplo con los turnos de Luis, los planes de Ana y los días en que coinciden libres",
+      "free": "Libres"
     }
   },
   "calendars": {
@@ -130,7 +155,9 @@
       "namePlaceholder": "Pareja, Familia, Amigos…",
       "description": "Descripción (opcional)"
     },
-    "created": "Calendario creado"
+    "created": "Calendario creado",
+    "greeting": "Hola, {name}",
+    "newHint": "Para tu pareja, tu familia o tus amigos"
   },
   "calendar": {
     "back": "Volver a calendarios",
@@ -163,7 +190,18 @@
     "availability": "Disponibilidad",
     "overlap": "¿Cuándo coincidimos?",
     "polls": "Planes",
-    "more": "Más secciones"
+    "more": "Más secciones",
+    "tabs": {
+      "label": "Secciones del calendario",
+      "view": "Calendario",
+      "overlap": "Coincidir"
+    },
+    "membersLabel": "Miembros: {names}",
+    "details": "Datos del calendario",
+    "danger": {
+      "title": "Zona de peligro",
+      "description": "Se eliminarán el calendario y todos sus eventos, turnos y planes. No se puede deshacer."
+    }
   },
   "activity": {
     "title": "Actividad",
@@ -227,7 +265,8 @@
         "cancelled": "{actor} canceló el plan «{title}»",
         "deleted": "{actor} eliminó el plan «{title}»"
       }
-    }
+    },
+    "yesterday": "Ayer"
   },
   "availability": {
     "title": "Disponibilidad",
@@ -322,7 +361,8 @@
       "apply": "Aplicar",
       "applied": "Patrón aplicado"
     },
-    "fullDayFree": "Todo el día (libre)"
+    "fullDayFree": "Todo el día (libre)",
+    "description": "Quién trabaja y cuándo, mes a mes."
   },
   "views": {
     "label": "Vista",
@@ -339,7 +379,10 @@
     "more": "+{count} más",
     "emptyAgenda": "No hay eventos en los próximos 30 días.",
     "emptyDay": "Sin eventos este día.",
-    "loadError": "No se pudieron cargar los eventos."
+    "loadError": "No se pudieron cargar los eventos.",
+    "shiftsShort": "Turnos",
+    "upcoming": "Próximos eventos",
+    "emptyMonth": "No hay eventos este mes."
   },
   "events": {
     "new": "Nuevo evento",
@@ -412,13 +455,30 @@
       "health": "Salud",
       "travel": "Viaje",
       "other": "Otro"
+    },
+    "sections": {
+      "what": "Qué",
+      "when": "Cuándo",
+      "where": "Dónde y más",
+      "look": "Aspecto",
+      "privacy": "Privacidad"
     }
   },
   "join": {
     "title": "Invitación a un calendario",
     "description": "Te han invitado a unirte a «{name}» como {role}.",
     "accept": "Unirme al calendario",
-    "invalid": "Esta invitación no es válida o ha caducado."
+    "invalid": "Esta invitación no es válida o ha caducado.",
+    "eyebrow": "Invitación",
+    "heading": "Te han invitado a {name}",
+    "invalidHint": "Pide a quien te invitó un enlace nuevo.",
+    "later": "Ahora no",
+    "perms": {
+      "edit": "Crear y editar eventos, turnos y planes",
+      "see": "Ver los eventos, turnos y planes del calendario",
+      "vote": "Decir si vas a los eventos y votar las fechas de los planes",
+      "availability": "Marcar tu disponibilidad"
+    }
   },
   "overlap": {
     "title": "¿Cuándo coincidimos?",
@@ -526,6 +586,8 @@
       "description": "Se eliminarán el plan y todos sus votos. Si ya estaba confirmado, el evento se mantiene.",
       "done": "Plan eliminado"
     },
-    "back": "Volver a planes"
+    "back": "Volver a planes",
+    "participation": "{voted} de {total} han votado",
+    "participationLabel": "Participación"
   }
 }
