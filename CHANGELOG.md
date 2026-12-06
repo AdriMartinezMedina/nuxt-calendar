@@ -4,6 +4,14 @@ Registro de cambios por hito. Formato basado en [Keep a Changelog](https://keepa
 
 ## [Sin publicar]
 
+## [0.12.3] – 2026-12-06
+
+#### Cambiado
+
+- Vercel solo despliega `master`: `develop` y las demás ramas ya no crean vistas previas (`git.deploymentEnabled` en `vercel.json`), porque el plan Hobby permite 100 despliegues al día para toda la cuenta y el 04/12 se agotaron.
+- Un workflow borra tras cada despliegue las imágenes antiguas del Vercel Container Registry, que llenaban los 10 GB del plan.
+- Prompt para el rediseño de la interfaz en `docs/`.
+
 ## [0.12.2] – 2026-12-04
 
 #### Corregido

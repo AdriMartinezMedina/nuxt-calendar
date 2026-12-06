@@ -134,4 +134,4 @@ de `master` a `develop`.
 | Rama | Resultado |
 |---|---|
 | `master` | **Producción** en Vercel: [nuxt-calendar-indol.vercel.app](https://nuxt-calendar-indol.vercel.app), con la base de datos de la demo (Neon) |
-| `develop`, `feature/*`, `release/*` | **Vista previa** en Vercel (URL propia en cada *pull request*). Sin las variables de la BD, que solo existen en producción: usa PGlite en memoria |
+| `develop`, `feature/*`, `release/*` | **Nada.** Solo despliega `master`: el resto de ramas está desactivado en `vercel.json` (`git.deploymentEnabled`), porque el plan Hobby permite 100 despliegues al día para toda la cuenta y el 04/12/2026 las vistas previas lo agotaron (24 h sin poder desplegar). La CI de GitHub ya construye cada rama; para una vista previa puntual, `vercel` desde la CLI. |

@@ -21,9 +21,15 @@ La demo usa el **Container runtime** de Vercel con [`Dockerfile.vercel`](../Dock
 - Variables del proyecto en Vercel: `PORT=3000`, `NUXT_APP_SECRET` (secreto aleatorio de 32+ caracteres, el mismo en
   todas las instancias porque sella la sesión) y las que crea la integración de Neon (`DATABASE_URL`,
   `DATABASE_URL_UNPOOLED`...).
-- Cada push a `master` (al publicar una versión) despliega en producción; `develop` y las ramas `feature/*`
-  generan despliegues de vista previa, sin las variables de producción (integración Git de Vercel). Ver
+- Cada push a `master` (al publicar una versión) despliega en producción. Las demás ramas no despliegan
+  (`git.deploymentEnabled` en `vercel.json`): el plan Hobby permite 100 despliegues al día para toda la cuenta y el
+  04/12/2026 las vistas previas lo agotaron. Para una vista previa puntual, `vercel` desde la CLI. Ver
   [CONTRIBUTING.md](../CONTRIBUTING.md).
+- **Limpieza de imágenes** (`.github/workflows/vercel-image-cleanup.yml`): cada despliegue deja una imagen en el
+  Vercel Container Registry y Vercel no borra las antiguas, que acaban llenando el espacio del plan. Tras cada push a
+  `master` espera a que ese commit esté en producción y borra las imágenes más antiguas que la de producción (las más
+  nuevas, de previews, se conservan). Corre también los lunes a las 05:00 UTC y a mano desde Actions. Necesita el
+  secreto `VERCEL_TOKEN` (token de Vercel con acceso al equipo); sin él no hace nada.
 
 ## Producción
 
