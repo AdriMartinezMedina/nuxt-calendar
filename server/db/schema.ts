@@ -26,6 +26,7 @@ import type {
   PollStatus,
   PollVote,
   RecurrenceRule,
+  UserPreferences,
 } from '../../shared/types/api'
 
 export const calendarRole = pgEnum('calendar_role', CALENDAR_ROLES)
@@ -39,7 +40,10 @@ export const users = pgTable('users', {
   name: text('name').notNull(),
   passwordHash: text('password_hash'),
   googleId: text('google_id').unique(),
+  appleId: text('apple_id').unique(),
   timezone: text('timezone').notNull().default('Europe/Madrid'),
+  /** Preferencias de interfaz (tema, colores, vista); se completan con los valores por defecto. */
+  preferences: jsonb('preferences').$type<Partial<UserPreferences>>().notNull().default({}),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 })
 

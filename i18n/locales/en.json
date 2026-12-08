@@ -13,7 +13,10 @@
     "logout": "Sign out",
     "language": "Language",
     "userMenu": "User menu for {name}",
-    "home": "Go to my calendars"
+    "home": "Go to my calendars",
+    "account": "My account",
+    "darkMode": "Dark mode",
+    "lightMode": "Light mode"
   },
   "common": {
     "save": "Save",
@@ -31,7 +34,8 @@
     "you": "you",
     "today": "Today",
     "edit": "Edit",
-    "close": "Close"
+    "close": "Close",
+    "customColor": "Custom color"
   },
   "validation": {
     "required": "This field is required",
@@ -62,7 +66,7 @@
     "rate_limited": "Too many attempts. Please wait a few minutes.",
     "invalid_credentials": "Wrong email or password.",
     "email_taken": "An account with that email already exists.",
-    "email_not_verified": "Your Google email is not verified.",
+    "email_not_verified": "The provider has not verified your email.",
     "calendar_not_found": "The calendar doesn't exist or you don't have access.",
     "member_not_found": "The member doesn't exist.",
     "invitation_not_found": "The invitation doesn't exist or has expired.",
@@ -77,14 +81,16 @@
     "shift_code_taken": "A template with that code already exists.",
     "shift_limit": "You have reached the maximum number of shift templates.",
     "invalid_cursor": "The list can't be continued. Reload the page.",
-    "oauth_failed": "Could not sign in with Google.",
+    "oauth_failed": "Could not sign in with that provider.",
     "poll_not_found": "The plan doesn't exist.",
     "poll_not_open": "This plan is no longer open.",
     "poll_closed": "Voting on this plan has ended.",
     "poll_invalid_option": "That date doesn't belong to the plan.",
     "availability_not_found": "The availability block doesn't exist.",
     "availability_limit": "You've reached the maximum of active blocks (200).",
-    "invalid_free_slots": "The search parameters are not valid (max 31 days, duration 30 min to 12 h)."
+    "invalid_free_slots": "The search parameters are not valid (max 31 days, duration 30 min to 12 h).",
+    "invalid_password": "Your current password is incorrect.",
+    "confirmation_mismatch": "The email does not match your account."
   },
   "roles": {
     "owner": "Owner",
@@ -139,7 +145,8 @@
       "footer": "Everyone's shifts, plans and events in one place.",
       "week": "Example week with Luis's shifts, Ana's plans and the days they are both free",
       "free": "Free"
-    }
+    },
+    "apple": "Continue with Apple"
   },
   "calendars": {
     "title": "My calendars",
@@ -589,5 +596,100 @@
     "back": "Back to plans",
     "participation": "{voted} of {total} have voted",
     "participationLabel": "Participation"
+  },
+  "colors": {
+    "colorBy": "Color events by",
+    "colorByLabel": "Color events by: {mode}",
+    "legend": "Color legend",
+    "modes": {
+      "event": "Event color",
+      "member": "Person",
+      "category": "Category"
+    },
+    "hints": {
+      "event": "The color chosen on each event or, if none, its creator's.",
+      "member": "Each person in their color: see whose plan is whose.",
+      "category": "Work, family, health... each type in its color."
+    }
+  },
+  "account": {
+    "title": "My account",
+    "description": "Your profile, how the app looks and your security.",
+    "appearance": {
+      "title": "Appearance",
+      "description": "Changes apply instantly and are saved to your account.",
+      "mode": "Mode",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System",
+      "accent": "Accent color",
+      "surface": "Background tone",
+      "preview": "Preview"
+    },
+    "accents": {
+      "ink": "Ink",
+      "indigo": "Indigo",
+      "violet": "Violet",
+      "rose": "Rose",
+      "amber": "Amber",
+      "emerald": "Emerald",
+      "teal": "Teal",
+      "sky": "Sky"
+    },
+    "surfaces": {
+      "warm": "Warm",
+      "cool": "Cool",
+      "neutral": "Neutral"
+    },
+    "calendar": {
+      "title": "Calendar",
+      "description": "How your calendars are displayed.",
+      "weekStart": "Week starts on",
+      "defaultView": "View when opening a calendar",
+      "categoryColors": "Category colors",
+      "categoryColorsHint": "Used when coloring by category. Only you see them.",
+      "changeCategoryColor": "Change the color of {category}"
+    },
+    "weekStarts": {
+      "0": "Sunday",
+      "1": "Monday"
+    },
+    "profile": {
+      "title": "Profile",
+      "saved": "Profile saved",
+      "emailHelp": "Your email identifies your account and cannot be changed.",
+      "timezone": "Time zone"
+    },
+    "security": {
+      "title": "Sign-in and security",
+      "methods": "Sign-in methods",
+      "emailPassword": "Email and password",
+      "on": "Active",
+      "off": "No password",
+      "linked": "Linked",
+      "notLinked": "Not linked",
+      "change": "Change your password",
+      "create": "Create a password to also sign in with your email",
+      "current": "Current password",
+      "new": "New password",
+      "save": "Save password",
+      "passwordSaved": "Password saved"
+    },
+    "data": {
+      "title": "Your data",
+      "description": "Download a copy of your account, calendars and events as JSON.",
+      "export": "Download my data"
+    },
+    "danger": {
+      "title": "Danger zone",
+      "description": "Delete your account and data forever. Shared calendars pass to another member.",
+      "delete": "Delete my account",
+      "deleteForever": "Delete forever",
+      "consequences": "Your profile, events (also in shared calendars), shifts, votes and availability will be deleted. This cannot be undone.",
+      "calendarsDeleted": "Deleted (no other members):",
+      "calendarsTransferred": "New owner:",
+      "transferTo": "{calendar} → {name}",
+      "confirmLabel": "Type your email ({email}) to confirm"
+    }
   }
 }

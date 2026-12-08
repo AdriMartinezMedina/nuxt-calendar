@@ -7,7 +7,7 @@ const WINDOW_MS = 15 * 60 * 1000
 let limiter: RateLimiter | undefined
 
 /** Limita intentos de autenticación por IP y acción. */
-export function enforceAuthRateLimit(event: H3Event, action: 'login' | 'register') {
+export function enforceAuthRateLimit(event: H3Event, action: 'login' | 'register' | 'account') {
   limiter ??= createRateLimiter({
     limit: useRuntimeConfig().authRateLimit as number,
     windowMs: WINDOW_MS,

@@ -28,6 +28,8 @@ function makeEvent(overrides: Partial<EventDTO> & { start?: Date; end?: Date }):
     timezone: 'Europe/Madrid',
     category: 'other',
     color: '#000000',
+    customColor: null,
+    memberColor: '#000000',
     createdBy: { id: 'u', name: 'U' },
     attendees: [],
     myStatus: null,
@@ -48,6 +50,16 @@ describe('visibleRange', () => {
     const { from, to } = visibleRange('week', local(2026, 3, 11))
     expect(toDateParam(from)).toBe('2026-03-09')
     expect(toDateParam(to)).toBe('2026-03-16')
+  })
+
+  it('la semana y el mes pueden empezar en domingo', () => {
+    const week = visibleRange('week', local(2026, 3, 11), 0)
+    expect(toDateParam(week.from)).toBe('2026-03-08')
+    expect(toDateParam(week.to)).toBe('2026-03-15')
+    // Marzo 2026 empieza en domingo: con semanas de domingo no hay días de febrero.
+    const month = visibleRange('month', local(2026, 3, 15), 0)
+    expect(toDateParam(month.from)).toBe('2026-03-01')
+    expect(toDateParam(month.to)).toBe('2026-04-05')
   })
 
   it('día y agenda parten del día ancla', () => {

@@ -107,6 +107,9 @@ describe('redactEvent', () => {
           location: null,
           category: 'other',
           color: DEFAULT_EVENT_COLOR,
+          // Ni el color propio ni el del creador: delatarían quién es.
+          customColor: null,
+          memberColor: DEFAULT_EVENT_COLOR,
           createdBy: { id: '', name: '' },
           attendees: [],
           myStatus: null,

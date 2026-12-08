@@ -46,7 +46,8 @@ const templates = computed(() => templatesData.value?.data ?? [])
 const canEdit = computed(() => calendar.value?.role !== 'viewer')
 
 const anchor = computed(() => parseDateParam(route.query.date))
-const range = computed(() => visibleRange('month', anchor.value))
+const { preferences } = usePreferences()
+const range = computed(() => visibleRange('month', anchor.value, preferences.value.weekStart))
 const days = computed(() => daysOf(range.value))
 const title = computed(() => formatPeriodTitle('month', anchor.value, locale.value))
 // Un día antes, para poder pintar la continuación de un turno nocturno del día previo.
