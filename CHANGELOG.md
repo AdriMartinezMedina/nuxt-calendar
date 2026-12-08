@@ -4,6 +4,12 @@ Registro de cambios por hito. Formato basado en [Keep a Changelog](https://keepa
 
 ## [Sin publicar]
 
+## [1.0.2] – 2026-12-08
+
+#### Documentación
+
+- Inicio de sesión con Apple: `NUXT_OAUTH_APPLE_REDIRECT_URL` es obligatoria (nuxt-auth-utils la envía como `redirect_uri` al pedir el token) y se añade a `DESPLIEGUE.md` y `.env.example`. Corregido el paso de la clave `.p8`, que se leía partido.
+
 ## [1.0.1] – 2026-12-08
 
 #### Corregido
