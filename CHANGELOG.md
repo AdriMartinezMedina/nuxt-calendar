@@ -4,6 +4,10 @@ Registro de cambios por hito. Formato basado en [Keep a Changelog](https://keepa
 
 ## [Sin publicar]
 
+#### Documentación
+
+- `docs/ROADMAP.md` revisado tras la 1.0.2: estado de cada tarea (hecho, parcial con lo que falta, pendiente), resumen priorizado de lo pendiente, nueva tarea C8 (activar Apple en producción) y lo que falta para el hito «beta pública». Cifras de tests del README actualizadas.
+
 ## [1.0.2] – 2026-12-08
 
 #### Documentación
