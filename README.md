@@ -24,6 +24,8 @@ contraseña `demo-calendar` (los datos se reinician periódicamente).
 | ![Opciones de fecha de un plan con votos](docs/screenshots/poll-detail-desktop.webp) | ![Vista mes en modo oscuro](docs/screenshots/calendar-month-desktop-dark.webp) |
 | **Semana** | **Acceso** |
 | ![Vista semana con carriles de turno](docs/screenshots/calendar-week-desktop.webp) | ![Inicio de sesión a dos paneles](docs/screenshots/login-desktop.webp) |
+| **Temas y colores** | **Mi cuenta** |
+| ![Vista mes con acento turquesa, fondo frío y eventos coloreados por categoría](docs/screenshots/calendar-month-themed-desktop.webp) | ![Página Mi cuenta con apariencia, preferencias de calendario, perfil y seguridad](docs/screenshots/account-desktop.webp) |
 
 En el móvil:
 

@@ -3,6 +3,10 @@ import { ACCENT_SWATCHES } from '~~/shared/constants'
 
 const { t, locale, locales, setLocale } = useI18n()
 const { preferences } = usePreferences()
+// Con «Tinta», el negro no se vería en modo oscuro: el avatar usa un gris medio.
+const avatarColor = computed(() =>
+  preferences.value.accent === 'ink' ? '#78716c' : ACCENT_SWATCHES[preferences.value.accent],
+)
 const { user, fetch: refreshSession } = useUserSession()
 
 const { $pwa } = useNuxtApp()
@@ -70,7 +74,7 @@ const menu = computed(() => [
             :aria-label="t('nav.userMenu', { name: user?.name ?? '' })"
             data-testid="user-menu"
           >
-            <MemberAvatar :name="user?.name ?? '?'" :color="ACCENT_SWATCHES[preferences.accent]" />
+            <MemberAvatar :name="user?.name ?? '?'" :color="avatarColor" />
             <UIcon name="i-lucide-chevron-down" class="hidden size-4 text-muted sm:block" />
           </UButton>
         </UDropdownMenu>
