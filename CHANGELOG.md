@@ -4,6 +4,8 @@ Registro de cambios por hito. Formato basado en [Keep a Changelog](https://keepa
 
 ## [Sin publicar]
 
+## [1.0.4] – 2026-12-08
+
 #### Añadido
 
 - Fondos tintados (Rosa, Lavanda, Menta, Cielo, Melocotón) y **fondo personalizado**: un selector de color tiñe el fondo, las tarjetas y los grises de la interfaz, en claro y en oscuro. Nuevo acento Fucsia. Contraste auditado con axe.
