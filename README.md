@@ -46,7 +46,7 @@ Capturas de la demo con los datos de ejemplo. El diseño y el antes/después de 
 | [docs/DESPLIEGUE.md](./docs/DESPLIEGUE.md)           | Vercel, Docker y variables de entorno         |
 | [docs/ESPECIFICACION.md](./docs/ESPECIFICACION.md)   | Requisitos de producto de partida             |
 | [docs/ESTANDARES.md](./docs/ESTANDARES.md)           | Reglas de calidad del proyecto                |
-| [docs/ROADMAP.md](./docs/ROADMAP.md)                 | Plan de evolución a producto                  |
+| [docs/ROADMAP.md](./docs/ROADMAP.md)                 | Estado y pendiente tras la 1.0                |
 | [CHANGELOG.md](./CHANGELOG.md)                       | Cambios por hito (H0–H11)                     |
 | [CONTRIBUTING.md](./CONTRIBUTING.md) | Ramas (`master`, `develop`, `feature/*`) y cómo publicar |
 
@@ -70,8 +70,8 @@ real con el mismo esquema. Tras cambiar `server/db/schema.ts`: `npm run db:gener
 | ------------------------------- | ---------------------------------------------------------------------------------------- |
 | `dev` / `build` / `preview`     | Nuxt                                                                                     |
 | `lint` / `format` / `typecheck` | Calidad                                                                                  |
-| `test`                          | Vitest (278 tests unitarios y de servicios)                                              |
-| `test:e2e`                      | Playwright, 128 tests en escritorio y móvil (requiere `npx playwright install chromium`) |
+| `test`                          | Vitest (299 tests unitarios y de servicios)                                              |
+| `test:e2e`                      | Playwright, 146 tests en escritorio y móvil (requiere `npx playwright install chromium`) |
 | `db:generate` / `db:migrate`    | Migraciones Drizzle                                                                      |
 | `seed:demo`                     | Datos de demostración vía API                                                            |
 
