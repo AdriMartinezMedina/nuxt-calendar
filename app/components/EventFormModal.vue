@@ -2,7 +2,6 @@
 import { addHours, addMinutes, format } from 'date-fns'
 import {
   EVENT_CATEGORIES,
-  MEMBER_COLORS,
   RECURRENCE_FREQUENCIES,
   RECURRENCE_SCOPES,
 } from '~~/shared/constants'
@@ -142,7 +141,8 @@ function fill() {
         : format(new Date(event.startsAt), DATETIME_FMT),
       end: event.allDay ? utcDate(event.endsAt, -1) : format(new Date(event.endsAt), DATETIME_FMT),
       timezone,
-      color: event.color,
+      // `color` puede venir ya resuelto por el modo de color de la vista: se edita el propio.
+      color: event.customColor,
       category: event.category,
       private: event.private,
     })
@@ -362,32 +362,12 @@ async function submit() {
             <legend class="mb-2 text-sm font-medium text-highlighted">
               {{ t('events.color') }}
             </legend>
-            <div class="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                class="h-8 rounded-full border border-accented px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                :class="
-                  state.color === null
-                    ? 'border-inverted bg-inverted text-inverted'
-                    : 'text-highlighted'
-                "
-                :aria-pressed="state.color === null"
-                @click="state.color = null"
-              >
-                {{ t('events.colorDefault') }}
-              </button>
-              <button
-                v-for="color in MEMBER_COLORS"
-                :key="color"
-                type="button"
-                class="size-8 rounded-full ring-offset-2 ring-offset-(--ui-bg) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-                :class="state.color === color ? 'ring-2 ring-inverted' : ''"
-                :style="{ backgroundColor: color }"
-                :aria-label="color"
-                :aria-pressed="state.color === color"
-                @click="state.color = color"
-              />
-            </div>
+            <ColorSwatchPicker
+              :model-value="state.color ?? null"
+              name="event-color"
+              :default-label="t('events.colorDefault')"
+              @update:model-value="state.color = $event"
+            />
           </fieldset>
         </section>
         <section

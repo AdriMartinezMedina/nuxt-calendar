@@ -14,6 +14,15 @@ export const MEMBER_COLORS = [
   '#f97316',
 ] as const
 
+/** Paleta para eventos y categorías: la de miembros más tonos intermedios. */
+export const EVENT_PALETTE = [
+  ...MEMBER_COLORS,
+  '#6366f1',
+  '#0ea5e9',
+  '#84cc16',
+  '#64748b',
+] as const
+
 export const INVITATION_DEFAULT_DAYS = 7
 export const PASSWORD_MIN_LENGTH = 8
 
@@ -108,3 +117,49 @@ export const POLL_VOTES = ['yes', 'maybe', 'no'] as const
 export const POLL_MIN_OPTIONS = 2
 export const POLL_MAX_OPTIONS = 10
 export const DEFAULT_EVENT_COLOR = '#64748b'
+
+/** Color de acento de la interfaz. `ink` es el negro tinta original del design system. */
+export const ACCENT_COLORS = [
+  'ink',
+  'indigo',
+  'violet',
+  'rose',
+  'amber',
+  'emerald',
+  'teal',
+  'sky',
+] as const
+/** Muestra de cada acento para los selectores (el tono que usa la interfaz en modo claro). */
+export const ACCENT_SWATCHES = {
+  ink: '#1c1917',
+  indigo: '#4f46e5',
+  violet: '#7c3aed',
+  rose: '#be123c',
+  amber: '#b45309',
+  emerald: '#047857',
+  teal: '#0f766e',
+  sky: '#0369a1',
+} as const
+/** Familia de grises de fondos y textos: cálida (stone), fría (slate) o neutra (zinc). */
+export const SURFACE_TONES = ['warm', 'cool', 'neutral'] as const
+/** De dónde sale el color de un evento en las vistas. */
+export const EVENT_COLOR_MODES = ['event', 'member', 'category'] as const
+export const WEEK_STARTS = [1, 0] as const
+export const CATEGORY_COLORS = {
+  personal: '#8b5cf6',
+  work: '#3b82f6',
+  family: '#f59e0b',
+  social: '#ec4899',
+  health: '#10b981',
+  travel: '#14b8a6',
+  other: '#64748b',
+} as const
+export const DEFAULT_PREFERENCES = {
+  accent: 'ink',
+  surface: 'warm',
+  weekStart: 1,
+  defaultView: 'month',
+  eventColorMode: 'event',
+  categoryColors: {},
+} as const
+export const DELETE_ACCOUNT_CONFIRM_MAX = 254

@@ -13,7 +13,10 @@
     "logout": "Cerrar sesión",
     "language": "Idioma",
     "userMenu": "Menú de usuario de {name}",
-    "home": "Ir a mis calendarios"
+    "home": "Ir a mis calendarios",
+    "account": "Mi cuenta",
+    "darkMode": "Modo oscuro",
+    "lightMode": "Modo claro"
   },
   "common": {
     "save": "Guardar",
@@ -31,7 +34,8 @@
     "you": "tú",
     "today": "Hoy",
     "edit": "Editar",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "customColor": "Color personalizado"
   },
   "validation": {
     "required": "Este campo es obligatorio",
@@ -62,7 +66,7 @@
     "rate_limited": "Demasiados intentos. Espera unos minutos.",
     "invalid_credentials": "Email o contraseña incorrectos.",
     "email_taken": "Ya existe una cuenta con ese email.",
-    "email_not_verified": "Tu email de Google no está verificado.",
+    "email_not_verified": "El proveedor no ha verificado tu email.",
     "calendar_not_found": "El calendario no existe o no tienes acceso.",
     "member_not_found": "El miembro no existe.",
     "invitation_not_found": "La invitación no existe o ha caducado.",
@@ -77,14 +81,16 @@
     "shift_code_taken": "Ya hay una plantilla con ese código.",
     "shift_limit": "Has alcanzado el máximo de plantillas de turno.",
     "invalid_cursor": "No se puede continuar la lista. Recarga la página.",
-    "oauth_failed": "No se pudo iniciar sesión con Google.",
+    "oauth_failed": "No se pudo iniciar sesión con ese proveedor.",
     "poll_not_found": "El plan no existe.",
     "poll_not_open": "Este plan ya no está abierto.",
     "poll_closed": "La votación de este plan ha terminado.",
     "poll_invalid_option": "Esa fecha no pertenece al plan.",
     "availability_not_found": "La franja de disponibilidad no existe.",
     "availability_limit": "Has alcanzado el máximo de franjas activas (200).",
-    "invalid_free_slots": "Los parámetros de búsqueda no son válidos (máx. 31 días, duración de 30 min a 12 h)."
+    "invalid_free_slots": "Los parámetros de búsqueda no son válidos (máx. 31 días, duración de 30 min a 12 h).",
+    "invalid_password": "La contraseña actual no es correcta.",
+    "confirmation_mismatch": "El email no coincide con el de tu cuenta."
   },
   "roles": {
     "owner": "Propietario",
@@ -139,7 +145,8 @@
       "footer": "Turnos, planes y eventos de todos en un solo sitio.",
       "week": "Semana de ejemplo con los turnos de Luis, los planes de Ana y los días en que coinciden libres",
       "free": "Libres"
-    }
+    },
+    "apple": "Continuar con Apple"
   },
   "calendars": {
     "title": "Mis calendarios",
@@ -589,5 +596,100 @@
     "back": "Volver a planes",
     "participation": "{voted} de {total} han votado",
     "participationLabel": "Participación"
+  },
+  "colors": {
+    "colorBy": "Colorear eventos por",
+    "colorByLabel": "Colorear eventos por: {mode}",
+    "legend": "Leyenda de colores",
+    "modes": {
+      "event": "Color del evento",
+      "member": "Persona",
+      "category": "Categoría"
+    },
+    "hints": {
+      "event": "El color elegido en cada evento o, si no tiene, el de quien lo creó.",
+      "member": "Cada persona con su color: ves de quién es cada cosa.",
+      "category": "Trabajo, familia, salud... cada tipo con su color."
+    }
+  },
+  "account": {
+    "title": "Mi cuenta",
+    "description": "Tu perfil, el aspecto de la aplicación y tu seguridad.",
+    "appearance": {
+      "title": "Apariencia",
+      "description": "Los cambios se aplican al momento y se guardan en tu cuenta.",
+      "mode": "Modo",
+      "light": "Claro",
+      "dark": "Oscuro",
+      "system": "Sistema",
+      "accent": "Color de acento",
+      "surface": "Tono de fondo",
+      "preview": "Vista previa"
+    },
+    "accents": {
+      "ink": "Tinta",
+      "indigo": "Índigo",
+      "violet": "Violeta",
+      "rose": "Rosa",
+      "amber": "Ámbar",
+      "emerald": "Esmeralda",
+      "teal": "Turquesa",
+      "sky": "Cielo"
+    },
+    "surfaces": {
+      "warm": "Cálido",
+      "cool": "Frío",
+      "neutral": "Neutro"
+    },
+    "calendar": {
+      "title": "Calendario",
+      "description": "Cómo se muestran tus calendarios.",
+      "weekStart": "La semana empieza en",
+      "defaultView": "Vista al abrir un calendario",
+      "categoryColors": "Colores de categoría",
+      "categoryColorsHint": "Se usan al colorear por categoría. Solo los ves tú.",
+      "changeCategoryColor": "Cambiar el color de {category}"
+    },
+    "weekStarts": {
+      "0": "Domingo",
+      "1": "Lunes"
+    },
+    "profile": {
+      "title": "Perfil",
+      "saved": "Perfil guardado",
+      "emailHelp": "El email identifica tu cuenta y no se puede cambiar.",
+      "timezone": "Zona horaria"
+    },
+    "security": {
+      "title": "Acceso y seguridad",
+      "methods": "Formas de entrar",
+      "emailPassword": "Email y contraseña",
+      "on": "Activo",
+      "off": "Sin contraseña",
+      "linked": "Vinculada",
+      "notLinked": "No vinculada",
+      "change": "Cambiar la contraseña",
+      "create": "Crea una contraseña para entrar también con tu email",
+      "current": "Contraseña actual",
+      "new": "Contraseña nueva",
+      "save": "Guardar contraseña",
+      "passwordSaved": "Contraseña guardada"
+    },
+    "data": {
+      "title": "Tus datos",
+      "description": "Descarga una copia de tu cuenta, tus calendarios y tus eventos en formato JSON.",
+      "export": "Descargar mis datos"
+    },
+    "danger": {
+      "title": "Zona de peligro",
+      "description": "Borra tu cuenta y tus datos para siempre. Los calendarios compartidos pasan a otro miembro.",
+      "delete": "Borrar mi cuenta",
+      "deleteForever": "Borrar para siempre",
+      "consequences": "Se borrarán tu perfil, tus eventos (también en calendarios compartidos), tus turnos, votos y disponibilidad. No se puede deshacer.",
+      "calendarsDeleted": "Se borran (no tienen más miembros):",
+      "calendarsTransferred": "Cambian de propietario:",
+      "transferTo": "{calendar} → {name}",
+      "confirmLabel": "Escribe tu email ({email}) para confirmar"
+    }
   }
 }

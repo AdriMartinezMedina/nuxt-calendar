@@ -109,6 +109,21 @@ for (const scheme of ['light', 'dark'] as const) {
         await expect(page.getByTestId(testid).first()).toBeVisible()
         await expectNoSeriousViolations(page, path)
       }
+
+      await open(page, '/account')
+      await expect(page.getByTestId('appearance-card')).toBeVisible()
+      await expectNoSeriousViolations(page, '/account')
+
+      // Con un acento y un tono distintos, el contraste sigue siendo AA.
+      for (const accent of ['amber', 'rose']) {
+        const res = await page.request.patch('/api/me', {
+          data: { preferences: { accent, surface: 'cool', eventColorMode: 'category' } },
+        })
+        expect(res.status()).toBe(200)
+        await open(page, `/calendars/${id}?view=month&date=2030-06-15`)
+        await expect(page.locator('html')).toHaveAttribute('data-accent', accent)
+        await expectNoSeriousViolations(page, `calendar month (${accent})`)
+      }
     })
   })
 }

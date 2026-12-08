@@ -55,8 +55,21 @@ imagen) se aplican solas al arrancar; mientras tanto, la API retiene las peticio
 | `PGLITE_DIR`                              | Carpeta de PGlite (por defecto `.data/pglite`)          |
 | `NUXT_APP_SECRET`                         | Secreto de la sesión (obligatorio, 32+ caracteres)      |
 | `NUXT_OAUTH_GOOGLE_CLIENT_ID` / `_SECRET` | Activan el inicio de sesión con Google                  |
+| `NUXT_OAUTH_APPLE_CLIENT_ID` / `_TEAM_ID` / `_KEY_ID` / `_PRIVATE_KEY` | Activan el inicio de sesión con Apple (ver abajo) |
 | `NUXT_AUTH_RATE_LIMIT`                    | Intentos de login/registro por ventana (por defecto 10) |
 | `NUXT_PUBLIC_DEMO`                        | `1` muestra las credenciales de demo en `/login`        |
+
+### Iniciar sesión con Apple
+
+Requiere una cuenta de Apple Developer de pago:
+
+1. En *Certificates, Identifiers & Profiles* crea un **App ID** con *Sign in with Apple* y un **Services ID** (será `NUXT_OAUTH_APPLE_CLIENT_ID`).
+2. En el Services ID configura el dominio y la URL de retorno `https://<dominio>/api/auth/apple`.
+3. Crea una **Key** con *Sign in with Apple*, descarga el `.p8` y anota su Key ID (`NUXT_OAUTH_APPLE_KEY_ID`) y tu Team ID (`NUXT_OAUTH_APPLE_TEAM_ID`).
+4. Pega el contenido del `.p8` en `NUXT_OAUTH_APPLE_PRIVATE_KEY`, con los saltos de línea como `
+`.
+
+El botón «Continuar con Apple» solo aparece si `NUXT_OAUTH_APPLE_CLIENT_ID` está definida en el build. Apple no funciona en `localhost`: pruébalo en un dominio con HTTPS.
 
 ### Lista previa
 

@@ -71,6 +71,13 @@
       "when": 1795706180279,
       "tag": "0009_polls",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796691248049,
+      "tag": "0010_account",
+      "breakpoints": true
     }
   ]
 }

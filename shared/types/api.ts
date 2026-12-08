@@ -1,22 +1,55 @@
 import type {
+  ACCENT_COLORS,
   ACTIVITY_ACTIONS,
   ACTIVITY_ENTITY_TYPES,
   ATTENDANCE_STATUSES,
   AVAILABILITY_STATUSES,
   EVENT_CATEGORIES,
+  EVENT_COLOR_MODES,
   POLL_STATUSES,
   POLL_VOTES,
   RECURRENCE_FREQUENCIES,
   RECURRENCE_SCOPES,
+  SURFACE_TONES,
+  WEEK_STARTS,
 } from '../constants'
 
 export type CalendarRole = 'owner' | 'editor' | 'viewer'
 export type InviteRole = 'editor' | 'viewer'
 
+export type AccentColor = (typeof ACCENT_COLORS)[number]
+export type SurfaceTone = (typeof SURFACE_TONES)[number]
+export type EventColorMode = (typeof EVENT_COLOR_MODES)[number]
+export type WeekStart = (typeof WEEK_STARTS)[number]
+
+export interface UserPreferences {
+  accent: AccentColor
+  surface: SurfaceTone
+  /** 1 = lunes, 0 = domingo. */
+  weekStart: WeekStart
+  defaultView: 'month' | 'week' | 'day' | 'agenda'
+  eventColorMode: EventColorMode
+  /** Colores propios por categoría; las que faltan usan `CATEGORY_COLORS`. */
+  categoryColors: Partial<Record<EventCategory, string>>
+}
+
 export interface SessionUserDTO {
   id: string
   name: string
   email: string
+  /** Completas (con valores por defecto) para pintar el tema ya en el servidor. */
+  preferences?: UserPreferences
+}
+
+export interface AccountDTO {
+  id: string
+  name: string
+  email: string
+  timezone: string
+  preferences: UserPreferences
+  hasPassword: boolean
+  providers: { google: boolean; apple: boolean }
+  createdAt: string
 }
 
 export interface CalendarSummaryDTO {
@@ -97,6 +130,10 @@ export interface EventDTO {
   category: EventCategory
   /** Color explícito del evento o, si no tiene, el del miembro que lo creó. */
   color: string
+  /** Color elegido en el evento (nulo = sin color propio). */
+  customColor: string | null
+  /** Color del creador en este calendario. */
+  memberColor: string
   createdBy: { id: string; name: string }
   attendees: AttendeeDTO[]
   myStatus: AttendanceStatus | null

@@ -179,7 +179,7 @@ function createEvent(slot: FreeSlotDTO) {
                   :value="member.userId"
                   class="absolute inset-0 size-full cursor-pointer appearance-none rounded-full opacity-0"
                   data-testid="overlap-member"
-                />
+                >
                 <MemberAvatar :name="member.name" :color="member.color" size="sm" />
                 <span>
                   {{ member.name

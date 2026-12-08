@@ -8,8 +8,18 @@ quién trabaja cuándo y qué planes hay**. El detalle de cada hito (decisiones,
 
 - Registro e inicio de sesión con email y contraseña (scrypt, límite de intentos, tiempos igualados para no revelar
   qué emails existen).
-- Inicio de sesión con **Google** (opcional, solo si hay credenciales).
+- Inicio de sesión con **Google** y con **Apple** (opcionales, solo si hay credenciales).
 - Idioma español o inglés desde el menú de usuario.
+- **Mi cuenta**: nombre, zona horaria, idioma, cambiar o crear contraseña, ver las cuentas vinculadas, descargar mis
+  datos (JSON) y borrar la cuenta (los calendarios compartidos pasan a otro miembro).
+
+## Temas y colores
+
+- Modo claro, oscuro o del sistema; **8 colores de acento** y **3 tonos de fondo**, guardados en la cuenta y aplicados
+  desde el servidor (sin parpadeo).
+- **Colorear eventos por** color del evento, persona o categoría, con leyenda; colores propios por categoría y color
+  libre en eventos.
+- La semana empieza en lunes o domingo y cada usuario elige la vista con la que se abren sus calendarios.
 
 ## Calendarios compartidos (H1)
 

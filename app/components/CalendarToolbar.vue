@@ -1,24 +1,41 @@
 <script setup lang="ts">
 import { VIEW_MODES, type ViewMode } from '~~/shared/utils/calendar-view'
-import type { MemberDTO } from '~~/shared/types/api'
+import { EVENT_COLOR_MODES } from '~~/shared/constants'
+import type { EventColorMode, MemberDTO } from '~~/shared/types/api'
 
-defineProps<{
+const props = defineProps<{
   title: string
   view: ViewMode
   members: MemberDTO[]
   member: string
   showShifts: boolean
+  colorMode: EventColorMode
 }>()
-defineEmits<{
+const emit = defineEmits<{
   previous: []
   next: []
   today: []
   'update:view': [view: ViewMode]
   'update:member': [member: string]
   'update:showShifts': [value: boolean]
+  'update:colorMode': [mode: EventColorMode]
 }>()
 const { t } = useI18n()
 const { user } = useUserSession()
+
+const COLOR_MODE_ICONS = {
+  event: 'i-lucide-paintbrush',
+  member: 'i-lucide-users',
+  category: 'i-lucide-tag',
+} as const
+const colorItems = computed(() => [
+  [{ label: t('colors.colorBy'), type: 'label' as const }],
+  EVENT_COLOR_MODES.map((mode) => ({
+    label: t(`colors.modes.${mode}`),
+    icon: props.colorMode === mode ? 'i-lucide-check' : COLOR_MODE_ICONS[mode],
+    onSelect: () => emit('update:colorMode', mode),
+  })),
+])
 
 const ALL = 'all'
 const memberItems = (members: MemberDTO[]) => [
@@ -74,15 +91,26 @@ const memberItems = (members: MemberDTO[]) => [
         :aria-label="t('views.member')"
         class="w-40 max-sm:flex-1"
         data-testid="member-filter"
-        @update:model-value="$emit('update:member', $event as string)"
+        @update:model-value="emit('update:member', $event as string)"
       />
+      <UDropdownMenu :items="colorItems" :content="{ align: 'start' }">
+        <UButton
+          color="neutral"
+          variant="ghost"
+          :icon="COLOR_MODE_ICONS[colorMode]"
+          trailing-icon="i-lucide-chevron-down"
+          :label="t(`colors.modes.${colorMode}`)"
+          :aria-label="t('colors.colorByLabel', { mode: t(`colors.modes.${colorMode}`) })"
+          data-testid="color-mode"
+        />
+      </UDropdownMenu>
       <USwitch
         v-if="view !== 'agenda'"
         :model-value="showShifts"
         :label="t('views.shiftsShort')"
         :ui="{ root: 'items-center', label: 'cursor-pointer max-lg:py-3' }"
         data-testid="shifts-toggle"
-        @update:model-value="$emit('update:showShifts', $event)"
+        @update:model-value="emit('update:showShifts', $event)"
       />
     </div>
     <div

@@ -90,11 +90,18 @@ export default defineNuxtConfig({
         clientId: '',
         clientSecret: '',
       },
+      apple: {
+        clientId: '',
+        teamId: '',
+        keyId: '',
+        privateKey: '',
+      },
     },
     public: {
       // NUXT_PUBLIC_DEMO=1 muestra en /login las credenciales de la demo pública
       demo: false,
       googleEnabled: Boolean(process.env.NUXT_OAUTH_GOOGLE_CLIENT_ID),
+      appleEnabled: Boolean(process.env.NUXT_OAUTH_APPLE_CLIENT_ID),
     },
   },
 })
