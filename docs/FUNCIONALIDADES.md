@@ -15,8 +15,10 @@ quién trabaja cuándo y qué planes hay**. El detalle de cada hito (decisiones,
 
 ## Temas y colores
 
-- Modo claro, oscuro o del sistema; **8 colores de acento** y **3 tonos de fondo**, guardados en la cuenta y aplicados
-  desde el servidor (sin parpadeo).
+- Modo claro, oscuro o del sistema; **9 colores de acento** y **fondos** cálido, frío, neutro, tintados (rosa, lavanda,
+  menta, cielo, melocotón) o **personalizado** a partir de cualquier color. Se guardan en la cuenta y se aplican desde
+  el servidor (sin parpadeo). Los fondos tintados conservan la luminosidad de la paleta base, así que el contraste se
+  mantiene en claro y oscuro.
 - **Colorear eventos por** color del evento, persona o categoría, con leyenda; colores propios por categoría y color
   libre en eventos.
 - La semana empieza en lunes o domingo y cada usuario elige la vista con la que se abren sus calendarios.

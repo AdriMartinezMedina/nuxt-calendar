@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { CATEGORY_COLORS, DEFAULT_PREFERENCES } from '../../shared/constants'
-import { categoryColor, eventDisplayColor, resolvePreferences } from '../../shared/utils/preferences'
+import {
+  categoryColor,
+  eventDisplayColor,
+  resolvePreferences,
+  surfaceTint,
+} from '../../shared/utils/preferences'
 
 describe('resolvePreferences', () => {
   it('completa con los valores por defecto', () => {
@@ -53,5 +58,27 @@ describe('eventDisplayColor', () => {
     for (const mode of ['event', 'member', 'category'] as const) {
       expect(eventDisplayColor(masked, prefs(mode, { other: '#ff0000' }))).toBe('#64748b')
     }
+  })
+})
+
+describe('fondo personalizado', () => {
+  it('guarda el color en minúsculas y descarta valores inválidos', () => {
+    expect(resolvePreferences({ surface: 'custom', surfaceColor: '#F9A8D4' })).toMatchObject({
+      surface: 'custom',
+      surfaceColor: '#f9a8d4',
+    })
+    expect(resolvePreferences({ surface: 'custom', surfaceColor: 'pink' }).surfaceColor).toBeNull()
+    expect(resolvePreferences({ surface: 'rose' }).surface).toBe('rose')
+  })
+
+  it('saca matiz e intensidad del color: un gris no tiñe, un rosa vivo sí', () => {
+    expect(surfaceTint('#808080').strength).toBe(0)
+    const pink = surfaceTint('#f472b6')
+    expect(pink.hue).toBeGreaterThan(330)
+    expect(pink.hue).toBeLessThan(360)
+    expect(pink.strength).toBe(1)
+    // Un rosa pálido tiñe menos que uno vivo.
+    expect(surfaceTint('#fce7f3').strength).toBeLessThan(pink.strength)
+    expect(surfaceTint('#3b82f6').hue).toBeGreaterThan(250)
   })
 })

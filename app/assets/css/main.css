@@ -79,6 +79,13 @@ html[data-accent='rose'].dark {
   --ui-primary: var(--color-rose-400, oklch(71.2% 0.194 13.428));
 }
 
+html[data-accent='pink'] {
+  --ui-primary: var(--color-pink-700, oklch(52.5% 0.223 3.958));
+}
+html[data-accent='pink'].dark {
+  --ui-primary: var(--color-pink-400, oklch(71.8% 0.202 349.761));
+}
+
 html[data-accent='amber'] {
   --ui-primary: var(--color-amber-700, oklch(55.5% 0.163 48.998));
 }
@@ -133,6 +140,43 @@ html[data-surface='neutral'] {
   --ui-color-neutral-800: var(--color-zinc-800, oklch(27.4% 0.006 286.033));
   --ui-color-neutral-900: var(--color-zinc-900, oklch(21% 0.006 285.885));
   --ui-color-neutral-950: var(--color-zinc-950, oklch(14.1% 0.005 285.823));
+}
+
+/*
+ * Fondos tintados: grises con la luminosidad de stone (mismo contraste) y un poco del matiz
+ * elegido. Los predefinidos fijan el matiz; el personalizado lo recibe (y su intensidad, --tint-k)
+ * como estilo en <html>. En claro, las tarjetas también se tiñen para que todo el fondo lo lleve.
+ */
+html[data-surface='rose'] {
+  --tint-h: 350;
+}
+html[data-surface='lavender'] {
+  --tint-h: 300;
+}
+html[data-surface='mint'] {
+  --tint-h: 170;
+}
+html[data-surface='sky'] {
+  --tint-h: 235;
+}
+html[data-surface='peach'] {
+  --tint-h: 55;
+}
+html:is([data-surface='rose'], [data-surface='lavender'], [data-surface='mint'], [data-surface='sky'], [data-surface='peach'], [data-surface='custom']) {
+  --ui-color-neutral-50: oklch(98.5% calc(0.012 * var(--tint-k, 1)) var(--tint-h));
+  --ui-color-neutral-100: oklch(97% calc(0.022 * var(--tint-k, 1)) var(--tint-h));
+  --ui-color-neutral-200: oklch(92.3% calc(0.03 * var(--tint-k, 1)) var(--tint-h));
+  --ui-color-neutral-300: oklch(86.9% calc(0.035 * var(--tint-k, 1)) var(--tint-h));
+  --ui-color-neutral-400: oklch(70.9% calc(0.03 * var(--tint-k, 1)) var(--tint-h));
+  --ui-color-neutral-500: oklch(55.3% calc(0.03 * var(--tint-k, 1)) var(--tint-h));
+  --ui-color-neutral-600: oklch(44.4% calc(0.028 * var(--tint-k, 1)) var(--tint-h));
+  --ui-color-neutral-700: oklch(37.4% calc(0.025 * var(--tint-k, 1)) var(--tint-h));
+  --ui-color-neutral-800: oklch(26.8% calc(0.02 * var(--tint-k, 1)) var(--tint-h));
+  --ui-color-neutral-900: oklch(21.6% calc(0.018 * var(--tint-k, 1)) var(--tint-h));
+  --ui-color-neutral-950: oklch(14.7% calc(0.014 * var(--tint-k, 1)) var(--tint-h));
+}
+html:is([data-surface='rose'], [data-surface='lavender'], [data-surface='mint'], [data-surface='sky'], [data-surface='peach'], [data-surface='custom']):not(.dark) {
+  --ui-bg: var(--ui-color-neutral-50);
 }
 
 @layer base {

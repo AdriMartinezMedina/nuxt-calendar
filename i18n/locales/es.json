@@ -623,8 +623,10 @@
       "dark": "Oscuro",
       "system": "Sistema",
       "accent": "Color de acento",
-      "surface": "Tono de fondo",
-      "preview": "Vista previa"
+      "surface": "Fondo",
+      "preview": "Vista previa",
+      "customSurface": "Elegir el color del fondo",
+      "surfaceHint": "Tiñe el fondo, las tarjetas y los grises de la interfaz, también en modo oscuro. En «Personalizado», elige cualquier color."
     },
     "accents": {
       "ink": "Tinta",
@@ -634,12 +636,19 @@
       "amber": "Ámbar",
       "emerald": "Esmeralda",
       "teal": "Turquesa",
-      "sky": "Cielo"
+      "sky": "Cielo",
+      "pink": "Fucsia"
     },
     "surfaces": {
       "warm": "Cálido",
       "cool": "Frío",
-      "neutral": "Neutro"
+      "neutral": "Neutro",
+      "rose": "Rosa",
+      "lavender": "Lavanda",
+      "mint": "Menta",
+      "sky": "Cielo",
+      "peach": "Melocotón",
+      "custom": "Personalizado"
     },
     "calendar": {
       "title": "Calendario",

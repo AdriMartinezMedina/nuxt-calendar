@@ -28,6 +28,7 @@ export const buildPreferencesSchema = (t: Translate = identity) =>
     .object({
       accent: z.enum(ACCENT_COLORS),
       surface: z.enum(SURFACE_TONES),
+      surfaceColor: z.string().regex(hexColor, t('validation.color')).nullable(),
       weekStart: z.union([z.literal(0), z.literal(1)]),
       defaultView: z.enum(VIEW_MODES),
       eventColorMode: z.enum(EVENT_COLOR_MODES),

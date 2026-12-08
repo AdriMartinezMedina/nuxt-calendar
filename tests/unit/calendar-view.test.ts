@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   daysOf,
+  defaultEventStart,
   eventsOnDay,
   formatPeriodTitle,
   layoutDay,
@@ -176,5 +177,27 @@ describe('layoutDay', () => {
     expect([first[0]!.startMinute, first[0]!.endMinute]).toEqual([22 * 60, 24 * 60])
     const second = layoutDay([night], local(2026, 3, 11))
     expect([second[0]!.startMinute, second[0]!.endMinute]).toEqual([0, 6 * 60])
+  })
+})
+
+describe('defaultEventStart', () => {
+  const now = local(2026, 12, 8, 10, 25)
+  const at = (view: 'month' | 'week' | 'day' | 'agenda', anchor: Date) =>
+    defaultEventStart(view, anchor, visibleRange(view, anchor), now)
+
+  it('si hoy está a la vista, propone la próxima hora en punto de hoy', () => {
+    expect(at('week', local(2026, 12, 10))).toEqual(local(2026, 12, 8, 11))
+    expect(at('month', local(2026, 12, 1))).toEqual(local(2026, 12, 8, 11))
+  })
+
+  it('en la vista día, siempre el día que se ve', () => {
+    expect(at('day', local(2026, 12, 19))).toEqual(local(2026, 12, 19, 11))
+    expect(at('day', local(2026, 12, 8))).toEqual(local(2026, 12, 8, 11))
+  })
+
+  it('si hoy no está a la vista, el día elegido', () => {
+    expect(at('week', local(2030, 6, 20))).toEqual(local(2030, 6, 20, 11))
+    expect(at('month', local(2030, 6, 1))).toEqual(local(2030, 6, 1, 11))
+    expect(at('agenda', local(2030, 6, 15))).toEqual(local(2030, 6, 15, 11))
   })
 })
