@@ -29,6 +29,17 @@ const menu = computed(() => [
       to: '/account',
       'data-testid': 'menu-account',
     },
+    // En móvil y tablet no se ve la barra de navegación: el panel se abre desde el menú.
+    ...(user.value?.isAdmin
+      ? [
+          {
+            label: t('nav.admin'),
+            icon: 'i-lucide-shield',
+            to: '/admin',
+            'data-testid': 'menu-admin',
+          },
+        ]
+      : []),
     {
       label: t(colorMode.value === 'dark' ? 'nav.lightMode' : 'nav.darkMode'),
       icon: colorMode.value === 'dark' ? 'i-lucide-sun' : 'i-lucide-moon',
@@ -64,6 +75,17 @@ const menu = computed(() => [
             exact
           >
             {{ t('nav.calendars') }}
+          </UButton>
+          <UButton
+            v-if="user?.isAdmin"
+            to="/admin"
+            variant="ghost"
+            color="neutral"
+            icon="i-lucide-shield"
+            active-class="bg-elevated text-highlighted"
+            data-testid="nav-admin"
+          >
+            {{ t('nav.admin') }}
           </UButton>
         </nav>
         <UDropdownMenu :items="menu" :content="{ align: 'end' }">

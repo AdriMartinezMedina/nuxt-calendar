@@ -11,11 +11,13 @@ import type {
   RECURRENCE_FREQUENCIES,
   RECURRENCE_SCOPES,
   SURFACE_TONES,
+  USER_ROLES,
   WEEK_STARTS,
 } from '../constants'
 
 export type CalendarRole = 'owner' | 'editor' | 'viewer'
 export type InviteRole = 'editor' | 'viewer'
+export type UserRole = (typeof USER_ROLES)[number]
 
 export type AccentColor = (typeof ACCENT_COLORS)[number]
 export type SurfaceTone = (typeof SURFACE_TONES)[number]
@@ -41,6 +43,8 @@ export interface SessionUserDTO {
   email: string
   /** Completas (con valores por defecto) para pintar el tema ya en el servidor. */
   preferences?: UserPreferences
+  /** Se recalcula desde la base de datos en cada lectura de la sesión; solo decide qué ve la UI. */
+  isAdmin?: boolean
 }
 
 export interface AccountDTO {
@@ -277,4 +281,84 @@ export interface PollDTO {
   bestOptionId: string | null
   /** Miembros que aún no han votado ninguna opción. */
   missing: { userId: string; name: string }[]
+}
+
+// --- Panel de administración --------------------------------------------------------------------
+
+export interface AdminStatsDTO {
+  users: number
+  admins: number
+  /** Altas en los últimos 7 días. */
+  newUsers: number
+  calendars: number
+  memberships: number
+  /** Eventos sueltos y series (sin contar excepciones ni ocurrencias). */
+  events: number
+  /** Eventos (o series) que empiezan en los próximos 7 días. */
+  upcomingEvents: number
+  openPolls: number
+}
+
+export interface AdminUserDTO {
+  id: string
+  name: string
+  email: string
+  role: UserRole
+  /** Administrador por `NUXT_ADMIN_EMAILS`: no se le puede quitar el rol desde el panel. */
+  adminByConfig: boolean
+  isAdmin: boolean
+  providers: { password: boolean; google: boolean; apple: boolean }
+  calendarCount: number
+  eventCount: number
+  createdAt: string
+}
+
+export interface AdminMemberDTO {
+  userId: string
+  name: string
+  email: string
+  role: CalendarRole
+  color: string
+  joinedAt: string
+}
+
+export interface AdminCalendarDTO {
+  id: string
+  name: string
+  description: string | null
+  createdAt: string
+  createdBy: { id: string; name: string }
+  members: AdminMemberDTO[]
+  eventCount: number
+}
+
+export interface AdminEventDTO {
+  id: string
+  calendar: { id: string; name: string }
+  createdBy: { id: string; name: string }
+  /** Vacío si el evento es privado: el panel tampoco revela su contenido. */
+  title: string
+  allDay: boolean
+  startsAt: string
+  endsAt: string
+  timezone: string
+  category: EventCategory
+  color: string
+  recurrence: RecurrenceFrequency | null
+  private: boolean
+  masked: boolean
+  createdAt: string
+}
+
+export interface AdminCalendarDetailDTO extends AdminCalendarDTO {
+  /** Enlaces de invitación sin caducar (se pueden usar varias veces). */
+  pendingInvitations: number
+  openPolls: number
+  /** Próximos eventos (y, si no hay, los más recientes). */
+  events: AdminEventDTO[]
+}
+
+export interface AdminEventsPageDTO {
+  data: AdminEventDTO[]
+  total: number
 }

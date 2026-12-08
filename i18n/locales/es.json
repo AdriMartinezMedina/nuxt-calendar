@@ -16,7 +16,8 @@
     "home": "Ir a mis calendarios",
     "account": "Mi cuenta",
     "darkMode": "Modo oscuro",
-    "lightMode": "Modo claro"
+    "lightMode": "Modo claro",
+    "admin": "Administración"
   },
   "common": {
     "save": "Guardar",
@@ -90,7 +91,11 @@
     "availability_limit": "Has alcanzado el máximo de franjas activas (200).",
     "invalid_free_slots": "Los parámetros de búsqueda no son válidos (máx. 31 días, duración de 30 min a 12 h).",
     "invalid_password": "La contraseña actual no es correcta.",
-    "confirmation_mismatch": "El email no coincide con el de tu cuenta."
+    "confirmation_mismatch": "El email no coincide con el de tu cuenta.",
+    "not_found": "No encontrado.",
+    "user_not_found": "El usuario no existe.",
+    "admin_self_demotion": "No puedes quitarte el rol de administrador a ti mismo.",
+    "admin_by_config": "Este administrador está fijado por configuración (NUXT_ADMIN_EMAILS)."
   },
   "roles": {
     "owner": "Propietario",
@@ -699,6 +704,92 @@
       "calendarsTransferred": "Cambian de propietario:",
       "transferTo": "{calendar} → {name}",
       "confirmLabel": "Escribe tu email ({email}) para confirmar"
+    }
+  },
+  "admin": {
+    "title": "Administración",
+    "eyebrow": "Solo administradores",
+    "subtitle": "Todos los usuarios, calendarios, miembros y eventos de la instancia.",
+    "stats": {
+      "label": "Resumen",
+      "users": "Usuarios",
+      "admins": "{n} administrador | {n} administradores",
+      "newUsers": "{n} alta esta semana | {n} altas esta semana",
+      "calendars": "Calendarios",
+      "memberships": "{n} membresía | {n} membresías",
+      "events": "Eventos",
+      "upcoming": "{n} en los próximos 7 días",
+      "polls": "Planes abiertos",
+      "pollsHint": "Votaciones en curso"
+    },
+    "tabs": {
+      "label": "Secciones del panel",
+      "users": "Usuarios",
+      "calendars": "Calendarios",
+      "events": "Eventos"
+    },
+    "search": "Buscar",
+    "searchUsers": "Buscar por nombre o email",
+    "searchCalendars": "Buscar calendario o miembro",
+    "searchEvents": "Buscar por título o calendario",
+    "users": {
+      "user": "Usuario",
+      "role": "Rol",
+      "access": "Acceso",
+      "calendars": "Calendarios",
+      "events": "Eventos",
+      "joined": "Alta",
+      "actions": "Acciones",
+      "admin": "Admin",
+      "member": "Usuario",
+      "byConfig": "Por configuración",
+      "you": "Tú",
+      "password": "Email",
+      "google": "Google",
+      "apple": "Apple",
+      "makeAdmin": "Hacer admin",
+      "removeAdmin": "Quitar admin",
+      "promoted": "{name} ya es administrador/a",
+      "demoted": "{name} ya no es administrador/a",
+      "empty": "No hay usuarios que coincidan."
+    },
+    "calendars": {
+      "calendar": "Calendario",
+      "owner": "Creado por",
+      "members": "Miembros",
+      "events": "Eventos",
+      "created": "Creado",
+      "empty": "No hay calendarios que coincidan.",
+      "none": "Aún no hay calendarios.",
+      "select": "Elige un calendario para ver sus miembros y eventos.",
+      "detail": "Detalle del calendario",
+      "membersTitle": "Miembros ({n})",
+      "eventsTitle": "Próximos eventos",
+      "recentEvents": "Últimos eventos",
+      "noEvents": "Sin eventos.",
+      "invitations": "{n} enlace de invitación activo | {n} enlaces de invitación activos",
+      "polls": "{n} plan abierto | {n} planes abiertos",
+      "close": "Cerrar detalle",
+      "viewEvents": "Ver todos sus eventos"
+    },
+    "events": {
+      "event": "Evento",
+      "calendar": "Calendario",
+      "author": "Creado por",
+      "when": "Cuándo",
+      "category": "Categoría",
+      "repeats": "Repite",
+      "noRepeat": "No",
+      "private": "Privado",
+      "when_upcoming": "Próximos",
+      "when_past": "Pasados",
+      "when_all": "Todos",
+      "filter": "Mostrar",
+      "calendarFilter": "Calendario: {name}",
+      "clearFilter": "Quitar filtro",
+      "empty": "No hay eventos que coincidan.",
+      "loadMore": "Cargar más",
+      "count": "{shown} de {total}"
     }
   }
 }

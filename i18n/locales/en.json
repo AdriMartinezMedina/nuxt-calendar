@@ -16,7 +16,8 @@
     "home": "Go to my calendars",
     "account": "My account",
     "darkMode": "Dark mode",
-    "lightMode": "Light mode"
+    "lightMode": "Light mode",
+    "admin": "Administration"
   },
   "common": {
     "save": "Save",
@@ -90,7 +91,11 @@
     "availability_limit": "You've reached the maximum of active blocks (200).",
     "invalid_free_slots": "The search parameters are not valid (max 31 days, duration 30 min to 12 h).",
     "invalid_password": "Your current password is incorrect.",
-    "confirmation_mismatch": "The email does not match your account."
+    "confirmation_mismatch": "The email does not match your account.",
+    "not_found": "Not found.",
+    "user_not_found": "The user does not exist.",
+    "admin_self_demotion": "You can't remove your own admin role.",
+    "admin_by_config": "This admin is set by configuration (NUXT_ADMIN_EMAILS)."
   },
   "roles": {
     "owner": "Owner",
@@ -699,6 +704,92 @@
       "calendarsTransferred": "New owner:",
       "transferTo": "{calendar} → {name}",
       "confirmLabel": "Type your email ({email}) to confirm"
+    }
+  },
+  "admin": {
+    "title": "Administration",
+    "eyebrow": "Admins only",
+    "subtitle": "Every user, calendar, member and event in this instance.",
+    "stats": {
+      "label": "Overview",
+      "users": "Users",
+      "admins": "{n} admin | {n} admins",
+      "newUsers": "{n} new this week | {n} new this week",
+      "calendars": "Calendars",
+      "memberships": "{n} membership | {n} memberships",
+      "events": "Events",
+      "upcoming": "{n} in the next 7 days",
+      "polls": "Open polls",
+      "pollsHint": "Votes in progress"
+    },
+    "tabs": {
+      "label": "Panel sections",
+      "users": "Users",
+      "calendars": "Calendars",
+      "events": "Events"
+    },
+    "search": "Search",
+    "searchUsers": "Search by name or email",
+    "searchCalendars": "Search calendar or member",
+    "searchEvents": "Search by title or calendar",
+    "users": {
+      "user": "User",
+      "role": "Role",
+      "access": "Sign-in",
+      "calendars": "Calendars",
+      "events": "Events",
+      "joined": "Joined",
+      "actions": "Actions",
+      "admin": "Admin",
+      "member": "User",
+      "byConfig": "By configuration",
+      "you": "You",
+      "password": "Email",
+      "google": "Google",
+      "apple": "Apple",
+      "makeAdmin": "Make admin",
+      "removeAdmin": "Remove admin",
+      "promoted": "{name} is now an admin",
+      "demoted": "{name} is no longer an admin",
+      "empty": "No matching users."
+    },
+    "calendars": {
+      "calendar": "Calendar",
+      "owner": "Created by",
+      "members": "Members",
+      "events": "Events",
+      "created": "Created",
+      "empty": "No matching calendars.",
+      "none": "No calendars yet.",
+      "select": "Pick a calendar to see its members and events.",
+      "detail": "Calendar details",
+      "membersTitle": "Members ({n})",
+      "eventsTitle": "Upcoming events",
+      "recentEvents": "Latest events",
+      "noEvents": "No events.",
+      "invitations": "{n} active invitation link | {n} active invitation links",
+      "polls": "{n} open poll | {n} open polls",
+      "close": "Close details",
+      "viewEvents": "See all its events"
+    },
+    "events": {
+      "event": "Event",
+      "calendar": "Calendar",
+      "author": "Created by",
+      "when": "When",
+      "category": "Category",
+      "repeats": "Repeats",
+      "noRepeat": "No",
+      "private": "Private",
+      "when_upcoming": "Upcoming",
+      "when_past": "Past",
+      "when_all": "All",
+      "filter": "Show",
+      "calendarFilter": "Calendar: {name}",
+      "clearFilter": "Clear filter",
+      "empty": "No matching events.",
+      "loadMore": "Load more",
+      "count": "{shown} of {total}"
     }
   }
 }
