@@ -4,6 +4,29 @@ Registro de cambios por hito. Formato basado en [Keep a Changelog](https://keepa
 
 ## [Sin publicar]
 
+### Cuenta, temas y colores (camino a la 1.0)
+
+#### Añadido
+
+- **Iniciar sesión con Apple** (`/api/auth/apple`, opcional con `NUXT_OAUTH_APPLE_*`). Apple vuelve por POST desde su dominio, así que esa ruta queda fuera del control de origen CSRF; la protege el `state` de nuxt-auth-utils. Enlaza con una cuenta existente solo si Apple ha verificado el email. Columna `users.apple_id`.
+- **Página «Mi cuenta»** (`/account`, desde el menú de usuario):
+  - Perfil: nombre, zona horaria e idioma.
+  - Acceso: estado de email/contraseña, Google y Apple; cambiar la contraseña (pide la actual) o crearla en cuentas que solo usaban Google/Apple.
+  - Tus datos: descarga en JSON de la cuenta, calendarios, eventos, asistencia y turnos (`GET /api/me/export`).
+  - Borrar la cuenta con confirmación por email. Antes muestra qué pasará: los calendarios en los que es el único propietario pasan al miembro de mayor rol y antigüedad, y los que no tienen más miembros se borran. Sus eventos, planes e invitaciones se eliminan también en calendarios compartidos.
+- **Temas elegibles**: modo claro/oscuro/sistema, 8 colores de acento (Tinta, Índigo, Violeta, Rosa, Ámbar, Esmeralda, Turquesa, Cielo) y 3 tonos de fondo (cálido, frío, neutro). Se guardan en la cuenta (`users.preferences`) y viajan en la sesión, así que el HTML llega ya con `data-accent`/`data-surface` y no hay parpadeo. Cada acento usa en claro el tono con contraste AA sobre texto blanco (axe con ámbar y rosa en `a11y.spec.ts`).
+- **Colorear eventos por** color del evento, persona o categoría, desde la barra del calendario o la cuenta, con leyenda bajo la barra. Colores propios por categoría. Los eventos privados ajenos siguen en gris: el DTO añade `customColor` y `memberColor`, que también se redactan.
+- Selector de color con paleta ampliada (12 tonos) y color libre en eventos y categorías.
+- Preferencias de calendario: la semana empieza en lunes o domingo (mes, semana y turnos) y vista por defecto al abrir un calendario.
+- Acceso rápido a «Mi cuenta» y a modo claro/oscuro en el menú de usuario; el avatar toma el color de acento.
+- API: `GET/PATCH/DELETE /api/me`, `PUT /api/me/password`, `GET /api/me/deletion-plan`, `GET /api/me/export`.
+- Tests: `account.service.test.ts` (perfil, preferencias concurrentes, contraseña, Apple, borrado con traspaso, exportación), `preferences.test.ts` y `account.spec.ts` (tema persistido y pintado en servidor, preferencias aplicadas al calendario, contraseña, borrado y exportación).
+
+#### Cambiado
+
+- Las preferencias se fusionan en la base de datos (`preferences || patch`) y el cliente encola los guardados: dos cambios seguidos no se pisan.
+- Los errores de OAuth ya no mencionan solo a Google.
+
 ## [0.12.3] – 2026-12-06
 
 #### Cambiado

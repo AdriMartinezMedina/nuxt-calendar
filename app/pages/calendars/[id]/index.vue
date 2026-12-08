@@ -3,6 +3,7 @@ import { addDays } from 'date-fns'
 import type {
   ApiResponse,
   CalendarDetailDTO,
+  EventColorMode,
   EventDTO,
   MemberDTO,
   RecurrenceScope,
@@ -10,6 +11,7 @@ import type {
   ShiftTemplateDTO,
 } from '~~/shared/types/api'
 import { shiftBandsOnDay } from '~~/shared/utils/shift-overlay'
+import { eventDisplayColor } from '~~/shared/utils/preferences'
 import {
   AGENDA_DAYS,
   daysOf,
@@ -44,13 +46,19 @@ const members = computed(() => membersData.value?.data ?? [])
 const canEdit = computed(() => calendar.value?.role !== 'viewer')
 const memberNames = computed(() => members.value.map((m) => m.name).join(', '))
 
-const view = computed(() => parseViewMode(route.query.view))
+const { preferences, save: savePreferences } = usePreferences()
+const view = computed(() =>
+  route.query.view ? parseViewMode(route.query.view) : preferences.value.defaultView,
+)
 const anchor = computed(() => parseDateParam(route.query.date))
 const member = computed(() => (typeof route.query.member === 'string' ? route.query.member : 'all'))
 
-const range = computed(() => visibleRange(view.value, anchor.value))
+const weekStart = computed(() => preferences.value.weekStart)
+const range = computed(() => visibleRange(view.value, anchor.value, weekStart.value))
 const days = computed(() => daysOf(range.value))
-const title = computed(() => formatPeriodTitle(view.value, anchor.value, locale.value))
+const title = computed(() =>
+  formatPeriodTitle(view.value, anchor.value, locale.value, weekStart.value),
+)
 
 const {
   data: eventsData,
@@ -65,7 +73,21 @@ const {
     ...(member.value !== 'all' ? { member: member.value } : {}),
   })),
 })
-const events = computed(() => eventsData.value?.data ?? [])
+// Cada evento se pinta con el color que pide el modo elegido (propio, persona o categoría).
+const events = computed(() =>
+  (eventsData.value?.data ?? []).map((event) => ({
+    ...event,
+    color: eventDisplayColor(event, preferences.value),
+  })),
+)
+
+async function setColorMode(mode: EventColorMode) {
+  try {
+    await savePreferences({ eventColorMode: mode })
+  } catch (e) {
+    toast.add({ title: apiError(e), color: 'error' })
+  }
+}
 
 const showShifts = ref(true)
 const { data: templatesData } = await useFetch<ApiResponse<ShiftTemplateDTO[]>>(
@@ -217,12 +239,19 @@ const agendaDays = computed(() =>
         :members="members"
         :member="member"
         :show-shifts="showShifts"
+        :color-mode="preferences.eventColorMode"
         @previous="goPrevious"
         @next="goNext"
         @today="goToday"
         @update:view="setQuery({ view: $event })"
         @update:member="setQuery({ member: $event })"
         @update:show-shifts="showShifts = $event"
+        @update:color-mode="setColorMode"
+      />
+      <CalendarColorLegend
+        :mode="preferences.eventColorMode"
+        :members="members"
+        :category-colors="preferences.categoryColors"
       />
 
       <AppErrorState

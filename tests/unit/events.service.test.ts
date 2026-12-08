@@ -59,7 +59,11 @@ describe('createEvent / getEvent', () => {
   it('respeta el color explícito del evento', async () => {
     const { owner, calendar } = await setup()
     const created = await createEvent(db, owner.id, calendar.id, dinner({ color: '#10b981' }))
-    expect(created.color).toBe('#10b981')
+    expect(created).toMatchObject({
+      color: '#10b981',
+      customColor: '#10b981',
+      memberColor: '#ef4444',
+    })
   })
 
   it('un evento de todo el día ocupa días completos en UTC con fin exclusivo', async () => {

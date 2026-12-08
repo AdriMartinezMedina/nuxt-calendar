@@ -27,6 +27,8 @@ export function redactEvent(event: EventDTO, userId: string): EventDTO {
     timezone: event.timezone,
     category: 'other',
     color: DEFAULT_EVENT_COLOR,
+    customColor: null,
+    memberColor: DEFAULT_EVENT_COLOR,
     createdBy: { id: '', name: '' },
     attendees: [],
     myStatus: null,

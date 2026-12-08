@@ -16,19 +16,36 @@ const config = useRuntimeConfig()
 
     <div class="flex flex-col gap-5">
       <slot />
-      <template v-if="config.public.googleEnabled">
+      <template v-if="config.public.googleEnabled || config.public.appleEnabled">
         <USeparator :label="t('common.or')" />
-        <UButton
-          to="/api/auth/google"
-          external
-          block
-          size="lg"
-          color="neutral"
-          variant="outline"
-          icon="i-lucide-log-in"
-        >
-          {{ t('auth.google') }}
-        </UButton>
+        <div class="flex flex-col gap-3">
+          <UButton
+            v-if="config.public.googleEnabled"
+            to="/api/auth/google"
+            external
+            block
+            size="lg"
+            color="neutral"
+            variant="outline"
+            icon="i-lucide-chrome"
+            data-testid="oauth-google"
+          >
+            {{ t('auth.google') }}
+          </UButton>
+          <UButton
+            v-if="config.public.appleEnabled"
+            to="/api/auth/apple"
+            external
+            block
+            size="lg"
+            color="neutral"
+            variant="outline"
+            icon="i-lucide-apple"
+            data-testid="oauth-apple"
+          >
+            {{ t('auth.apple') }}
+          </UButton>
+        </div>
       </template>
     </div>
 

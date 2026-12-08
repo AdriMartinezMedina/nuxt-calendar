@@ -30,6 +30,8 @@ export type ErrorCode =
   | 'poll_not_open'
   | 'poll_closed'
   | 'poll_invalid_option'
+  | 'invalid_password'
+  | 'confirmation_mismatch'
 
 // statusMessage va en cabeceras HTTP: texto ASCII; el cliente traduce por `data.code`.
 export function httpError(statusCode: number, code: ErrorCode, message: string) {

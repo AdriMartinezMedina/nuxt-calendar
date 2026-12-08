@@ -50,6 +50,91 @@
   --ui-error: var(--ui-color-error-400);
 }
 
+/*
+ * Temas elegidos por el usuario (preferencias de cuenta), aplicados como atributos de <html> ya en
+ * el servidor para que no haya parpadeo:
+ * - data-accent: color de acento de botones, enlaces y foco. «ink» (por defecto) es el negro tinta.
+ *   En claro se usa el tono que da contraste AA con texto blanco; en oscuro, el 400 con texto oscuro.
+ * - data-surface: familia de grises de fondos y textos (cálida = stone, fría = slate, neutra = zinc).
+ */
+
+html[data-accent='indigo'] {
+  --ui-primary: var(--color-indigo-600, oklch(51.1% 0.262 276.966));
+}
+html[data-accent='indigo'].dark {
+  --ui-primary: var(--color-indigo-400, oklch(67.3% 0.182 276.935));
+}
+
+html[data-accent='violet'] {
+  --ui-primary: var(--color-violet-600, oklch(54.1% 0.281 293.009));
+}
+html[data-accent='violet'].dark {
+  --ui-primary: var(--color-violet-400, oklch(70.2% 0.183 293.541));
+}
+
+html[data-accent='rose'] {
+  --ui-primary: var(--color-rose-700, oklch(51.4% 0.222 16.935));
+}
+html[data-accent='rose'].dark {
+  --ui-primary: var(--color-rose-400, oklch(71.2% 0.194 13.428));
+}
+
+html[data-accent='amber'] {
+  --ui-primary: var(--color-amber-700, oklch(55.5% 0.163 48.998));
+}
+html[data-accent='amber'].dark {
+  --ui-primary: var(--color-amber-400, oklch(82.8% 0.189 84.429));
+}
+
+html[data-accent='emerald'] {
+  --ui-primary: var(--color-emerald-700, oklch(50.8% 0.118 165.612));
+}
+html[data-accent='emerald'].dark {
+  --ui-primary: var(--color-emerald-400, oklch(76.5% 0.177 163.223));
+}
+
+html[data-accent='teal'] {
+  --ui-primary: var(--color-teal-700, oklch(51.1% 0.096 186.391));
+}
+html[data-accent='teal'].dark {
+  --ui-primary: var(--color-teal-400, oklch(77.7% 0.152 181.912));
+}
+
+html[data-accent='sky'] {
+  --ui-primary: var(--color-sky-700, oklch(50% 0.134 242.749));
+}
+html[data-accent='sky'].dark {
+  --ui-primary: var(--color-sky-400, oklch(74.6% 0.16 232.661));
+}
+
+html[data-surface='cool'] {
+  --ui-color-neutral-50: var(--color-slate-50, oklch(98.4% 0.003 247.858));
+  --ui-color-neutral-100: var(--color-slate-100, oklch(96.8% 0.007 247.896));
+  --ui-color-neutral-200: var(--color-slate-200, oklch(92.9% 0.013 255.508));
+  --ui-color-neutral-300: var(--color-slate-300, oklch(86.9% 0.022 252.894));
+  --ui-color-neutral-400: var(--color-slate-400, oklch(70.4% 0.04 256.788));
+  --ui-color-neutral-500: var(--color-slate-500, oklch(55.4% 0.046 257.417));
+  --ui-color-neutral-600: var(--color-slate-600, oklch(44.6% 0.043 257.281));
+  --ui-color-neutral-700: var(--color-slate-700, oklch(37.2% 0.044 257.287));
+  --ui-color-neutral-800: var(--color-slate-800, oklch(27.9% 0.041 260.031));
+  --ui-color-neutral-900: var(--color-slate-900, oklch(20.8% 0.042 265.755));
+  --ui-color-neutral-950: var(--color-slate-950, oklch(12.9% 0.042 264.695));
+}
+
+html[data-surface='neutral'] {
+  --ui-color-neutral-50: var(--color-zinc-50, oklch(98.5% 0 none));
+  --ui-color-neutral-100: var(--color-zinc-100, oklch(96.7% 0.001 286.375));
+  --ui-color-neutral-200: var(--color-zinc-200, oklch(92% 0.004 286.32));
+  --ui-color-neutral-300: var(--color-zinc-300, oklch(87.1% 0.006 286.286));
+  --ui-color-neutral-400: var(--color-zinc-400, oklch(70.5% 0.015 286.067));
+  --ui-color-neutral-500: var(--color-zinc-500, oklch(55.2% 0.016 285.938));
+  --ui-color-neutral-600: var(--color-zinc-600, oklch(44.2% 0.017 285.786));
+  --ui-color-neutral-700: var(--color-zinc-700, oklch(37% 0.013 285.805));
+  --ui-color-neutral-800: var(--color-zinc-800, oklch(27.4% 0.006 286.033));
+  --ui-color-neutral-900: var(--color-zinc-900, oklch(21% 0.006 285.885));
+  --ui-color-neutral-950: var(--color-zinc-950, oklch(14.1% 0.005 285.823));
+}
+
 @layer base {
   body {
     @apply bg-canvas text-default antialiased;

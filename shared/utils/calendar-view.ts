@@ -17,7 +17,8 @@ export const VIEW_MODES = ['month', 'week', 'day', 'agenda'] as const
 export type ViewMode = (typeof VIEW_MODES)[number]
 
 export const AGENDA_DAYS = 30
-const WEEK = { weekStartsOn: 1 } as const
+/** Primer día de la semana: 1 = lunes (por defecto), 0 = domingo. */
+export type WeekStartsOn = 0 | 1
 
 export function parseViewMode(value: unknown): ViewMode {
   return VIEW_MODES.find((mode) => mode === value) ?? 'month'
@@ -37,7 +38,12 @@ export function parseDateParam(value: unknown, fallback: Date = new Date()): Dat
 }
 
 /** Rango visible: `from` inclusivo y `to` exclusivo, siempre a medianoche local. */
-export function visibleRange(view: ViewMode, anchor: Date): { from: Date; to: Date } {
+export function visibleRange(
+  view: ViewMode,
+  anchor: Date,
+  weekStartsOn: WeekStartsOn = 1,
+): { from: Date; to: Date } {
+  const WEEK = { weekStartsOn }
   const day = startOfDay(anchor)
   switch (view) {
     case 'month':
@@ -73,7 +79,12 @@ export function daysOf(range: { from: Date; to: Date }): Date[] {
   return eachDayOfInterval({ start: range.from, end: addDays(range.to, -1) })
 }
 
-export function formatPeriodTitle(view: ViewMode, anchor: Date, locale: string): string {
+export function formatPeriodTitle(
+  view: ViewMode,
+  anchor: Date,
+  locale: string,
+  weekStartsOn: WeekStartsOn = 1,
+): string {
   const fmt = (options: Intl.DateTimeFormatOptions, date = anchor) =>
     new Intl.DateTimeFormat(locale, options).format(date)
   switch (view) {
@@ -83,7 +94,7 @@ export function formatPeriodTitle(view: ViewMode, anchor: Date, locale: string):
       return fmt({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
     case 'week':
     case 'agenda': {
-      const { from, to } = visibleRange(view, anchor)
+      const { from, to } = visibleRange(view, anchor, weekStartsOn)
       const last = addDays(to, -1)
       return `${fmt({ day: 'numeric', month: 'short' }, from)} – ${fmt({ day: 'numeric', month: 'short', year: 'numeric' }, last)}`
     }

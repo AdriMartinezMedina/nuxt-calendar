@@ -1,8 +1,12 @@
 <script setup lang="ts">
+import { ACCENT_SWATCHES } from '~~/shared/constants'
+
 const { t, locale, locales, setLocale } = useI18n()
+const { preferences } = usePreferences()
 const { user, fetch: refreshSession } = useUserSession()
 
 const { $pwa } = useNuxtApp()
+const colorMode = useColorMode()
 
 async function logout() {
   await $fetch('/api/auth/logout', { method: 'POST' })
@@ -14,6 +18,21 @@ async function logout() {
 
 const menu = computed(() => [
   [{ label: user.value?.email ?? '', type: 'label' as const }],
+  [
+    {
+      label: t('nav.account'),
+      icon: 'i-lucide-user-cog',
+      to: '/account',
+      'data-testid': 'menu-account',
+    },
+    {
+      label: t(colorMode.value === 'dark' ? 'nav.lightMode' : 'nav.darkMode'),
+      icon: colorMode.value === 'dark' ? 'i-lucide-sun' : 'i-lucide-moon',
+      onSelect: () => {
+        colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'
+      },
+    },
+  ],
   ...($pwa?.showInstallPrompt && !$pwa.isPWAInstalled
     ? [[{ label: t('pwa.install'), icon: 'i-lucide-download', onSelect: () => $pwa.install() }]]
     : []),
@@ -51,7 +70,7 @@ const menu = computed(() => [
             :aria-label="t('nav.userMenu', { name: user?.name ?? '' })"
             data-testid="user-menu"
           >
-            <MemberAvatar :name="user?.name ?? '?'" color="#57534e" />
+            <MemberAvatar :name="user?.name ?? '?'" :color="ACCENT_SWATCHES[preferences.accent]" />
             <UIcon name="i-lucide-chevron-down" class="hidden size-4 text-muted sm:block" />
           </UButton>
         </UDropdownMenu>

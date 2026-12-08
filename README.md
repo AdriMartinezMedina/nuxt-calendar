@@ -7,7 +7,8 @@
 
 **Calendario compartido (PWA) para parejas, familias y amigos**, con turnos laborales. Muestra de un vistazo cuándo
 coincidís libres, quién trabaja cuándo y qué planes hay: calendarios con roles, 4 vistas, recurrencia con excepciones,
-turnos con patrones, eventos privados, disponibilidad, buscador de huecos comunes y planes con votación.
+turnos con patrones, eventos privados, disponibilidad, buscador de huecos comunes y planes con votación. Acceso con
+email, Google o Apple, y temas y colores a elegir por cada usuario.
 
 🌐 **Demo:** [nuxt-calendar-indol.vercel.app](https://nuxt-calendar-indol.vercel.app) · `ana@demo.dev` / `luis@demo.dev`,
 contraseña `demo-calendar` (los datos se reinician periódicamente).

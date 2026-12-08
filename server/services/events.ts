@@ -107,6 +107,8 @@ async function toDTOs(db: Db, items: Item[], userId: string): Promise<EventDTO[]
         timezone: row.timezone,
         category: row.category,
         color: row.color ?? row.memberColor ?? DEFAULT_EVENT_COLOR,
+        customColor: row.color,
+        memberColor: row.memberColor ?? DEFAULT_EVENT_COLOR,
         createdBy: { id: row.creatorId, name: row.creatorName },
         attendees,
         myStatus: attendees.find((a) => a.userId === userId)?.status ?? null,
