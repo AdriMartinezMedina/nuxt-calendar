@@ -115,14 +115,22 @@ for (const scheme of ['light', 'dark'] as const) {
       await expectNoSeriousViolations(page, '/account')
 
       // Con un acento y un tono distintos, el contraste sigue siendo AA.
-      for (const accent of ['amber', 'rose']) {
+      const themes = [
+        { accent: 'amber', surface: 'cool' },
+        { accent: 'rose', surface: 'cool' },
+        { accent: 'pink', surface: 'rose' },
+        { accent: 'teal', surface: 'custom', surfaceColor: '#7c3aed' },
+      ]
+      for (const theme of themes) {
         const res = await page.request.patch('/api/me', {
-          data: { preferences: { accent, surface: 'cool', eventColorMode: 'category' } },
+          data: { preferences: { ...theme, eventColorMode: 'category' } },
         })
         expect(res.status()).toBe(200)
         await open(page, `/calendars/${id}?view=month&date=2030-06-15`)
-        await expect(page.locator('html')).toHaveAttribute('data-accent', accent)
-        await expectNoSeriousViolations(page, `calendar month (${accent})`)
+        await expect(page.locator('html')).toHaveAttribute('data-surface', theme.surface)
+        await expectNoSeriousViolations(page, `calendar month (${theme.accent}/${theme.surface})`)
+        await open(page, '/account')
+        await expectNoSeriousViolations(page, `/account (${theme.accent}/${theme.surface})`)
       }
     })
   })

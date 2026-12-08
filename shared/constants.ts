@@ -124,6 +124,7 @@ export const ACCENT_COLORS = [
   'indigo',
   'violet',
   'rose',
+  'pink',
   'amber',
   'emerald',
   'teal',
@@ -135,13 +136,35 @@ export const ACCENT_SWATCHES = {
   indigo: '#4f46e5',
   violet: '#7c3aed',
   rose: '#be123c',
+  pink: '#be185d',
   amber: '#b45309',
   emerald: '#047857',
   teal: '#0f766e',
   sky: '#0369a1',
 } as const
-/** Familia de grises de fondos y textos: cálida (stone), fría (slate) o neutra (zinc). */
-export const SURFACE_TONES = ['warm', 'cool', 'neutral'] as const
+/**
+ * Fondo de la interfaz. Los tres primeros son grises (cálido = stone, frío = slate, neutro = zinc);
+ * el resto, grises tintados de un color, y `custom` tiñe con el color que elija el usuario.
+ */
+export const SURFACE_TONES = [
+  'warm',
+  'cool',
+  'neutral',
+  'rose',
+  'lavender',
+  'mint',
+  'sky',
+  'peach',
+  'custom',
+] as const
+/** Matiz (grados OKLCH) de cada fondo tintado predefinido. */
+export const SURFACE_TINT_HUES = {
+  rose: 350,
+  lavender: 300,
+  mint: 170,
+  sky: 235,
+  peach: 55,
+} as const
 /** De dónde sale el color de un evento en las vistas. */
 export const EVENT_COLOR_MODES = ['event', 'member', 'category'] as const
 export const WEEK_STARTS = [1, 0] as const
@@ -161,5 +184,6 @@ export const DEFAULT_PREFERENCES = {
   defaultView: 'month',
   eventColorMode: 'event',
   categoryColors: {},
+  surfaceColor: null,
 } as const
 export const DELETE_ACCOUNT_CONFIRM_MAX = 254

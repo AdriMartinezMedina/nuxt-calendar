@@ -29,6 +29,32 @@ test.describe('mi cuenta', () => {
     await expect(html).toHaveClass(/dark/)
   })
 
+  test('fondos tintados y fondo personalizado', async ({ page }) => {
+    await registerAndLand(page, 'Lucía')
+    await open(page, '/account')
+    const html = page.locator('html')
+
+    await page.getByTestId('surface-rose').click()
+    await page.getByTestId('accent-pink').click()
+    await expect(html).toHaveAttribute('data-surface', 'rose')
+    await expect(html).toHaveAttribute('data-accent', 'pink')
+    // El fondo de la página ya no es gris: lleva el matiz rosa.
+    await expect(page.locator('body')).not.toHaveCSS('background-color', 'rgb(245, 245, 244)')
+
+    await page.getByTestId('surface-custom-input').fill('#7c3aed')
+    await expect(html).toHaveAttribute('data-surface', 'custom')
+    await expect(html).toHaveAttribute('style', /--tint-h: \d+; --tint-k: [\d.]+/)
+    await expect(page.getByTestId('surface-custom')).toHaveClass(/border-inverted/)
+
+    // Se pinta desde el servidor tras recargar.
+    await expect
+      .poll(async () => (await page.request.get('/account')).text())
+      .toMatch(/data-surface="custom"/)
+    await open(page, '/calendars')
+    await expect(html).toHaveAttribute('data-surface', 'custom')
+    await expect(html).toHaveAttribute('style', /--tint-h/)
+  })
+
   test('inicio de semana, vista por defecto y colores por categoría', async ({ page }) => {
     await registerAndLand(page, 'Ana')
     const update = await page.request.patch('/api/me', {

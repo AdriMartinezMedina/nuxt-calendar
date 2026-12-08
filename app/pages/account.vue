@@ -5,6 +5,7 @@ import {
   ACCENT_SWATCHES,
   EVENT_CATEGORIES,
   EVENT_COLOR_MODES,
+  SURFACE_TINT_HUES,
   SURFACE_TONES,
   WEEK_STARTS,
 } from '~~/shared/constants'
@@ -17,10 +18,11 @@ import type {
   AccountDTO,
   ApiResponse,
   EventCategory,
+  SurfaceTone,
   UserPreferences,
 } from '~~/shared/types/api'
 import { VIEW_MODES } from '~~/shared/utils/calendar-view'
-import { categoryColor } from '~~/shared/utils/preferences'
+import { categoryColor, surfaceTint } from '~~/shared/utils/preferences'
 
 definePageMeta({ middleware: 'auth' })
 
@@ -56,11 +58,29 @@ const modeItems = computed(() => [
   { value: 'dark', label: t('account.appearance.dark'), icon: 'i-lucide-moon' },
   { value: 'system', label: t('account.appearance.system'), icon: 'i-lucide-monitor' },
 ])
-const SURFACE_PREVIEW = {
+const GRAY_PREVIEW = {
   warm: ['#f5f5f4', '#a8a29e', '#292524'],
   cool: ['#f1f5f9', '#94a3b8', '#1e293b'],
   neutral: ['#f4f4f5', '#a1a1aa', '#27272a'],
 } as const
+const DEFAULT_CUSTOM_SURFACE = '#f472b6'
+const PRESET_SURFACES = SURFACE_TONES.filter((surface) => surface !== 'custom')
+/** Tres tonos (fondo, gris medio, oscuro) con los que se ve cada fondo en su botón. */
+function surfacePreview(surface: SurfaceTone): string[] {
+  if (surface in GRAY_PREVIEW) return [...GRAY_PREVIEW[surface as keyof typeof GRAY_PREVIEW]]
+  const { hue, strength } =
+    surface === 'custom'
+      ? surfaceTint(preferences.value.surfaceColor ?? DEFAULT_CUSTOM_SURFACE)
+      : { hue: SURFACE_TINT_HUES[surface as keyof typeof SURFACE_TINT_HUES], strength: 1 }
+  return [
+    `oklch(97% ${0.022 * strength} ${hue})`,
+    `oklch(70.9% ${0.03 * strength} ${hue})`,
+    `oklch(26.8% ${0.02 * strength} ${hue})`,
+  ]
+}
+function setCustomSurface(color: string) {
+  setPreference({ surface: 'custom', surfaceColor: color.toLowerCase() })
+}
 const COLOR_MODE_ICONS = {
   event: 'i-lucide-paintbrush',
   member: 'i-lucide-users',
@@ -224,7 +244,7 @@ async function deleteAccount() {
               <legend class="mb-2 text-sm font-medium text-highlighted">
                 {{ t('account.appearance.accent') }}
               </legend>
-              <div class="grid grid-cols-4 gap-2 sm:grid-cols-8">
+              <div class="grid grid-cols-5 gap-2 sm:grid-cols-9">
                 <button
                   v-for="accent in ACCENT_COLORS"
                   :key="accent"
@@ -263,12 +283,12 @@ async function deleteAccount() {
               <legend class="mb-2 text-sm font-medium text-highlighted">
                 {{ t('account.appearance.surface') }}
               </legend>
-              <div class="grid grid-cols-3 gap-2">
+              <div class="grid grid-cols-3 gap-2 sm:grid-cols-5">
                 <button
-                  v-for="surface in SURFACE_TONES"
+                  v-for="surface in PRESET_SURFACES"
                   :key="surface"
                   type="button"
-                  class="flex flex-col gap-2 rounded-lg border p-3 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-primary"
+                  class="flex flex-col min-w-0 gap-2 rounded-lg border p-2.5 text-left text-xs sm:p-3 sm:text-sm transition-colors focus-visible:outline-2 focus-visible:outline-primary"
                   :class="
                     preferences.surface === surface
                       ? 'border-inverted bg-elevated font-semibold text-highlighted'
@@ -280,7 +300,7 @@ async function deleteAccount() {
                 >
                   <span class="flex -space-x-1.5" aria-hidden="true">
                     <span
-                      v-for="swatch in SURFACE_PREVIEW[surface]"
+                      v-for="swatch in surfacePreview(surface)"
                       :key="swatch"
                       class="size-5 rounded-full ring-2 ring-(--ui-bg)"
                       :style="{ backgroundColor: swatch }"
@@ -288,7 +308,38 @@ async function deleteAccount() {
                   </span>
                   {{ t(`account.surfaces.${surface}`) }}
                 </button>
+                <label
+                  class="relative flex cursor-pointer flex-col min-w-0 gap-2 rounded-lg border p-2.5 text-left text-xs sm:p-3 sm:text-sm transition-colors focus-within:outline-2 focus-within:outline-primary"
+                  :class="
+                    preferences.surface === 'custom'
+                      ? 'border-inverted bg-elevated font-semibold text-highlighted'
+                      : 'border-dashed border-accented text-muted hover:border-inverted'
+                  "
+                  data-testid="surface-custom"
+                >
+                  <span class="flex -space-x-1.5" aria-hidden="true">
+                    <span
+                      v-for="swatch in surfacePreview('custom')"
+                      :key="swatch"
+                      class="size-5 rounded-full ring-2 ring-(--ui-bg)"
+                      :style="{ backgroundColor: swatch }"
+                    />
+                  </span>
+                  <span class="flex items-center gap-1">
+                    <UIcon name="i-lucide-pipette" class="size-3.5" aria-hidden="true" />
+                    {{ t('account.surfaces.custom') }}
+                  </span>
+                  <input
+                    type="color"
+                    class="absolute inset-0 size-full cursor-pointer opacity-0"
+                    :value="preferences.surfaceColor ?? DEFAULT_CUSTOM_SURFACE"
+                    :aria-label="t('account.appearance.customSurface')"
+                    data-testid="surface-custom-input"
+                    @change="setCustomSurface(($event.target as HTMLInputElement).value)"
+                  >
+                </label>
               </div>
+              <p class="mt-2 text-xs text-muted">{{ t('account.appearance.surfaceHint') }}</p>
             </fieldset>
 
             <div
@@ -299,7 +350,7 @@ async function deleteAccount() {
                 t('account.appearance.preview')
               }}</span>
               <UButton size="sm" icon="i-lucide-plus" tabindex="-1">{{ t('events.new') }}</UButton>
-              <UBadge variant="subtle">{{ t('common.today') }}</UBadge>
+              <UBadge variant="outline">{{ t('common.today') }}</UBadge>
               <span class="text-sm font-semibold text-primary">{{ t('nav.calendars') }}</span>
             </div>
           </div>
@@ -479,7 +530,7 @@ async function deleteAccount() {
                 >
                 <UBadge
                   :color="account.hasPassword ? 'success' : 'neutral'"
-                  variant="subtle"
+                  variant="outline"
                   :label="t(account.hasPassword ? 'account.security.on' : 'account.security.off')"
                 />
               </li>
@@ -489,7 +540,7 @@ async function deleteAccount() {
                 >
                 <UBadge
                   :color="account.providers.google ? 'success' : 'neutral'"
-                  variant="subtle"
+                  variant="outline"
                   :label="
                     t(account.providers.google ? 'account.security.linked' : 'account.security.notLinked')
                   "
@@ -501,7 +552,7 @@ async function deleteAccount() {
                 >
                 <UBadge
                   :color="account.providers.apple ? 'success' : 'neutral'"
-                  variant="subtle"
+                  variant="outline"
                   :label="
                     t(account.providers.apple ? 'account.security.linked' : 'account.security.notLinked')
                   "
