@@ -2,12 +2,14 @@
 // Requiere un servidor con los datos de demo (npm run seed:demo) y Chromium de Playwright.
 //
 // Uso: node scripts/screenshots.mjs [--base URL] [--out DIR] [--webp] [--only a,b] [--schemes light,dark]
-//                                   [--viewports desktop,tablet,mobile] [--no-mutate]
+//                                   [--viewports desktop,tablet,mobile] [--no-mutate] [--prefs JSON]
 //   --base       URL del servidor (por defecto http://localhost:3000)
 //   --out        carpeta de salida (por defecto docs/screenshots/current)
 //   --webp       guarda en WebP (para README y portfolio); sin él, PNG
 //   --only       solo las capturas con esos nombres (p. ej. calendar-month,shifts)
 //   --no-mutate  no crea datos (invitación); para usarlo contra la demo pública
+//   --prefs      preferencias de Ana durante las capturas, p. ej. '{"surface":"rose","accent":"pink"}';
+//                se restauran al terminar
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { chromium } from '@playwright/test'
@@ -27,6 +29,7 @@ const MUTATE = !flag('no-mutate')
 const ONLY = option('only', '') ? list('only', '') : null
 const SCHEMES = list('schemes', 'light,dark')
 const PASSWORD = 'demo-calendar'
+const PREFS = option('prefs', '') ? JSON.parse(option('prefs', '')) : null
 
 const VIEWPORTS = {
   desktop: { width: 1440, height: 900, deviceScaleFactor: 1, isMobile: false, hasTouch: false },
@@ -163,6 +166,11 @@ async function main() {
     })
     if (res.ok()) inviteToken = (await res.json()).data.token
   }
+  let restorePrefs = null
+  if (PREFS) {
+    restorePrefs = (await getJson(setup, '/api/me')).preferences
+    await patchPreferences(setup, PREFS)
+  }
   // Una sesión por usuario (el login tiene límite de intentos): se reutiliza en todos los contextos
   const sessions = { ana: await setup.storageState() }
   if (inviteToken) {
@@ -171,7 +179,6 @@ async function main() {
     sessions.luis = await luis.storageState()
     await luis.close()
   }
-  await setup.close()
 
   const list = shots({ calendarId: calendar.id, pollId: polls[0]?.id, inviteToken })
 
@@ -215,7 +222,17 @@ async function main() {
       await Promise.all(Object.values(contexts).map((context) => context.close()))
     }
   }
+  if (restorePrefs) await patchPreferences(setup, restorePrefs)
+  await setup.close()
   await browser.close()
+}
+
+async function patchPreferences(context, preferences) {
+  const res = await context.request.patch(`${BASE}/api/me`, {
+    headers: { origin: BASE },
+    data: { preferences },
+  })
+  if (!res.ok()) throw new Error(`PATCH /api/me -> ${res.status()}`)
 }
 
 main().catch((error) => {
