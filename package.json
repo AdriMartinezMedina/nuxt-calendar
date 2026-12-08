@@ -1,6 +1,6 @@
 {
   "name": "nuxt-calendar",
-  "version": "0.12.3",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "Calendario compartido (PWA) para parejas, familias y amigos, con turnos laborales, huecos comunes y planes con votación.",
