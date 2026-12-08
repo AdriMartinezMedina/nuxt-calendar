@@ -326,7 +326,7 @@ async function deleteAccount() {
                     />
                   </span>
                   <span class="flex items-center gap-1">
-                    <UIcon name="i-lucide-pipette" class="size-3.5" aria-hidden="true" />
+                    <UIcon name="i-lucide-pipette" class="size-3.5 shrink-0" aria-hidden="true" />
                     {{ t('account.surfaces.custom') }}
                   </span>
                   <input
