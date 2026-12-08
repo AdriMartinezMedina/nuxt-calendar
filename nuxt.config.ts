@@ -87,6 +87,8 @@ export default defineNuxtConfig({
     authRateLimit: 10,
     // NUXT_TRUST_PROXY=true solo si un proxy de confianza sobrescribe X-Forwarded-For
     trustProxy: false,
+    // NUXT_ADMIN_EMAILS=a@x.com,b@y.com da acceso a /admin sin tocar la base de datos
+    adminEmails: '',
     oauth: {
       google: {
         clientId: '',

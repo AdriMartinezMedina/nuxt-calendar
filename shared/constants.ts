@@ -1,4 +1,6 @@
 export const CALENDAR_ROLES = ['owner', 'editor', 'viewer'] as const
+/** Rol global del usuario en la instancia; `admin` da acceso a /admin. */
+export const USER_ROLES = ['user', 'admin'] as const
 export const INVITE_ROLES = ['editor', 'viewer'] as const
 
 export const ROLE_RANK = { viewer: 0, editor: 1, owner: 2 } as const
@@ -187,3 +189,7 @@ export const DEFAULT_PREFERENCES = {
   surfaceColor: null,
 } as const
 export const DELETE_ACCOUNT_CONFIRM_MAX = 254
+export const ADMIN_EVENTS_DEFAULT_LIMIT = 50
+export const ADMIN_EVENTS_MAX_LIMIT = 200
+/** Eventos que se muestran en el detalle de un calendario del panel de administración. */
+export const ADMIN_CALENDAR_EVENTS_LIMIT = 20

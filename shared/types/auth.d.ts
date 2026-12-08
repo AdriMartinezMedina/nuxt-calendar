@@ -6,6 +6,8 @@ declare module '#auth-utils' {
     name: string
     email: string
     preferences?: UserPreferences
+    /** Recalculado desde la base de datos en cada lectura de la sesión (server/plugins/session-admin). */
+    isAdmin?: boolean
   }
 }
 
