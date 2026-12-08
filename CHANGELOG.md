@@ -4,6 +4,17 @@ Registro de cambios por hito. Formato basado en [Keep a Changelog](https://keepa
 
 ## [Sin publicar]
 
+#### Añadido
+
+- Fondos tintados (Rosa, Lavanda, Menta, Cielo, Melocotón) y **fondo personalizado**: un selector de color tiñe el fondo, las tarjetas y los grises de la interfaz, en claro y en oscuro. Nuevo acento Fucsia. Contraste auditado con axe.
+
+#### Corregido
+
+- En escritorio, pulsar en cualquier parte de un día de la vista mensual abre su vista de día (antes solo el número).
+- «Nuevo evento» en las vistas de día y semana propone el día que se está viendo, no hoy (salvo que hoy esté en el periodo visible de la semana o el mes).
+- La caché del service worker ya no sirve datos antiguos de la API cuando la red tarda: con conexión siempre se piden datos frescos, y la caché solo se usa sin red. Podía hacer que un evento recién creado no apareciera en otras vistas hasta recargar.
+- Contraste de las insignias de «Mi cuenta» con acentos y fondos no predeterminados.
+
 ## [1.0.3] – 2026-12-08
 
 #### Documentación

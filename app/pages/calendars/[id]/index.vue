@@ -15,6 +15,7 @@ import { eventDisplayColor } from '~~/shared/utils/preferences'
 import {
   AGENDA_DAYS,
   daysOf,
+  defaultEventStart,
   formatPeriodTitle,
   parseDateParam,
   parseViewMode,
@@ -228,7 +229,7 @@ const agendaDays = computed(() =>
             class="max-sm:fixed max-sm:right-4 max-sm:bottom-[calc(1.25rem+env(safe-area-inset-bottom))] max-sm:z-20 max-sm:size-14 max-sm:justify-center max-sm:rounded-full max-sm:shadow-[0_8px_24px_rgb(28_25_23/0.24)] dark:max-sm:ring-2 dark:max-sm:ring-accented"
             :ui="{ label: 'max-sm:sr-only', leadingIcon: 'max-sm:size-6' }"
             data-testid="new-event"
-            @click="newEvent()"
+            @click="newEvent(defaultEventStart(view, anchor, range))"
           />
         </template>
       </CalendarHeader>

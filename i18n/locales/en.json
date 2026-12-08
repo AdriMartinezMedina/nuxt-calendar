@@ -623,8 +623,10 @@
       "dark": "Dark",
       "system": "System",
       "accent": "Accent color",
-      "surface": "Background tone",
-      "preview": "Preview"
+      "surface": "Background",
+      "preview": "Preview",
+      "customSurface": "Choose the background color",
+      "surfaceHint": "Tints the background, cards and grays of the interface, in dark mode too. With «Custom», pick any color."
     },
     "accents": {
       "ink": "Ink",
@@ -634,12 +636,19 @@
       "amber": "Amber",
       "emerald": "Emerald",
       "teal": "Teal",
-      "sky": "Sky"
+      "sky": "Sky",
+      "pink": "Fuchsia"
     },
     "surfaces": {
       "warm": "Warm",
       "cool": "Cool",
-      "neutral": "Neutral"
+      "neutral": "Neutral",
+      "rose": "Pink",
+      "lavender": "Lavender",
+      "mint": "Mint",
+      "sky": "Sky",
+      "peach": "Peach",
+      "custom": "Custom"
     },
     "calendar": {
       "title": "Calendar",

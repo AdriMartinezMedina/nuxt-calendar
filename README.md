@@ -70,8 +70,8 @@ real con el mismo esquema. Tras cambiar `server/db/schema.ts`: `npm run db:gener
 | ------------------------------- | ---------------------------------------------------------------------------------------- |
 | `dev` / `build` / `preview`     | Nuxt                                                                                     |
 | `lint` / `format` / `typecheck` | Calidad                                                                                  |
-| `test`                          | Vitest (299 tests unitarios y de servicios)                                              |
-| `test:e2e`                      | Playwright, 146 tests en escritorio y móvil (requiere `npx playwright install chromium`) |
+| `test`                          | Vitest (304 tests unitarios y de servicios)                                              |
+| `test:e2e`                      | Playwright, 154 tests en escritorio y móvil (requiere `npx playwright install chromium`) |
 | `db:generate` / `db:migrate`    | Migraciones Drizzle                                                                      |
 | `seed:demo`                     | Datos de demostración vía API                                                            |
 

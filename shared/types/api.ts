@@ -31,6 +31,8 @@ export interface UserPreferences {
   eventColorMode: EventColorMode
   /** Colores propios por categoría; las que faltan usan `CATEGORY_COLORS`. */
   categoryColors: Partial<Record<EventCategory, string>>
+  /** Color con el que se tiñe el fondo cuando `surface` es `custom`. */
+  surfaceColor: string | null
 }
 
 export interface SessionUserDTO {

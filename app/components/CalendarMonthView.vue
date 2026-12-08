@@ -74,7 +74,7 @@ function timeLabel(event: EventDTO) {
         <div
           v-for="(cell, index) in cells"
           :key="cell.key"
-          class="flex min-h-14 min-w-0 flex-col border-b border-default p-1 sm:min-h-28 sm:p-1.5 lg:min-h-32"
+          class="flex min-h-14 min-w-0 cursor-pointer flex-col border-b border-default p-1 transition-colors sm:min-h-28 sm:p-1.5 sm:hover:bg-elevated/60 lg:min-h-32"
           :class="[
             isSameMonth(cell.day, anchor) ? '' : 'bg-muted',
             (index + 1) % 7 === 0 ? '' : 'border-r',
@@ -82,6 +82,7 @@ function timeLabel(event: EventDTO) {
           ]"
           :data-date="cell.key"
           data-testid="day-cell"
+          @click="$emit('select-day', cell.day)"
         >
           <button
             type="button"
@@ -94,7 +95,7 @@ function timeLabel(event: EventDTO) {
                   : 'text-muted'
             "
             :aria-label="dayLabel(cell.day)"
-            @click="$emit('select-day', cell.day)"
+            @click.stop="$emit('select-day', cell.day)"
           >
             {{ cell.day.getDate() }}
           </button>
@@ -112,7 +113,7 @@ function timeLabel(event: EventDTO) {
               v-if="cell.events.length > MAX_VISIBLE"
               type="button"
               class="rounded px-1 text-left text-xs font-medium text-muted hover:text-highlighted"
-              @click="$emit('select-day', cell.day)"
+              @click.stop="$emit('select-day', cell.day)"
             >
               {{ t('views.more', { count: cell.events.length - MAX_VISIBLE }) }}
             </button>

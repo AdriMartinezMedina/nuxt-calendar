@@ -180,3 +180,23 @@ export function layoutDay(events: EventDTO[], day: Date): TimedSegment[] {
   if (cluster.length > 0) flush()
   return result
 }
+
+/**
+ * Inicio propuesto al pulsar «Nuevo evento»: la próxima hora en punto, pero en el día que el
+ * usuario está mirando. En la vista día, ese día; en el resto, hoy si cae en el periodo visible
+ * y, si no, el día elegido (el de la URL).
+ */
+export function defaultEventStart(
+  view: ViewMode,
+  anchor: Date,
+  range: { from: Date; to: Date },
+  now: Date = new Date(),
+): Date {
+  const nextHour = new Date(now)
+  nextHour.setHours(now.getHours() + 1, 0, 0, 0)
+  const todayVisible = now >= range.from && now < range.to
+  if (view !== 'day' && todayVisible) return nextHour
+  const day = startOfDay(anchor)
+  day.setHours(nextHour.getHours(), 0, 0, 0)
+  return day
+}

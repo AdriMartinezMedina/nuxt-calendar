@@ -34,10 +34,12 @@ export default defineNuxtConfig({
             request.method === 'GET' &&
             url.pathname.startsWith('/api/') &&
             !url.pathname.startsWith('/api/auth/'),
+          // Sin tiempo límite: con red siempre se espera a datos frescos (si la red tarda, una
+          // copia guardada mostraría un calendario sin los últimos cambios); la copia solo se
+          // usa cuando no hay conexión.
           handler: 'NetworkFirst',
           options: {
             cacheName: 'api-read',
-            networkTimeoutSeconds: 4,
             expiration: { maxEntries: 100, maxAgeSeconds: 604800 },
           },
         },
