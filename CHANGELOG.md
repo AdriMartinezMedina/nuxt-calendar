@@ -4,7 +4,13 @@ Registro de cambios por hito. Formato basado en [Keep a Changelog](https://keepa
 
 ## [Sin publicar]
 
-### Cuenta, temas y colores (camino a la 1.0)
+## [1.0.0] – 2026-12-08
+
+Primera versión estable: cuentas con email, Google o Apple; calendarios compartidos con roles e invitaciones; eventos,
+turnos, disponibilidad, huecos comunes y planes con votación; PWA instalable; y temas y colores a elegir por cada
+usuario.
+
+### Cuenta, temas y colores
 
 #### Añadido
 
