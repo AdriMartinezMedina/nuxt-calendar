@@ -4,6 +4,8 @@ Registro de cambios por hito. Formato basado en [Keep a Changelog](https://keepa
 
 ## [Sin publicar]
 
+## [1.0.1] – 2026-12-08
+
 #### Corregido
 
 - Modo oscuro con el acento «Tinta»: el avatar del menú de usuario y la muestra de «Tinta» en «Mi cuenta» no se distinguían del fondo.
