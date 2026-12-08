@@ -17,6 +17,7 @@ import {
   CALENDAR_ROLES,
   EVENT_CATEGORIES,
   INVITE_ROLES,
+  USER_ROLES,
 } from '../../shared/constants'
 import type {
   ActivityAction,
@@ -33,6 +34,7 @@ export const calendarRole = pgEnum('calendar_role', CALENDAR_ROLES)
 export const inviteRole = pgEnum('invite_role', INVITE_ROLES)
 export const eventCategory = pgEnum('event_category', EVENT_CATEGORIES)
 export const attendanceStatus = pgEnum('attendance_status', ATTENDANCE_STATUSES)
+export const userRole = pgEnum('user_role', USER_ROLES)
 
 export const users = pgTable('users', {
   id: uuid('id').primaryKey().defaultRandom(),
@@ -42,6 +44,8 @@ export const users = pgTable('users', {
   googleId: text('google_id').unique(),
   appleId: text('apple_id').unique(),
   timezone: text('timezone').notNull().default('Europe/Madrid'),
+  /** Rol global; `NUXT_ADMIN_EMAILS` también da acceso de administración sin tocar esta columna. */
+  role: userRole('role').notNull().default('user'),
   /** Preferencias de interfaz (tema, colores, vista); se completan con los valores por defecto. */
   preferences: jsonb('preferences').$type<Partial<UserPreferences>>().notNull().default({}),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),

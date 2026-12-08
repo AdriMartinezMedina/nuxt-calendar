@@ -4,6 +4,12 @@ Registro de cambios por hito. Formato basado en [Keep a Changelog](https://keepa
 
 ## [Sin publicar]
 
+## [1.1.0] – 2026-12-08
+
+#### Añadido
+
+- **Panel de administración** en `/admin`, solo para administradores: resumen de la instancia, usuarios (rol, accesos, calendarios y eventos), calendarios con sus miembros y próximos eventos, y listado de eventos con búsqueda y filtros. Los administradores se definen con `NUXT_ADMIN_EMAILS` o desde el propio panel (nueva columna `users.role`, migración `0011_admin`). Los eventos privados siguen redactados también para el administrador.
+
 ## [1.0.5] – 2026-12-08
 
 #### Documentación

@@ -58,6 +58,18 @@ imagen) se aplican solas al arrancar; mientras tanto, la API retiene las peticio
 | `NUXT_OAUTH_APPLE_CLIENT_ID` / `_TEAM_ID` / `_KEY_ID` / `_PRIVATE_KEY` / `_REDIRECT_URL` | Activan el inicio de sesión con Apple (ver abajo) |
 | `NUXT_AUTH_RATE_LIMIT`                    | Intentos de login/registro por ventana (por defecto 10) |
 | `NUXT_PUBLIC_DEMO`                        | `1` muestra las credenciales de demo en `/login`        |
+| `NUXT_ADMIN_EMAILS`                       | Emails (separados por comas) con acceso a `/admin`      |
+
+### Panel de administración
+
+`/admin` muestra todos los usuarios, calendarios (con sus miembros) y eventos de la instancia. Solo lo ven los
+administradores; a cualquier otro, la página y `/api/admin/*` le responden 404. Un usuario es administrador si:
+
+- su email está en `NUXT_ADMIN_EMAILS` (así se da acceso al primero; no se le puede quitar desde el panel), o
+- otro administrador le ha dado el rol desde el panel (columna `users.role`).
+
+El rol se comprueba en la base de datos en cada petición, así que darlo o quitarlo tiene efecto sin volver a iniciar
+sesión. Los eventos privados se muestran redactados («Ocupado/a») también en el panel.
 
 ### Iniciar sesión con Apple
 

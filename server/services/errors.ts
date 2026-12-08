@@ -32,6 +32,10 @@ export type ErrorCode =
   | 'poll_invalid_option'
   | 'invalid_password'
   | 'confirmation_mismatch'
+  | 'not_found'
+  | 'user_not_found'
+  | 'admin_self_demotion'
+  | 'admin_by_config'
 
 // statusMessage va en cabeceras HTTP: texto ASCII; el cliente traduce por `data.code`.
 export function httpError(statusCode: number, code: ErrorCode, message: string) {

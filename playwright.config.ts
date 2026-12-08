@@ -29,6 +29,8 @@ export default defineConfig({
       PGLITE_DIR: '.data/pglite-e2e',
       NUXT_APP_SECRET: 'e2e-session-password-with-at-least-32-chars',
       NUXT_AUTH_RATE_LIMIT: '100000',
+      // Un administrador por proyecto (tests/e2e/admin.spec.ts)
+      NUXT_ADMIN_EMAILS: 'admin-desktop@example.com,admin-mobile@example.com',
     },
   },
 })
