@@ -4,6 +4,16 @@ Registro de cambios por hito. Formato basado en [Keep a Changelog](https://keepa
 
 ## [Sin publicar]
 
+## [1.0.5] – 2026-12-08
+
+#### Documentación
+
+- Capturas «Temas y colores» y «Mi cuenta» del README rehechas con fondo rosa y acento fucsia. `scripts/screenshots.mjs` acepta `--prefs` para fijar el tema de las capturas (se restaura al terminar).
+
+#### Corregido
+
+- El icono de «Personalizado» en el selector de fondo se encogía hasta casi no verse.
+
 ## [1.0.4] – 2026-12-08
 
 #### Añadido
