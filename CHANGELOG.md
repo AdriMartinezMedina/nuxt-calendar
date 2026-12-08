@@ -4,6 +4,16 @@ Registro de cambios por hito. Formato basado en [Keep a Changelog](https://keepa
 
 ## [Sin publicar]
 
+## [1.0.1] – 2026-12-08
+
+#### Corregido
+
+- Modo oscuro con el acento «Tinta»: el avatar del menú de usuario y la muestra de «Tinta» en «Mi cuenta» no se distinguían del fondo.
+
+#### Documentación
+
+- Capturas del README rehechas con el diseño de la 1.0 y dos nuevas: «Temas y colores» (acento turquesa, fondo frío, color por categoría) y «Mi cuenta». `scripts/screenshots.mjs` captura también `/account`.
+
 ## [1.0.0] – 2026-12-08
 
 Primera versión estable: cuentas con email, Google o Apple; calendarios compartidos con roles e invitaciones; eventos,

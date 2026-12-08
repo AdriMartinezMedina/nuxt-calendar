@@ -141,6 +141,7 @@ function shots({ calendarId, pollId, inviteToken }) {
     },
     { name: 'activity', path: `${c}/activity` },
     { name: 'settings', path: `${c}/settings` },
+    { name: 'account', path: '/account' },
   ].filter((shot) => !ONLY || ONLY.includes(shot.name))
 }
 

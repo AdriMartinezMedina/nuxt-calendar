@@ -236,13 +236,19 @@ async function deleteAccount() {
                 >
                   <span
                     class="flex size-10 items-center justify-center rounded-full ring-offset-2 ring-offset-(--ui-bg) transition-transform group-hover:scale-105"
-                    :class="preferences.accent === accent ? 'ring-2 ring-inverted' : ''"
-                    :style="{ backgroundColor: ACCENT_SWATCHES[accent] }"
+                    :class="[
+                      preferences.accent === accent ? 'ring-2 ring-inverted' : '',
+                      // «Tinta» es el negro en claro y el blanco en oscuro: se pinta como inverso.
+                      accent === 'ink' ? 'bg-inverted' : '',
+                      accent === 'ink' && preferences.accent !== accent ? 'ring-1 ring-accented' : '',
+                    ]"
+                    :style="accent === 'ink' ? undefined : { backgroundColor: ACCENT_SWATCHES[accent] }"
                   >
                     <UIcon
                       v-if="preferences.accent === accent"
                       name="i-lucide-check"
-                      class="size-5 text-white"
+                      class="size-5"
+                      :class="accent === 'ink' ? 'text-inverted' : 'text-white'"
                     />
                   </span>
                   <span
