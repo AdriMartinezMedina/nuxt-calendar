@@ -4,6 +4,8 @@ Registro de cambios por hito. Formato basado en [Keep a Changelog](https://keepa
 
 ## [Sin publicar]
 
+## [1.1.2] – 2026-12-09
+
 #### Cambiado
 
 - Vercel pasa del contenedor (Container runtime) al **despliegue nativo de Nuxt** con Fluid compute: los estáticos se sirven desde el CDN y el servidor es una función de Node, con arranques en frío más cortos. Las migraciones se aplican en el build (`buildCommand` de `vercel.json`) y no en cada arranque.
