@@ -11,7 +11,8 @@ tardaba ~2 s más en cada arranque en frío y servía también los estáticos.
   en España. Hasta la 1.1.2 ambas estaban en Washington (`iad1`); la región de una BD de Neon no se puede cambiar,
   así que en la 1.1.3 se creó una nueva en `fra1` y se copiaron los datos.
 - La BD es **Neon** (Postgres, integración del Marketplace de Vercel), compartida por todas las instancias de la
-  función. Las consultas van por el pooler (`DATABASE_URL`, host `-pooler`, sin sentencias preparadas con nombre).
+  función. Las consultas van por el pooler (`DATABASE_URL`, host `-pooler`, sin sentencias preparadas con nombre),
+  con 10 s de límite para conectar y cierre de las conexiones inactivas a los 5 s (`server/db/index.ts`).
 - **Migraciones en el build**: el `buildCommand` de `vercel.json` ejecuta `npm run db:migrate` antes de `nuxt build`,
   por la conexión directa (`DATABASE_URL_UNPOOLED`) y con un cerrojo (`pg_advisory_lock`). En Vercel el servidor no
   migra al arrancar (`server/plugins/migrate.ts`), así cada arranque en frío no abre esa conexión extra.
