@@ -10,7 +10,8 @@ export type Db = ReturnType<typeof drizzlePglite<typeof schema>>
 // Sin DATABASE_URL se usa PGlite embebido; con URL, Postgres real (mismo esquema y API).
 export function createDb(
   url = process.env.DATABASE_URL,
-  dataDir = process.env.PGLITE_DIR ?? '.data/pglite',
+  // En Vercel solo /tmp es escribible
+  dataDir = process.env.PGLITE_DIR ?? (process.env.VERCEL ? '/tmp/pglite' : '.data/pglite'),
 ): Db {
   if (url) {
     // A través de un pooler en modo transacción (Neon: host "-pooler") no se usan sentencias preparadas con nombre.

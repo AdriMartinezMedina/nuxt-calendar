@@ -4,6 +4,16 @@ Registro de cambios por hito. Formato basado en [Keep a Changelog](https://keepa
 
 ## [Sin publicar]
 
+## [1.1.2] – 2026-12-09
+
+#### Cambiado
+
+- Vercel pasa del contenedor (Container runtime) al **despliegue nativo de Nuxt** con Fluid compute: los estáticos se sirven desde el CDN y el servidor es una función de Node, con arranques en frío más cortos. Las migraciones se aplican en el build (`buildCommand` de `vercel.json`) y no en cada arranque.
+
+#### Eliminado
+
+- `Dockerfile.vercel` y el workflow de limpieza de imágenes del Vercel Container Registry, que ya no se usa. El `Dockerfile` de producción fuera de Vercel no cambia.
+
 ## [1.1.1] – 2026-12-09
 
 #### Cambiado

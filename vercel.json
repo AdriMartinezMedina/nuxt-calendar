@@ -1,5 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nuxtjs",
+  "buildCommand": "npm run db:migrate && npm run build",
+  "fluid": true,
   "git": {
     "deploymentEnabled": {
       "**": false,
