@@ -1,6 +1,7 @@
-# Imagen para la demo pública en Vercel (Container runtime).
-# Igual que el Dockerfile de producción, pero con PGlite efímero en /tmp y datos de demo al arrancar.
-# NUXT_APP_SECRET se define como variable secreta en el proyecto de Vercel.
+# Imagen para Vercel (Container runtime). Igual que el Dockerfile de producción: la BD es Neon (DATABASE_URL);
+# sin ella cae a PGlite efímero en /tmp. NUXT_APP_SECRET se define como variable secreta en el proyecto de Vercel.
+# El servidor arranca directamente (sin cargar datos de ejemplo): cuanto menos haga al arrancar, menos espera la
+# primera visita tras un arranque en frío.
 FROM node:24-slim AS build
 WORKDIR /app
 COPY package*.json ./
@@ -10,11 +11,10 @@ RUN npx nuxt prepare && npm run build
 
 FROM node:24-slim
 WORKDIR /app
-ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000 PGLITE_DIR=/tmp/pglite NUXT_PUBLIC_DEMO=1 NUXT_TRUST_PROXY=true
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000 PGLITE_DIR=/tmp/pglite NUXT_TRUST_PROXY=true
 COPY --from=build /app/.output ./.output
 # Las migraciones se leen al arrancar desde server/db/migrations (relativo al directorio de trabajo)
 COPY --from=build /app/server/db/migrations ./server/db/migrations
-COPY scripts ./scripts
 USER node
 EXPOSE 3000
-CMD ["node", "scripts/demo-start.mjs"]
+CMD ["node", ".output/server/index.mjs"]
