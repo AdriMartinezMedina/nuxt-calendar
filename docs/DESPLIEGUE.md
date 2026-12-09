@@ -2,32 +2,27 @@
 
 ## Vercel
 
-La instancia de Vercel usa el **Container runtime** con [`Dockerfile.vercel`](../Dockerfile.vercel). Desde la 1.1.1
-es la instancia de uso real: ya no carga datos de ejemplo ni se reinicia.
+La instancia en uso se despliega en Vercel como **Nuxt nativo** (`"framework": "nuxtjs"` en
+[`vercel.json`](../vercel.json)): los archivos estáticos (`/_nuxt`, iconos, `sw.js`) se sirven desde el CDN y el
+servidor corre como función de Node con **Fluid compute**. Hasta la 1.1.1 era un contenedor (Container runtime), que
+tardaba ~2 s más en cada arranque en frío y servía también los estáticos.
 
-- Misma build que producción. Vercel reparte las peticiones entre **varias instancias** del contenedor, así que la
-  BD es **Neon** (Postgres, integración del Marketplace de Vercel), compartida por todas. Sin `DATABASE_URL` cae a
-  PGlite efímero en `/tmp` por instancia y los datos no se comparten entre ellas.
-- Las migraciones se aplican al arrancar con un cerrojo (`pg_advisory_lock`) por la conexión directa
-  (`DATABASE_URL_UNPOOLED`), para que dos instancias que arrancan a la vez no choquen. Las consultas van por el pooler
-  (`DATABASE_URL`, host `-pooler`, sin sentencias preparadas con nombre).
-- El contenedor se apaga cuando no hay tráfico, y la primera visita después espera a que arranque (arranque en frío).
-  Por eso arranca directamente el servidor, sin pasos previos: hasta la 1.1.0 un script cargaba los datos de demo en
-  cada arranque y retenía las visitas mientras tanto (unos 4 s más de espera).
-- Los datos **no se borran nunca de forma automática**. El reinicio diario de la demo (workflow `demo-reset.yml` y
-  `POST /api/demo/reset`) se eliminó en la 1.1.1. Para datos de ejemplo en local: `npm run seed:demo`.
-- Variables del proyecto en Vercel: `PORT=3000`, `NUXT_APP_SECRET` (secreto aleatorio de 32+ caracteres, el mismo en
-  todas las instancias porque sella la sesión) y las que crea la integración de Neon (`DATABASE_URL`,
+- La BD es **Neon** (Postgres, integración del Marketplace de Vercel), compartida por todas las instancias de la
+  función. Las consultas van por el pooler (`DATABASE_URL`, host `-pooler`, sin sentencias preparadas con nombre).
+- **Migraciones en el build**: el `buildCommand` de `vercel.json` ejecuta `npm run db:migrate` antes de `nuxt build`,
+  por la conexión directa (`DATABASE_URL_UNPOOLED`) y con un cerrojo (`pg_advisory_lock`). En Vercel el servidor no
+  migra al arrancar (`server/plugins/migrate.ts`), así cada arranque en frío no abre esa conexión extra.
+- Sin `DATABASE_URL` (p. ej. una vista previa sin BD) cae a PGlite efímero en `/tmp`, pero **sin migraciones** en
+  tiempo de ejecución: las vistas previas necesitan una `DATABASE_URL` propia.
+- Los datos **no se borran nunca de forma automática**. El reinicio diario de la demo se eliminó en la 1.1.1. Para
+  datos de ejemplo en local: `npm run seed:demo`.
+- Variables del proyecto en Vercel: `NUXT_APP_SECRET` (secreto aleatorio de 32+ caracteres, el mismo en todas las
+  instancias porque sella la sesión), `NUXT_ADMIN_EMAILS` y las que crea la integración de Neon (`DATABASE_URL`,
   `DATABASE_URL_UNPOOLED`...).
 - Cada push a `master` (al publicar una versión) despliega en producción. Las demás ramas no despliegan
   (`git.deploymentEnabled` en `vercel.json`): el plan Hobby permite 100 despliegues al día para toda la cuenta y el
   04/12/2026 las vistas previas lo agotaron. Para una vista previa puntual, `vercel` desde la CLI. Ver
   [CONTRIBUTING.md](../CONTRIBUTING.md).
-- **Limpieza de imágenes** (`.github/workflows/vercel-image-cleanup.yml`): cada despliegue deja una imagen en el
-  Vercel Container Registry y Vercel no borra las antiguas, que acaban llenando el espacio del plan. Tras cada push a
-  `master` espera a que ese commit esté en producción y borra las imágenes más antiguas que la de producción (las más
-  nuevas, de previews, se conservan). Corre también los lunes a las 05:00 UTC y a mano desde Actions. Necesita el
-  secreto `VERCEL_TOKEN` (token de Vercel con acceso al equipo); sin él no hace nada.
 
 ## Producción
 
