@@ -4,6 +4,8 @@ Registro de cambios por hito. Formato basado en [Keep a Changelog](https://keepa
 
 ## [Sin publicar]
 
+## [1.1.1] – 2026-12-09
+
 #### Cambiado
 
 - La instancia de Vercel pasa a ser de **uso real**: el contenedor arranca directamente el servidor, sin cargar datos de demo ni retener las visitas mientras tanto. La primera carga tras un arranque en frío baja unos 4 s (de ~5,5 s a ~2 s medidos en el servidor). Ya no se muestran las credenciales de demo en `/login`.
