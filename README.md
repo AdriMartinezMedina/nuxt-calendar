@@ -10,8 +10,8 @@ coincidís libres, quién trabaja cuándo y qué planes hay: calendarios con rol
 turnos con patrones, eventos privados, disponibilidad, buscador de huecos comunes y planes con votación. Acceso con
 email, Google o Apple, y temas y colores a elegir por cada usuario.
 
-🌐 **Demo:** [nuxt-calendar-indol.vercel.app](https://nuxt-calendar-indol.vercel.app) · `ana@demo.dev` / `luis@demo.dev`,
-contraseña `demo-calendar` (los datos se reinician periódicamente).
+🌐 **Web:** [nuxt-calendar-indol.vercel.app](https://nuxt-calendar-indol.vercel.app) (instancia de uso real, sin
+datos de demo).
 
 ## Capturas
 
@@ -33,7 +33,7 @@ En el móvil:
 | --- | --- | --- | --- |
 | ![Mes en móvil con próximos eventos](docs/screenshots/calendar-month-mobile.webp) | ![Agenda en móvil](docs/screenshots/calendar-agenda-mobile.webp) | ![Turnos en móvil](docs/screenshots/shifts-mobile.webp) | ![Disponibilidad en móvil](docs/screenshots/availability-mobile.webp) |
 
-Capturas de la demo con los datos de ejemplo. El diseño y el antes/después de cada página están en
+Capturas con los datos de ejemplo (`npm run seed:demo`). El diseño y el antes/después de cada página están en
 [docs/REDISENO.md](docs/REDISENO.md).
 
 ## Documentación
