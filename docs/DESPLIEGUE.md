@@ -7,6 +7,9 @@ La instancia en uso se despliega en Vercel como **Nuxt nativo** (`"framework": "
 servidor corre como función de Node con **Fluid compute**. Hasta la 1.1.1 era un contenedor (Container runtime), que
 tardaba ~2 s más en cada arranque en frío y servía también los estáticos.
 
+- **Región: Fráncfort (`fra1`)**, la función (`"regions"` en `vercel.json`) y la BD, juntas y cerca de los usuarios
+  en España. Hasta la 1.1.2 ambas estaban en Washington (`iad1`); la región de una BD de Neon no se puede cambiar,
+  así que en la 1.1.3 se creó una nueva en `fra1` y se copiaron los datos.
 - La BD es **Neon** (Postgres, integración del Marketplace de Vercel), compartida por todas las instancias de la
   función. Las consultas van por el pooler (`DATABASE_URL`, host `-pooler`, sin sentencias preparadas con nombre).
 - **Migraciones en el build**: el `buildCommand` de `vercel.json` ejecuta `npm run db:migrate` antes de `nuxt build`,

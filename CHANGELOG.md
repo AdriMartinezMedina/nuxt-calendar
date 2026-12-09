@@ -4,6 +4,10 @@ Registro de cambios por hito. Formato basado en [Keep a Changelog](https://keepa
 
 ## [Sin publicar]
 
+#### Cambiado
+
+- Servidor y base de datos en **Fráncfort** (`fra1`) en lugar de Washington (`iad1`): cada petición se ahorra el viaje de ida y vuelta a EE. UU. Nueva BD de Neon en `fra1` con los datos copiados de la anterior.
+
 ## [1.1.2] – 2026-12-09
 
 #### Cambiado

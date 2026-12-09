@@ -3,6 +3,7 @@
   "framework": "nuxtjs",
   "buildCommand": "npm run db:migrate && npm run build",
   "fluid": true,
+  "regions": ["fra1"],
   "git": {
     "deploymentEnabled": {
       "**": false,
