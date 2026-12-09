@@ -4,6 +4,12 @@ Registro de cambios por hito. Formato basado en [Keep a Changelog](https://keepa
 
 ## [Sin publicar]
 
+## [1.1.4] – 2026-12-09
+
+#### Corregido
+
+- Conexión con Postgres más robusta en Vercel: si la BD no responde, la petición falla a los 10 s en lugar de a los 30 (`connect_timeout`), y las conexiones sin uso se cierran a los 5 s (`idle_timeout`) para no reutilizar una conexión rota tras congelarse la función.
+
 ## [1.1.3] – 2026-12-09
 
 #### Cambiado
