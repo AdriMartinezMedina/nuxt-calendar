@@ -34,5 +34,5 @@
 | **ESLint** (`@nuxt/eslint`) + **Prettier** | Lint y formato comunes a mis proyectos Nuxt                               |
 | **vue-tsc** (`nuxt typecheck`)             | Comprobación de tipos                                                     |
 | **GitHub Actions**                         | CI: lint, typecheck, tests unitarios y build en cada push                 |
-| **Docker**                                 | `Dockerfile` (producción) y `Dockerfile.vercel` (Vercel)                  |
-| **Vercel** (Container runtime)             | Hosting de la instancia en uso                                            |
+| **Docker**                                 | `Dockerfile` (producción fuera de Vercel)                                 |
+| **Vercel** (Nuxt nativo, Fluid compute)    | Hosting de la instancia en uso                                            |
