@@ -1,8 +1,9 @@
 # Despliegue de Nuxt Calendar
 
-## Demo pública en Vercel
+## Vercel
 
-La demo usa el **Container runtime** de Vercel con [`Dockerfile.vercel`](../Dockerfile.vercel):
+La instancia de Vercel usa el **Container runtime** con [`Dockerfile.vercel`](../Dockerfile.vercel). Desde la 1.1.1
+es la instancia de uso real: ya no carga datos de ejemplo ni se reinicia.
 
 - Misma build que producción. Vercel reparte las peticiones entre **varias instancias** del contenedor, así que la
   BD es **Neon** (Postgres, integración del Marketplace de Vercel), compartida por todas. Sin `DATABASE_URL` cae a
@@ -10,14 +11,11 @@ La demo usa el **Container runtime** de Vercel con [`Dockerfile.vercel`](../Dock
 - Las migraciones se aplican al arrancar con un cerrojo (`pg_advisory_lock`) por la conexión directa
   (`DATABASE_URL_UNPOOLED`), para que dos instancias que arrancan a la vez no choquen. Las consultas van por el pooler
   (`DATABASE_URL`, host `-pooler`, sin sentencias preparadas con nombre).
-- Al arrancar, `scripts/demo-start.mjs` carga los datos de demostración si no existen (`scripts/seed-demo.mjs`,
-  idempotente: Ana y Luis, calendario "Casa", turnos, eventos, un evento privado y un plan con votación). Mientras
-  tanto, `server/middleware/demo-seeding.ts` responde 503 (con recarga automática) a las visitas.
-- `NUXT_PUBLIC_DEMO=1` muestra en `/login` las credenciales de prueba.
-- **Reinicio diario** (04:00 UTC, `.github/workflows/demo-reset.yml`): `POST /api/demo/reset` con la cabecera
-  `x-demo-reset-token` vacía las tablas del esquema `public` (no el registro de migraciones) y vuelve a cargar los datos
-  de demostración. Solo existe si el proyecto de Vercel tiene `DEMO_RESET_TOKEN` (si no, 404); el mismo valor va en el
-  secreto `DEMO_RESET_TOKEN` del repositorio. También se lanza a mano desde la pestaña Actions.
+- El contenedor se apaga cuando no hay tráfico, y la primera visita después espera a que arranque (arranque en frío).
+  Por eso arranca directamente el servidor, sin pasos previos: hasta la 1.1.0 un script cargaba los datos de demo en
+  cada arranque y retenía las visitas mientras tanto (unos 4 s más de espera).
+- Los datos **no se borran nunca de forma automática**. El reinicio diario de la demo (workflow `demo-reset.yml` y
+  `POST /api/demo/reset`) se eliminó en la 1.1.1. Para datos de ejemplo en local: `npm run seed:demo`.
 - Variables del proyecto en Vercel: `PORT=3000`, `NUXT_APP_SECRET` (secreto aleatorio de 32+ caracteres, el mismo en
   todas las instancias porque sella la sesión) y las que crea la integración de Neon (`DATABASE_URL`,
   `DATABASE_URL_UNPOOLED`...).
@@ -57,7 +55,7 @@ imagen) se aplican solas al arrancar; mientras tanto, la API retiene las peticio
 | `NUXT_OAUTH_GOOGLE_CLIENT_ID` / `_SECRET` | Activan el inicio de sesión con Google                  |
 | `NUXT_OAUTH_APPLE_CLIENT_ID` / `_TEAM_ID` / `_KEY_ID` / `_PRIVATE_KEY` / `_REDIRECT_URL` | Activan el inicio de sesión con Apple (ver abajo) |
 | `NUXT_AUTH_RATE_LIMIT`                    | Intentos de login/registro por ventana (por defecto 10) |
-| `NUXT_PUBLIC_DEMO`                        | `1` muestra las credenciales de demo en `/login`        |
+| `NUXT_PUBLIC_DEMO`                        | `1` muestra credenciales de demo en `/login` (solo demos) |
 | `NUXT_ADMIN_EMAILS`                       | Emails (separados por comas) con acceso a `/admin`      |
 
 ### Panel de administración

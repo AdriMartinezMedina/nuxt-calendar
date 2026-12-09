@@ -37,7 +37,7 @@ shared/                  Código común a cliente y servidor
 i18n/locales/            es.json, en.json
 tests/unit/              Vitest: utilidades puras y servicios contra PGlite real
 tests/e2e/               Playwright sobre la build de producción (escritorio y móvil)
-scripts/                 Iconos PWA, limpieza de BD e2e, datos de demo y arranque de la demo
+scripts/                 Iconos PWA, limpieza de BD e2e, datos de demo y capturas
 docs/                    Esta documentación
 ```
 
