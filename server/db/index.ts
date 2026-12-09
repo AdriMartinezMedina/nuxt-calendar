@@ -16,7 +16,16 @@ export function createDb(
   if (url) {
     // A través de un pooler en modo transacción (Neon: host "-pooler") no se usan sentencias preparadas con nombre.
     const pooled = new URL(url).hostname.includes('-pooler')
-    return drizzlePostgres(postgres(url, { max: 5, prepare: !pooled }), { schema }) as unknown as Db
+    const client = postgres(url, {
+      max: 5,
+      prepare: !pooled,
+      // Si Neon no responde, fallar en 10 s (por defecto 30) para que la app muestre el error y se pueda reintentar.
+      connect_timeout: 10,
+      // Cerrar pronto las conexiones sin uso: Vercel congela la función entre peticiones y una conexión que se
+      // queda abierta durante la pausa puede estar rota al volver.
+      idle_timeout: 5,
+    })
+    return drizzlePostgres(client, { schema }) as unknown as Db
   }
   mkdirSync(dataDir, { recursive: true })
   return drizzlePglite(new PGlite(dataDir), { schema })
